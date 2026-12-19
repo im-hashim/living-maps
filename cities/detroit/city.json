@@ -1,0 +1,154 @@
+{
+  "v": 1,
+  "id": "detroit",
+  "name": "Detroit",
+  "title": "Living Detroit",
+  "region": "Detroit and the river",
+  "description": "A miniature Motor City on the riverfront, with its buses, the QLine, aircraft, freighters and border crossings moving on real data.",
+  "tz": "America/Detroit",
+  "units": "us",
+  "center": { "lat": 42.3314, "lon": -83.0458 },
+  "bounds": { "south": 42.2, "west": -83.3, "north": 42.48, "east": -82.86 },
+  "sea": [42.1, -83.3, 42.55, -82.7],
+  "air": { "lat": 42.21, "lon": -83.35, "nm": 40 },
+  "airport": {
+    "icao": "KDTW",
+    "iata": "DTW",
+    "name": "Detroit Metro",
+    "lat": 42.2138,
+    "lon": -83.3538,
+    "groundM": 197,
+    "geoidM": -34,
+    "runways": [
+      ["3L", 42.207836, -83.351219, "21R", 42.228294, -83.336141],
+      ["3R", 42.195614, -83.351802, "21L", 42.219682, -83.33407],
+      ["4L", 42.202173, -83.384, "22R", 42.226245, -83.366281],
+      ["4R", 42.202324, -83.371269, "22L", 42.231212, -83.34999],
+      ["9L", 42.216967, -83.363168, "27R", 42.217506, -83.331032],
+      ["9R", 42.199015, -83.361729, "27L", 42.199538, -83.330369]
+    ]
+  },
+  "transit": [
+    {
+      "id": "ddot",
+      "name": "DDOT",
+      "vehicles": "https://www.myddotbus.com/gtfsrt/vehicles",
+      "gtfs": "https://www.detroitmi.gov/Portals/0/docs/deptoftransportation/pdfs/ddot_gtfs.zip"
+    },
+    {
+      "id": "qline",
+      "name": "QLine",
+      "vehicles": "https://s3.amazonaws.com/etatransit.gtfs/qline.etaspot.net/position_updates.pb",
+      "gtfs": "https://s3.amazonaws.com/etatransit.gtfs/qline.etaspot.net/gtfs.zip"
+    },
+    {
+      "id": "smart",
+      "name": "SMART",
+      "vehicles": "https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-vehicle-positions",
+      "gtfs": "https://apps1.smartbus.org/gtfs/smart_gtfs.zip",
+      "key": "SWIFTLY_API_KEY",
+      "keyIn": "Authorization"
+    },
+    {
+      "id": "windsor",
+      "name": "Transit Windsor",
+      "vehicles": "https://windsor.mapstrat.com/current/gtfrealtime_VehiclePositions.bin",
+      "gtfs": "https://windsor.mapstrat.com/current/google_transit.zip"
+    }
+  ],
+  "view": {
+    "open": { "x": 200, "z": 600, "dist": 5200, "az": 335, "tilt": 30 },
+    "openPhone": { "x": 200, "z": 600, "dist": 6800, "az": 335, "tilt": 32 }
+  },
+  "places": [
+    [
+      "Downtown",
+      { "x": -70, "z": -20, "dist": 2600, "az": 335, "tilt": 36 }
+    ],
+    [
+      "Whole city",
+      { "x": -2000, "z": -3000, "dist": 36000, "az": 0, "tilt": 50 }
+    ],
+    [
+      "Renaissance Center",
+      { "x": 490, "z": 230, "dist": 1400, "az": 320, "tilt": 30 }
+    ],
+    [
+      "Midtown",
+      { "x": -1540, "z": -3110, "dist": 2200, "az": 20, "tilt": 36 }
+    ],
+    [
+      "Corktown and Michigan Central",
+      { "x": -2620, "z": 340, "dist": 1800, "az": 300, "tilt": 32 }
+    ],
+    [
+      "Eastern Market",
+      { "x": 350, "z": -1910, "dist": 1500, "az": 20, "tilt": 38 }
+    ],
+    [
+      "Belle Isle",
+      { "x": 5420, "z": -960, "dist": 4200, "az": 40, "tilt": 32 }
+    ],
+    [
+      "Ambassador Bridge",
+      { "x": -2320, "z": 2150, "dist": 1800, "az": 60, "tilt": 22 }
+    ],
+    [
+      "Gordie Howe Bridge",
+      { "x": -4260, "z": 4770, "dist": 2400, "az": 70, "tilt": 22 }
+    ],
+    [
+      "Hamtramck",
+      { "x": -340, "z": -6820, "dist": 2400, "az": 0, "tilt": 36 }
+    ],
+    [
+      "Dearborn",
+      { "x": -13570, "z": 1600, "dist": 4200, "az": 330, "tilt": 36 }
+    ],
+    [
+      "Windsor riverfront",
+      { "x": 810, "z": 1600, "dist": 2400, "az": 160, "tilt": 28 }
+    ],
+    [
+      "Grosse Pointe",
+      { "x": 11190, "z": -6510, "dist": 5200, "az": 30, "tilt": 34 }
+    ]
+  ],
+  "labels": {
+    "water": [
+      ["Detroit River", 1470, 820, 16],
+      ["Lake St. Clair", 13600, -9850, 60],
+      ["River Rouge", -6530, 4820, 8],
+      ["Detroit River", -6120, 7930, 16]
+    ]
+  },
+  "text": {
+    "picture": "Downtown Detroit, the Renaissance Center and the Detroit River as a 3D miniature at golden hour",
+    "searchHint": "Try “Renaissance Center”, “QLine”, “Belle Isle”, “Ambassador Bridge” or “Route 4”.",
+    "bikeshare": "MoGo",
+    "layers": {
+      "bikes": "MoGo docks",
+      "buoys": "River and lake levels",
+      "speed": "Border waits"
+    },
+    "credits": [
+      "Map: © ",
+      ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      " and Overture Maps Foundation. Transit: DDOT, QLine, SMART and Transit Windsor; contains information licensed under the ",
+      ["Open Government Licence – The Corporation of the City of Windsor", "https://opendata.citywindsor.ca/Documents/OpenDataTermsofUse.pdf"],
+      ". MoGo bike share. Border waits: U.S. CBP and the CBSA, ",
+      ["Open Government Licence – Canada", "https://open.canada.ca/en/open-government-licence-canada"],
+      ". Weather alerts and storm reports: National Weather Service, Iowa Environmental Mesonet. Water levels: NOAA. Also: FAA, ",
+      ["adsb.fi", "https://adsb.fi/"],
+      " and ",
+      ["adsb.lol", "https://adsb.lol/"],
+      " (ODbL), ",
+      ["Open-Meteo", "https://open-meteo.com/"],
+      " (CC BY 4.0), ",
+      ["iNaturalist", "https://www.inaturalist.org/"],
+      ", CelesTrak, USGS and NASA JPL. "
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/im-hashim/living-michigan"
+}

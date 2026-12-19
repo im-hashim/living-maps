@@ -1,0 +1,37 @@
+{
+  "osm": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf",
+  "osm_more": [
+    "https://download.geofabrik.de/north-america/canada/ontario-latest.osm.pbf"
+  ],
+  "gtfs": [
+    "https://www.detroitmi.gov/Portals/0/docs/deptoftransportation/pdfs/ddot_gtfs.zip",
+    "https://s3.amazonaws.com/etatransit.gtfs/qline.etaspot.net/gtfs.zip",
+    "https://hosted-gtfs-feeds.s3.amazonaws.com/DPM/gtfs.zip",
+    "https://apps1.smartbus.org/gtfs/smart_gtfs.zip",
+    "https://windsor.mapstrat.com/current/google_transit.zip"
+  ],
+  "fresh": ["Detroit River", "River", "Lake St. Clair", "Creek", "Canal", "Channel"],
+  "landmarks": [
+    ["^Renaissance Center$|^GM Renaissance Center$|^Detroit Marriott at the Renaissance Center$", "glass", 0],
+    ["^Guardian Building$", "brick", 0],
+    ["^Fisher Building$", "stone", 0],
+    ["^Penobscot Building$", "stone", 0],
+    ["^Book Tower$", "stone", 0],
+    ["^Michigan Central( Station)?$", "stone", 0],
+    ["^Buhl Building$", "stone", 0],
+    ["^David Stott Building$", "stone", 0],
+    ["^Cadillac Place$", "stone", 0],
+    ["^One Detroit Center$", "glass", 0],
+    ["^Hudson'?s Detroit$", "glass", 0],
+    ["^Coleman A\\. Young Municipal Center$", "civic", 0],
+    ["^Detroit Institute of Arts$", "stone", 0],
+    ["^Fox Theatre$", "brick", 0],
+    ["^Fort Wayne$", "brick", 0],
+    ["^Ambassador Bridge$", "structure", 0],
+    ["^Gordie Howe International Bridge$", "structure", 9],
+    ["^Ford Field$", "modern", 0],
+    ["^Comerica Park$", "modern", 0],
+    ["^Little Caesars Arena$", "modern", 0],
+    ["^Caesars Windsor$", "glass", 0]
+  ]
+}
