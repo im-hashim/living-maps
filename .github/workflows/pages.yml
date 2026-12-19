@@ -1,0 +1,64 @@
+# Bake one city on GitHub's runner and publish it to its own Cloudflare Pages project. Run it by hand from the
+# Actions tab (Run workflow, then pick the city). Nothing runs on a push or a pull request.
+# It needs two repository secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (docs/CLOUDFLARE.md). Without them
+# the city is still baked and packed, and the folder is kept as a downloadable artifact for a day.
+name: pages
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: City folder under cities/, such as southeast-michigan
+        required: true
+      url:
+        description: The page's address, if not https://living-<city>.pages.dev
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ inputs.city }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      CITY: ${{ inputs.city }}
+      PROJECT: living-${{ inputs.city }}
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+    steps:
+      - uses: actions/checkout@v7
+      - name: The city exists
+        run: test -f "cities/$CITY/city.json" || { echo "::error::cities/$CITY/city.json is missing"; exit 1; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tests (the engine's, and this city's)
+        run: npm test
+      - name: Tools for the bake
+        run: python3 -m pip install --user uv && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Bake the city from public sources
+        run: npm run bake
+      - name: Build the page
+        run: npm run build
+      - name: Pack it for Pages
+        run: node tools/static-site.mjs dist web/public/city site "${{ inputs.url || format('https://living-{0}.pages.dev', inputs.city) }}"
+      - name: Keep the folder if there is nowhere to publish it
+        if: ${{ env.HAS_CF != 'true' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ env.PROJECT }}
+          path: site
+          retention-days: 1
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        if: ${{ env.HAS_CF == 'true' }}
+        working-directory: deploy/pages
+        run: |
+          npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || true
+          npx --yes wrangler@4 pages deploy ../../site --project-name "$PROJECT" --branch main --commit-dirty=true
