@@ -26,6 +26,11 @@ function geom(p: Int16Array, a: Uint8Array, i: Uint16Array | Uint32Array, r: num
   return g;
 }
 
+/** The ground the height grid covers, in scene coordinates (x east, z south), from a baked meta.json. */
+export function worldBox(m: Pick<CityMeta, 'gx0' | 'gn0' | 'gw' | 'gh' | 'cell'>) {
+  return { x0: m.gx0, x1: m.gx0 + (m.gw - 1) * m.cell, z0: -(m.gn0 + (m.gh - 1) * m.cell), z1: -m.gn0 };
+}
+
 /** Streams and level-of-details the baked city. */
 export class City {
   group = new THREE.Group();
@@ -59,7 +64,7 @@ export class City {
       const st = new THREE.DataTexture(new Uint8Array(b, 24), nw, nh, THREE.RedFormat); st.minFilter = st.magFilter = THREE.LinearFilter; st.wrapS = st.wrapT = THREE.ClampToEdgeWrapping; st.needsUpdate = true;
       shore.uShore.value = st; shore.uShoreBox.value.set(x, z, w, hh);
     } catch { /* sea still renders, without depth tint */ }
-    const sg = new THREE.PlaneGeometry(260000, 260000, 1, 1); sg.rotateX(-Math.PI / 2); { const a = sg.getAttribute('position'), q = new Float32Array(a.count * 4); for (let i = 0; i < a.count; i++) q.set([a.getX(i), a.getY(i), a.getZ(i), 0], i * 4); sg.setAttribute('pos4', new THREE.BufferAttribute(q, 4)); }
+    const wb = worldBox(m), sz = Math.max(260000, 2.4 * Math.max(wb.x1 - wb.x0, wb.z1 - wb.z0)), sg = new THREE.PlaneGeometry(sz, sz, 1, 1); sg.rotateX(-Math.PI / 2); { const a = sg.getAttribute('position'), q = new Float32Array(a.count * 4); for (let i = 0; i < a.count; i++) q.set([a.getX(i), a.getY(i), a.getZ(i), 0], i * 4); sg.setAttribute('pos4', new THREE.BufferAttribute(q, 4)); }
     this.sea = new THREE.Mesh(sg, this.mats.sea); this.sea.frustumCulled = false; this.sea.renderOrder = 9; /* after the land, so hidden water costs nothing */ this.group.add(this.sea);
   }
   height(x: number, z: number): number {
@@ -135,7 +140,7 @@ export class City {
     for (const t of this.tiles.values()) if (t.state === 2) for (const o of t.objs) o.visible = false;
     const gmask = new Map<string, number>(), bmask = new Map<string, number>(); this.casters.length = 0; this.lights.length = 0;
     const cp = cam.position; let miss = 0;
-    const X0 = this.meta.gx0 / 1000, X1 = X0 + (this.meta.gw - 1) / 32, Y0 = this.meta.gn0 / 1000, Y1 = Y0 + (this.meta.gh - 1) / 32;
+    const m0 = this.meta, X0 = m0.gx0 / 1000, X1 = X0 + ((m0.gw - 1) * m0.cell) / 1000, Y0 = m0.gn0 / 1000, Y1 = Y0 + ((m0.gh - 1) * m0.cell) / 1000;
     // near tiles in a window around the focus
     const reach = Math.ceil(Math.min(MID, cp.distanceTo(focus) * 2.2) / 1000) + 1, fx = Math.floor(focus.x / 1000), fy = Math.floor(-focus.z / 1000), rr = Math.min(reach, 20);
     for (let ty = Math.max(Y0, fy - rr); ty <= Math.min(Y1 - 1, fy + rr); ty++) for (let tx = Math.max(X0, fx - rr); tx <= Math.min(X1 - 1, fx + rr); tx++) {

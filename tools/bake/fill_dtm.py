@@ -1,4 +1,4 @@
-"""Build the 10 m ground elevation raster for the city from AWS Terrarium elevation tiles (z13)."""
+"""Build the ground elevation raster for the city (10 m, coarser for a wide region) from AWS Terrarium elevation tiles."""
 import sys, os, io, math, numpy as np, requests, concurrent.futures as cf
 from PIL import Image
 from scipy import ndimage
@@ -8,11 +8,11 @@ from geo import *
 R = sys.argv[1]
 os.makedirs(R, exist_ok=True)
 N_END = (TY1 + 1) * TILE
-w = int(round(((TX1 - TX0 + 1) * TILE) / 10))
-h = int(round(((TY1 - TY0 + 1) * TILE) / 10))
-Z = 13
-xs = GX0 + (np.arange(w) + .5) * 10
-ns = N_END - (np.arange(h) + .5) * 10
+w = int(round(((TX1 - TX0 + 1) * TILE) / DTM_STEP))
+h = int(round(((TY1 - TY0 + 1) * TILE) / DTM_STEP))
+Z = 13 - int(math.log2(DTM_STEP / 10))  # z13 is about 10 to 19 m a pixel; each halving of detail drops a level
+xs = GX0 + (np.arange(w) + .5) * DTM_STEP
+ns = N_END - (np.arange(h) + .5) * DTM_STEP
 lon, lat = inv(xs, ns)
 px = (lon + 180) / 360 * 2**Z * 256
 la = np.radians(lat)

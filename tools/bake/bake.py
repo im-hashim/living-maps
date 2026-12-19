@@ -24,7 +24,7 @@ from geo import *
 
 GEO, OUT = sys.argv[1], sys.argv[2]
 # what only someone local knows, all optional: {"fresh": [names of dammed or fresh water], "dense": [area names], "landmarks": [[regex, style, tint]]}
-BAKE = json.load(open(os.path.join(CITY_DIR, 'bake.json'), encoding='utf8')) if os.path.exists(os.path.join(CITY_DIR, 'bake.json')) else {}
+BAKE = BAKE_CFG
 ONLY = sys.argv[3] if len(sys.argv) > 3 else ''
 Q = 16.0
 for d in 'gfbmlt': os.makedirs(f'{OUT}/{d}', exist_ok=True)
@@ -47,7 +47,7 @@ log('water', len(ocean), len(inland), 'piers', len(piers))
 
 # height grid: smooth DTM from Terrarium, water filled from nearest shore
 dtm = np.load(GEO + '/ras/dtm10f.npy'); H10, W10 = dtm.shape; N_END = (TY1 + 1) * TILE
-T10 = Affine(10, 0, GX0, 0, -10, N_END)
+T10 = Affine(DTM_STEP, 0, GX0, 0, -DTM_STEP, N_END)
 wet_geoms = [g for g in ocean + [g for g, _ in inland] if not g.is_empty]
 wet = rasterize([(g, 1) for g in wet_geoms], out_shape=dtm.shape, transform=T10, dtype='u1', all_touched=True).astype(bool) if wet_geoms else np.zeros(dtm.shape, bool)
 pier_r = rasterize([(g, 1) for g in piers], out_shape=dtm.shape, transform=T10, dtype='u1').astype(bool) if piers else np.zeros_like(wet)
@@ -61,7 +61,7 @@ else:
 land10 = ndimage.gaussian_filter(land10, 0.9)
 land10 = np.maximum(land10, 1.15)
 gx = GX0 + np.arange(GW) * CELL; gn = GN0 + np.arange(GH) * CELL
-HG = ndimage.map_coordinates(land10, np.meshgrid((N_END - gn) / 10 - .5, (gx - GX0) / 10 - .5, indexing='ij'), order=1, mode='nearest').astype('f4')
+HG = ndimage.map_coordinates(land10, np.meshgrid((N_END - gn) / DTM_STEP - .5, (gx - GX0) / DTM_STEP - .5, indexing='ij'), order=1, mode='nearest').astype('f4')
 HG = np.round(HG * Q) / Q
 LOWG = ndimage.minimum_filter(ndimage.gaussian_filter(HG, 1), 13); LOWG = ndimage.gaussian_filter(LOWG, 4)
 log('height grid', HG.shape, float(HG.min()), float(HG.max()))

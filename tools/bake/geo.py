@@ -5,6 +5,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CITY_ID = os.environ.get('CITY') or 'boston'
 CITY_DIR = os.path.join(ROOT, 'cities', CITY_ID)
 CITY = json.load(open(os.path.join(CITY_DIR, 'city.json'), encoding='utf8'))
+_BAKE = os.path.join(CITY_DIR, 'bake.json')
+BAKE_CFG = json.load(open(_BAKE, encoding='utf8')) if os.path.exists(_BAKE) else {}
 LAT0, LON0 = CITY['center']['lat'], CITY['center']['lon']
 _p = math.radians(LAT0)
 M_LAT = 111132.954 - 559.822 * math.cos(2 * _p) + 1.175 * math.cos(4 * _p)
@@ -18,7 +20,23 @@ def to_local(geom):
     return shapely.transform(geom, lambda c: np.column_stack(fwd(c[:, 0], c[:, 1])))
 X0, N0 = (float(v) for v in fwd(W, S)); X1, N1 = (float(v) for v in fwd(E, N))
 TX0, TY0, TX1, TY1 = math.floor(X0 / TILE), math.floor(N0 / TILE), math.floor(X1 / TILE), math.floor(N1 / TILE)
-# global height grid: 32 cells per tile
-CELL = TILE / 32
+# global height grid: 32 cells per 1 km tile, or fewer when bake.json sets "heightCellsPerKm" for a wide region.
+# The grid is one texture on the phone, so neither side may pass MAX_GRID samples.
+MAX_GRID = 4096
+def cells_per_km(cfg):
+    k = cfg.get('heightCellsPerKm', 32)
+    if not (isinstance(k, int) and not isinstance(k, bool) and 4 <= k <= 32): raise SystemExit('bake.json "heightCellsPerKm" must be a whole number from 4 to 32')
+    return k
+def grid(tiles_x, tiles_y, k):
+    """cell size in metres and the grid's width and height in samples"""
+    gw, gh = tiles_x * k + 1, tiles_y * k + 1
+    if max(gw, gh) > MAX_GRID:
+        fit = (MAX_GRID - 1) // max(tiles_x, tiles_y)
+        raise SystemExit(f'the height grid would be {gw} by {gh} samples, over {MAX_GRID}: set bake.json "heightCellsPerKm" to {fit} or less' if fit >= 4 else f'the bounds span {max(tiles_x, tiles_y)} km, too wide for one world')
+    return TILE / k, gw, gh
+K = cells_per_km(BAKE_CFG)
 GX0, GN0 = TX0 * TILE, TY0 * TILE
-GW, GH = (TX1 - TX0 + 1) * 32 + 1, (TY1 - TY0 + 1) * 32 + 1
+CELL, GW, GH = grid(TX1 - TX0 + 1, TY1 - TY0 + 1, K)
+# the ground raster the grid is sampled from (10 m at full detail) and the shore field, coarser with the grid
+DTM_STEP = 10 * 32 / K
+SHORE_STEP = max(25 * 32 / K, max(GW, GH) * CELL / 4000)

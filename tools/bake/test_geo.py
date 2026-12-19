@@ -1,0 +1,31 @@
+"""python3 -m unittest tools/bake/test_geo.py: the height grid's size rules."""
+import os, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault('CITY', 'boston')
+import geo
+
+
+class Grid(unittest.TestCase):
+    def test_default_is_32_a_km(self):
+        self.assertEqual(geo.cells_per_km({}), 32)
+        self.assertEqual(geo.grid(51, 48, 32), (31.25, 1633, 1537))  # Boston as baked
+
+    def test_setting_is_a_whole_number_from_4_to_32(self):
+        for k in (4, 7, 16, 32): self.assertEqual(geo.cells_per_km({'heightCellsPerKm': k}), k)
+        for k in (3, 33, 16.5, '16', True):
+            with self.assertRaises(SystemExit): geo.cells_per_km({'heightCellsPerKm': k})
+
+    def test_wide_regions_fit_one_texture(self):
+        self.assertEqual(geo.grid(120, 120, 32)[1], 3841)            # the widest world at full detail
+        self.assertEqual(geo.grid(201, 157, 16)[1:], (3217, 2513))  # 200 km at 16 a km
+        self.assertEqual(geo.grid(541, 270, 7)[1:], (3788, 1891))    # 540 km at 7 a km
+        with self.assertRaises(SystemExit) as e: geo.grid(201, 157, 32)
+        self.assertIn('"heightCellsPerKm" to 20', str(e.exception))
+        with self.assertRaises(SystemExit) as e: geo.grid(1100, 10, 4)
+        self.assertIn('too wide', str(e.exception))
+
+    def test_rasters_follow_the_grid(self):
+        self.assertEqual(geo.K, 32); self.assertEqual(geo.DTM_STEP, 10); self.assertEqual(geo.SHORE_STEP, 25)
+
+
+if __name__ == '__main__': unittest.main()

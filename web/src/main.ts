@@ -5,6 +5,7 @@ import { Overlays } from './live/overlays.ts';
 import './style.css';
 import * as THREE from 'three';
 import { Engine, SoftwareOnly } from './engine/engine.ts';
+import { worldBox } from './engine/tiles.ts';
 import { isPhone } from './engine/device.ts';
 import { U } from './engine/env.ts';
 import { applySky, phenology } from './engine/sky.ts';
@@ -41,6 +42,7 @@ const OPENING = isPhone() ? CITY.view.openPhone ?? CITY.view.open : CITY.view.op
 // shareable camera in the URL hash
 const hash = /^#([-\d.]+),([-\d.]+),([\d.]+),([-\d.]+),([\d.]+)/.exec(location.hash); en.rig.snap(hash ? { x: +hash[1], z: +hash[2], dist: +hash[3], az: +hash[4], tilt: +hash[5] } : { ...OPENING, ...OPEN_FROM });
 try { await en.city.init((s) => prog(s === 'terrain' ? 'Raising the land' : s, 0.3)); } catch (e) { prog('The city files could not be loaded. Retrying shortly.', 0.06); setTimeout(() => location.reload(), 12000); throw e; }
+en.rig.fit(worldBox(en.city.meta));
 prog('Finding everyone', 0.5);
 const live = new Live(), fleet = new Fleet(en), world = new World(en, live, fleet), weather = new Weather(en), labels = new Labels(en), clock = new Clock(live, fleet, world); world.time = () => clock.now();
 document.body.insertBefore(labels.el, document.getElementById('ui')); labels.on = pref('labels', true);
