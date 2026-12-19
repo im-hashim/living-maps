@@ -12,7 +12,7 @@ if [ ! -s "$G/osm/region.osm.pbf" ]; then
   parts=""; i=0
   for u in $("$V/bin/python" -c "import json; d=json.load(open('$C/bake.json')); print(' '.join([d['osm']] + d.get('osm_more', [])))"); do
     f="$G/osm/src_$i.osm.pbf"; i=$((i + 1)); parts="$parts $f"
-    [ -s "$f" ] || { echo "downloading $u"; curl -fSL --retry 5 --retry-delay 15 --retry-all-errors -o "$f.part" "$u" && mv "$f.part" "$f"; }
+    [ -s "$f" ] || { echo "downloading $u"; curl -fSL --retry 8 --retry-delay 60 --retry-all-errors -o "$f.part" "$u" && mv "$f.part" "$f"; }
   done
   # shellcheck disable=SC2086  # the list is ours and holds no spaces
   "$V/bin/python" cities/_shared/bake/osm_merge.py "$G/osm/region.osm.pbf" $parts
