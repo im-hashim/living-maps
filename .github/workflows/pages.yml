@@ -10,8 +10,13 @@ on:
       target:
         description: A city folder under cities/ (detroit) or a site under deploy/sites/ (michigan)
         required: true
+      parts_from:
+        description: To publish again without baking, the number of an earlier run of this workflow for the same target (its parts are kept for a day)
+        required: false
+        default: ''
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: pages-${{ inputs.target }}
   cancel-in-progress: false
@@ -28,8 +33,10 @@ jobs:
       - id: p
         env:
           TARGET: ${{ inputs.target }}
+          PARTS_FROM: ${{ inputs.parts_from }}
         run: |
           node -e '
+            if (!/^\d*$/.test(process.env.PARTS_FROM)) throw new Error("parts_from is the number of an earlier run, or empty");
             const fs = require("fs"), t = process.env.TARGET, out = (k, v) => fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
             if (!/^[a-z0-9-]+$/.test(t)) throw new Error("target is a folder name such as detroit or michigan");
             const site = `deploy/sites/${t}.json`;
@@ -46,6 +53,7 @@ jobs:
 
   bake:
     needs: plan
+    if: ${{ inputs.parts_from == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -83,6 +91,7 @@ jobs:
 
   publish:
     needs: [plan, bake]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.bake.result == 'success' || (inputs.parts_from != '' && needs.bake.result == 'skipped')) }}
     runs-on: ubuntu-latest
     env:
       PROJECT: ${{ needs.plan.outputs.project }}
@@ -94,6 +103,8 @@ jobs:
           pattern: part-*
           path: site
           merge-multiple: true
+          run-id: ${{ inputs.parts_from || github.run_id }}
+          github-token: ${{ github.token }}
       - name: The front page of a site of regions
         if: ${{ needs.plan.outputs.site != '' }}
         run: node tools/site-landing.mjs "${{ needs.plan.outputs.site }}" site

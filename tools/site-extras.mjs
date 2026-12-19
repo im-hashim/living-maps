@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The last files of a Pages site, written once every city in it is packed:  node tools/site-extras.mjs <site>
 //  - manifest.json at the top lists the cities in the site and where each one's city/manifest.json is.
-//  - _headers lets pages on other sites read the manifests, the pack index, meta.json and the packs
+//  - _headers lets pages on other sites read both kinds of manifest, meta.json and the packs (with the pack index)
 //    (Access-Control-Allow-Origin: *). Nothing else gets that header.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,7 +16,7 @@ export function cityPaths(site) {
 }
 export function headers(paths) {
   const open = ['  Access-Control-Allow-Origin: *', '  Access-Control-Expose-Headers: Content-Length, ETag'];
-  return paths.flatMap((p) => { const c = p ? `/${p}/city` : '/city'; return [`${c}/manifest.json`, `${c}/meta.json`, `${c}/pk/*`].flatMap((r) => [r, ...open]); }).join('\n') + '\n';
+  return ['/manifest.json', ...paths.flatMap((p) => { const c = p ? `/${p}/city` : '/city'; return [`${c}/manifest.json`, `${c}/meta.json`, `${c}/pk/*`]; })].flatMap((r) => [r, ...open]).join('\n') + '\n';
 }
 export function siteManifest(site, paths) {
   return {

@@ -56,7 +56,7 @@ describe('a city served from a static host', () => {
     expect(cityPaths(site)).toEqual(['north']);
     const h = headers(['', 'north']);
     expect(h).toContain('/north/city/pk/*\n  Access-Control-Allow-Origin: *'); expect(h).toContain('/city/manifest.json\n');
-    expect(h).not.toMatch(/^\/\*$/m);
+    expect(h).not.toMatch(/^\/\*$/m); expect(h.startsWith('/manifest.json\n  Access-Control-Allow-Origin: *')).toBe(true);
     expect(siteManifest(site, ['north']).cities).toEqual([{ id: 'detroit', name: 'Detroit', path: '/north/', manifest: '/north/city/manifest.json', bounds: m.bounds }]);
   });
   it('knows a map-only site from the answer its host gives for /api', async () => {
