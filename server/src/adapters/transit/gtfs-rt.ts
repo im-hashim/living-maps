@@ -22,14 +22,23 @@ export function kindOf(t: number | undefined): EntityKind {
   return 'bus';
 }
 
+/** The address and headers for a request that carries a key: in a header (Authorization by default) or, for "?name", in the query. */
+export function keyed(url: string, key?: string, keyIn = 'Authorization'): [string, { headers?: Record<string, string> }] {
+  if (!key) return [url, {}];
+  if (keyIn.startsWith('?')) { const u = new URL(url); u.searchParams.set(keyIn.slice(1), key); return [u.href, {}]; }
+  return [url, { headers: { [keyIn]: key } }];
+}
+
 export default (CITY.transit ?? []).map((f) => {
   const id = 'transit-' + f.id; let routes: { at: number; r: Record<string, GtfsRoute> } | undefined;
   return defineAdapter({
     id,
     intervalMs: 15e3,
     staleAfterMs: 120e3,
+    // an agency that hands out keys: dormant until the key is set, and the key never reaches the browser
+    ...(f.key ? { requires: [f.key] } : {}),
     async poll(ctx) {
-      const d = vehiclePositions(await ctx.buffer(f.vehicles, { timeoutMs: 12e3 })), now = Date.now();
+      const [url, auth] = keyed(f.vehicles, f.key && ctx.secret(f.key), f.keyIn), d = vehiclePositions(await ctx.buffer(url, { ...auth, timeoutMs: 12e3 })), now = Date.now();
       if (f.gtfs && (!routes || now - routes.at > 24 * 3600e3)) {
         // a failed download keeps yesterday's names and is tried again in an hour
         const r = await ctx.buffer(f.gtfs, { timeoutMs: 60e3 }).then(gtfsRoutes).catch(() => undefined);

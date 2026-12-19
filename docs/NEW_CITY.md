@@ -104,7 +104,10 @@ If an agency publishes GTFS-realtime vehicle positions, it needs no code. Add it
 ```
 
 `vehicles` is the positions feed and `gtfs` is the agency's static GTFS zip, used for route names, colours and kinds. The feed is
-named `transit-kcm`, and needs a source record of that name (next section). Put the same zip under `"gtfs"` in `bake.json` and
+named `transit-kcm`, and needs a source record of that name (next section). An agency that hands out API keys gets
+`"key": "SWIFTLY_API_KEY"` (the name of an environment variable, never the key itself) and, if the key does not go in the
+`Authorization` header, `"keyIn": "x-api-key"` or `"keyIn": "?api_key"` for a query parameter. The feed then sleeps until
+that variable is set in `.env`, and the key never reaches the browser. Put the same zip under `"gtfs"` in `bake.json` and
 bake again, and trains run on their own lines. [The Mobility Database](https://mobilitydatabase.org/) lists feeds by place.
 
 Check it against the real service before you start the server:
