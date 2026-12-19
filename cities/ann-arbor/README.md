@@ -14,5 +14,5 @@ CITY=ann-arbor npm test
 - **Also**: NWS alerts and storm reports, the Huron River gauge (USGS), Detroit Metro status and pilot reports, and the
   engine's aircraft, weather, sky, earthquakes and wildlife.
 
-Waiting on you: TheRide's realtime API is by request (theride.org/business/software-developers). An optional
-`USGS_API_KEY` lifts the river gauge's request limit. See `TRACEABILITY.md`.
+TheRide's realtime API is given out on request (theride.org/business/software-developers). An optional
+`USGS_API_KEY` lifts the river gauge's request limit. See `TESTS.md`.

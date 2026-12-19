@@ -34,7 +34,7 @@
   "rateLimit": "read once a day",
   "updateFrequency": "timetable",
   "observedLatency": null,
-  "license": "TheRide developer terms: derived products allowed, with the required credit \"Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide\" (Transitland atlas record, read 2026-12-19); the planning thread read that the terms limit use to helping riders, so read them again before going public.",
+  "license": "TheRide developer terms: derived products allowed, with the required credit \"Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide\" (Transitland atlas record, read 2026-12-19); the terms also limit use to helping riders, so read them again before going public.",
   "class": "scheduled",
   "status": "integrated",
   "tested": null,

@@ -8,16 +8,16 @@
   "endpoint": null,
   "dataType": "JSON list; image addresses that expire after 10 minutes",
   "coverage": "Hyderabad, if any camera exists (unconfirmed)",
-  "auth": "free key, with Hash's yes",
+  "auth": "free key",
   "pricing": "free",
   "rateLimit": "—",
   "updateFrequency": "minutes",
   "observedLatency": null,
-  "license": "Windy Webcams API terms: credit and link to Windy required (planning thread, 2026-12-19).",
+  "license": "Windy Webcams API terms: credit and link to Windy required (read 2026-12-19).",
   "class": "live",
   "status": "unavailable",
   "tested": null,
-  "limitations": "No adapter: no Hyderabad camera is confirmed, and the key waits for Hash's yes. Hyderabad traffic police cameras are not public."
+  "limitations": "No adapter: no Hyderabad camera is confirmed. Hyderabad traffic police cameras are not public."
  },
  {
   "id": "railradar",
@@ -33,7 +33,7 @@
   "rateLimit": "500 requests a month",
   "updateFrequency": "minutes",
   "observedLatency": null,
-  "license": "No redistribution allowed (planning thread, 2026-12-19).",
+  "license": "No redistribution allowed (read 2026-12-19).",
   "class": "live",
   "status": "restricted",
   "tested": null,

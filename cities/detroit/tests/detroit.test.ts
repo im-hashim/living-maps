@@ -4,7 +4,7 @@ import { loadAdapters, loadRegistry } from '../../../server/src/core/load.ts';
 import { cameras } from '../../_shared/ca/on511.ts';
 import { distM } from '../../../server/src/core/adapter.ts';
 
-// What must stay true of Living Detroit. IDs refer to cities/detroit/TRACEABILITY.md.
+// What must stay true of Living Detroit. IDs refer to cities/detroit/TESTS.md.
 const KM_LAT = 111.2, KM_LON = 111.32 * Math.cos((CITY.center.lat * Math.PI) / 180), CELLS_PER_KM = 32;
 
 describe('Living Detroit', async () => {

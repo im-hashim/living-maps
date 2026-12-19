@@ -62,7 +62,7 @@
   "class": "live",
   "status": "needs-key",
   "tested": null,
-  "limitations": "Dormant until SWIFTLY_API_KEY is set. Hash signs up for the key and reads the licence.",
+  "limitations": "Dormant until SWIFTLY_API_KEY is set. The key comes with Swiftly's licence, to be read before use.",
   "adapter": "server/src/adapters/transit/gtfs-rt.ts",
   "activation": "Set SWIFTLY_API_KEY in .env"
  },

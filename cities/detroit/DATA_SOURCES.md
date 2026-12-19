@@ -1,6 +1,6 @@
 # Data sources
 
-Generated 2026-12-19 05:59 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
+Generated 2026-12-19 06:24 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
 
 **29 sources investigated.** 19 integrated with no credentials, 7 integrated but waiting for a key, 0 baked into the city, 0 verified but not integrated, 1 restricted by terms or access, 1 unavailable, 1 rejected.
 
@@ -39,7 +39,7 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 | [QLine streetcar](https://qlinedetroit.com/) | QLine Detroit (M-1 Rail) | live | – | – | – | Static GTFS: use and derived products allowed without attri… | Served from the vendor's S3 bucket; the address may change with the vendor. |
 | [Transit Windsor buses](https://www.citywindsor.ca/residents/transitwindsor) | Transit Windsor | live | – | – | – | Open Government Licence – The Corporation of the City of Wi… | The Windsor side of the box. Served by the city's vendor host, mapstrat.com. |
 | [Open Waters AIS](https://openwaters.io/api/ais/) | Open Waters | live | – | – | median 40 s, 90% under … | Free personal use, beta, no SLA. Volunteer-receiver data CC… | Depends on volunteer receivers near the harbor; one station supplies most positions. Aids to navigation and base stations are dropped. Boat… |
-| [Detroit River and Lake St. Clair levels](https://api.tidesandcurrents.noaa.gov/api/prod/) | NOAA CO-OPS | live | – | – | – | U.S. government work, public domain | Heights above Low Water Datum. Shown as gauges only: the lakes have no tide, and the engine's tide setting would label lake level as tide (… |
+| [Detroit River and Lake St. Clair levels](https://api.tidesandcurrents.noaa.gov/api/prod/) | NOAA CO-OPS | live | – | – | – | U.S. government work, public domain | Heights above Low Water Datum. Shown as gauges only: the lakes have no tide, and the engine's tide setting would label lake level as tide. |
 | [Current weather at the city's centre](https://open-meteo.com/en/docs) | Open-Meteo | near-real-time | – | – | – | CC BY 4.0, non-commercial free tier | A weather model, not a station: readings are marked estimated. A city with its own weather service replaces this feed with one of the same … |
 
 ## Restricted (1)

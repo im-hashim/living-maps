@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { CITY } from '../../../shared/city.ts';
 import { loadAdapters, loadRegistry } from '../../../server/src/core/load.ts';
 
-// What must stay true of Living Ann Arbor. IDs refer to cities/ann-arbor/TRACEABILITY.md.
+// What must stay true of Living Ann Arbor. IDs refer to cities/ann-arbor/TESTS.md.
 describe('Living Ann Arbor', async () => {
   const reg = loadRegistry(), ad = await loadAdapters(), b = CITY.bounds;
   const inside = (lat: number, lon: number) => lat > b.south && lat < b.north && lon > b.west && lon < b.east;
