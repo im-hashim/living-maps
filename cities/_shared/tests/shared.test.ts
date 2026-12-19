@@ -91,3 +91,18 @@ describe('METAR and OpenAQ', () => {
     expect(aqStation(loc, [{ sensorsId: 2, value: 40, datetime: { utc: '2026-12-18T09:00:00Z' } }], now)).toBeUndefined();
   });
 });
+
+import { latest as usgsLatest, gauge as usgsGauge } from '../us/usgs.ts';
+
+describe('USGS river gauges', () => {
+  it('converts gage height in feet and discharge in cubic feet a second, and keeps the newest time', () => {
+    const l = usgsLatest([
+      { properties: { parameter_code: '00065', value: '3.5', unit_of_measure: 'ft', time: '2026-12-19T10:00:00Z' } },
+      { properties: { parameter_code: '00060', value: 300, unit_of_measure: 'ft^3/s', time: '2026-12-19T10:15:00Z' } },
+      { properties: { parameter_code: '00010', value: 4, unit_of_measure: 'degC', time: '2026-12-19T11:00:00Z' } },
+    ]);
+    expect(l.heightM).toBeCloseTo(1.0668, 4); expect(l.flowM3s).toBeCloseTo(8.495, 3); expect(l.t).toBe(Date.parse('2026-12-19T10:15:00Z'));
+    expect(usgsGauge('rivers', { site: '1', label: 'R', lat: 0, lon: 0 }, l)!.props!.readings).toEqual([{ name: 'Gage height', value: 1.07, unit: 'm' }, { name: 'Flow', value: 8.5, unit: 'm³/s' }]);
+    expect(usgsGauge('rivers', { site: '1', label: 'R', lat: 0, lon: 0 }, usgsLatest([]))).toBeUndefined();
+  });
+});
