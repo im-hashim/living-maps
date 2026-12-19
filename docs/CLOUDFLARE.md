@@ -39,7 +39,8 @@ Workers cannot run it: a free Worker gets 10 ms of computing per request. So the
    put another name in `deploy/pages/projects.json` (or the site's file) and run again.
 4. Without the two secrets the run still bakes and packs everything, and keeps the folder as a download for a day.
 5. To publish again without baking (after a change to the front page, `_headers` or the manifests), run it with
-   **parts_from** set to the number of an earlier run for the same target from the last day. Each site also gets a
+   **parts_from** set to the number of an earlier run for the same target from the last day (several, separated by
+   commas, to combine them). For a site, **regions** bakes only the regions named, to be published with the others later. Each site also gets a
    `manifest.json` and open access to its tiles for other programs; see `docs/MANIFEST.md`.
 
 ## The live server (optional)
