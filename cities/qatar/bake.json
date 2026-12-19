@@ -1,0 +1,101 @@
+{
+  "osm": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+  "heightCellsPerKm": 20,
+  "names": [
+    "en",
+    "ar"
+  ],
+  "fresh": [],
+  "landmarks": [
+    [
+      "^Museum of Islamic Art$",
+      "stone",
+      9
+    ],
+    [
+      "^National Museum of Qatar$",
+      "modern",
+      0
+    ],
+    [
+      "^Aspire Tower$|^The Torch",
+      "glass",
+      0
+    ],
+    [
+      "^Doha Tower$|^Burj Doha$",
+      "glass",
+      0
+    ],
+    [
+      "^Tornado Tower$",
+      "glass",
+      0
+    ],
+    [
+      "^Lusail Stadium$|^Lusail Iconic Stadium$",
+      "structure",
+      0
+    ],
+    [
+      "^Khalifa International Stadium$",
+      "structure",
+      0
+    ],
+    [
+      "^Education City Stadium$",
+      "structure",
+      0
+    ],
+    [
+      "^Al Bayt Stadium$",
+      "structure",
+      0
+    ],
+    [
+      "^Al Janoub Stadium$",
+      "structure",
+      0
+    ],
+    [
+      "^Stadium 974$|^Ras Abu Aboud Stadium$",
+      "industrial",
+      0
+    ],
+    [
+      "^Al Thumama Stadium$",
+      "structure",
+      9
+    ],
+    [
+      "^Ahmad bin Ali Stadium$",
+      "structure",
+      0
+    ],
+    [
+      "^Qatar National Library$",
+      "modern",
+      0
+    ],
+    [
+      "^Al Zubarah Fort$|^Zubarah Fort$",
+      "stone",
+      0
+    ],
+    [
+      "^Al Koot Fort$",
+      "stone",
+      3
+    ],
+    [
+      "^Imam Muhammad ibn Abd al-Wahhab Mosque$|^State Grand Mosque$",
+      "stone",
+      3
+    ],
+    [
+      "^Katara Cultural Village Mosque$|^Katara Mosque$",
+      "stone",
+      0
+    ]
+  ]
+}

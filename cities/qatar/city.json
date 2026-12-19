@@ -1,0 +1,358 @@
+{
+  "v": 1,
+  "id": "qatar",
+  "name": "Qatar",
+  "title": "Living Qatar",
+  "region": "The whole peninsula, from Ruwais to Khor Al Adaid",
+  "description": "The Qatar peninsula as one live miniature: the towers of West Bay, Lusail, the old souq and the desert coast, with aircraft over Hamad International, ships in the Gulf and the weather as it is.",
+  "tz": "Asia/Qatar",
+  "units": "metric",
+  "seasons": "evergreen",
+  "center": {
+    "lat": 25.325,
+    "lon": 51.21
+  },
+  "bounds": {
+    "south": 24.45,
+    "west": 50.72,
+    "north": 26.2,
+    "east": 51.7
+  },
+  "air": {
+    "lat": 25.3,
+    "lon": 51.3,
+    "nm": 80
+  },
+  "sea": [
+    24.45,
+    50.72,
+    26.2,
+    51.9
+  ],
+  "airport": {
+    "icao": "OTHH",
+    "iata": "DOH",
+    "name": "Hamad International",
+    "lat": 25.2745,
+    "lon": 51.60833,
+    "groundM": 4,
+    "geoidM": -30,
+    "runways": [
+      [
+        "16L",
+        25.29617,
+        51.60883,
+        "34R",
+        25.2555,
+        51.62683
+      ],
+      [
+        "16R",
+        25.291,
+        51.58967,
+        "34L",
+        25.25533,
+        51.6055
+      ]
+    ]
+  },
+  "view": {
+    "open": {
+      "x": 32320,
+      "z": 280,
+      "dist": 5200,
+      "az": 300,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": 32320,
+      "z": 280,
+      "dist": 6800,
+      "az": 300,
+      "tilt": 32
+    }
+  },
+  "places": [
+    [
+      "Doha · الدوحة",
+      {
+        "x": 32550,
+        "z": 4240,
+        "dist": 5200,
+        "az": 300,
+        "tilt": 32
+      }
+    ],
+    [
+      "Whole country",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 215000,
+        "az": 0,
+        "tilt": 50
+      }
+    ],
+    [
+      "West Bay",
+      {
+        "x": 32320,
+        "z": 280,
+        "dist": 2600,
+        "az": 300,
+        "tilt": 34
+      }
+    ],
+    [
+      "Souq Waqif · سوق واقف",
+      {
+        "x": 32550,
+        "z": 4240,
+        "dist": 1200,
+        "az": 20,
+        "tilt": 36
+      }
+    ],
+    [
+      "Museum of Islamic Art",
+      {
+        "x": 33160,
+        "z": 3270,
+        "dist": 1200,
+        "az": 200,
+        "tilt": 34
+      }
+    ],
+    [
+      "Corniche",
+      {
+        "x": 32220,
+        "z": 2220,
+        "dist": 3000,
+        "az": 330,
+        "tilt": 32
+      }
+    ],
+    [
+      "Katara",
+      {
+        "x": 31720,
+        "z": -3880,
+        "dist": 1800,
+        "az": 300,
+        "tilt": 34
+      }
+    ],
+    [
+      "The Pearl",
+      {
+        "x": 34330,
+        "z": -4980,
+        "dist": 2400,
+        "az": 300,
+        "tilt": 34
+      }
+    ],
+    [
+      "Lusail · لوسيل",
+      {
+        "x": 28190,
+        "z": -10520,
+        "dist": 4200,
+        "az": 330,
+        "tilt": 34
+      }
+    ],
+    [
+      "Education City",
+      {
+        "x": 23160,
+        "z": 1110,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Al Rayyan · الريان",
+      {
+        "x": 21590,
+        "z": 3670,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Al Wakrah · الوكرة",
+      {
+        "x": 39600,
+        "z": 16980,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Hamad International Airport",
+      {
+        "x": 40080,
+        "z": 5750,
+        "dist": 5200,
+        "az": 340,
+        "tilt": 36
+      }
+    ],
+    [
+      "Mesaieed · مسيعيد",
+      {
+        "x": 34230,
+        "z": 37110,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Al Khor · الخور",
+      {
+        "x": 29780,
+        "z": -39760,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Ras Laffan",
+      {
+        "x": 32220,
+        "z": -64250,
+        "dist": 5200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Al Ruwais · الرويس",
+      {
+        "x": -1010,
+        "z": -89070,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Al Zubarah Fort",
+      {
+        "x": -18220,
+        "z": -72340,
+        "dist": 1600,
+        "az": 30,
+        "tilt": 34
+      }
+    ],
+    [
+      "Dukhan · دخان",
+      {
+        "x": -42790,
+        "z": -11080,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Khor Al Adaid · خور العديد",
+      {
+        "x": 12080,
+        "z": 80310,
+        "dist": 12000,
+        "az": 340,
+        "tilt": 40
+      }
+    ]
+  ],
+  "labels": {
+    "water": [
+      [
+        "Doha Bay",
+        34740,
+        2220,
+        30
+      ],
+      [
+        "The Gulf",
+        59400,
+        -69240,
+        120
+      ],
+      [
+        "The Gulf",
+        -41280,
+        24920,
+        120
+      ],
+      [
+        "Khor Al Adaid",
+        15100,
+        78100,
+        60
+      ],
+      [
+        "Dawhat Salwa",
+        -41280,
+        41540,
+        60
+      ],
+      [
+        "Khor Al Khor",
+        32220,
+        -38220,
+        20
+      ]
+    ]
+  },
+  "text": {
+    "picture": "Doha's West Bay towers and the Corniche as a 3D miniature at dusk",
+    "searchHint": "Try “Souq Waqif”, “Lusail”, “The Pearl”, “Al Khor” or “Zubarah”.",
+    "layers": {
+      "buoys": "Airport weather",
+      "air-sensors": "Air quality"
+    },
+    "credits": [
+      "Map: © ",
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      " and Overture Maps Foundation, labelled in English and Arabic. Airport weather: NOAA Aviation Weather Center. Also: ",
+      [
+        "adsb.fi",
+        "https://adsb.fi/"
+      ],
+      " and ",
+      [
+        "adsb.lol",
+        "https://adsb.lol/"
+      ],
+      " (ODbL), ",
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/"
+      ],
+      " (CC BY 4.0), ",
+      [
+        "iNaturalist",
+        "https://www.inaturalist.org/"
+      ],
+      ", CelesTrak, USGS and NASA JPL. Military sites are drawn but not named. Street traffic is simulated. "
+    ],
+    "more": [
+      "Doha Metro, the Lusail tram and Karwa buses publish no open timetable or live positions, so no trains or buses run here yet. Their lines are drawn from OpenStreetMap."
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/im-hashim/living-michigan"
+}
