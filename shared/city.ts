@@ -64,6 +64,8 @@ export interface City {
   /** which side of the road traffic keeps to: "right" (the default) or "left", as in India, the UK or Japan. The simulated
    * ambient traffic follows it. */
   drive?: 'right' | 'left';
+  /** up to four circles [lat, lon, metres] where the simulated street traffic is not drawn, such as around a holy site */
+  quiet?: [number, number, number][];
   view: { open: Pose; openPhone?: Pose };
   /** saved views offered under Places */
   places?: [string, Partial<Pose>][];
@@ -149,6 +151,7 @@ export function check(c: any, id: string): City {
   const web = (v: unknown) => { try { return typeof v === 'string' && new URL(v).protocol === 'https:'; } catch { return false; } };
   if (c.units !== undefined && c.units !== 'us' && c.units !== 'metric') bad('"units" is "us" or "metric"');
   if (c.drive !== undefined && c.drive !== 'right' && c.drive !== 'left') bad('"drive" is "right" or "left"');
+  if (c.quiet !== undefined && !(Array.isArray(c.quiet) && c.quiet.length <= 4 && c.quiet.every((q: any) => Array.isArray(q) && q.length === 3 && num(q[0], -90, 90) && num(q[1], -180, 180) && num(q[2], 1, 20000)))) bad('"quiet" is up to four [lat, lon, metres] circles, each up to 20 km');
   if (c.by !== undefined && (typeof c.by?.name !== 'string' || !c.by.name || (c.by.url !== undefined && !web(c.by.url)))) bad('"by" needs a name, and its "url" must be an https address');
   if (c.home !== undefined && !web(c.home)) bad('"home" must be an https address');
   if (c.repo !== undefined && !web(c.repo)) bad('"repo" must be an https address');

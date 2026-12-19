@@ -47,6 +47,8 @@ Then check what it guessed:
 
 - **`drive`.** `"left"` for a place that drives on the left (India, the UK, Japan): the simulated ambient traffic keeps left.
   Left out, it keeps right.
+- **`quiet`.** Up to four `[lat, lon, metres]` circles where the simulated street traffic is not drawn, for a place where
+  made-up cars would be wrong, such as the streets around a holy site. Real vehicles from feeds still show.
 
 Every field is described in [`shared/city.ts`](../shared/city.ts), and the server says plainly what is wrong with the file when it starts.
 
