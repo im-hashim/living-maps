@@ -1,0 +1,75 @@
+{
+  "osm": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf",
+  "heightCellsPerKm": 20,
+  "gtfs": [
+    "https://connect.ridetherapid.org/InfoPoint/gtfs-zip.ashx",
+    "https://trackmybus.kmetro.org/InfoPoint/GTFS-Zip.ashx",
+    "https://muskegon.connexionz.net/rtt/public/utility/gtfs.aspx",
+    "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/14960/MAXGTFS.zip",
+    "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/5397/battlecreek_mi_gtfs.zip",
+    "https://myride.mijata.org/gtfs/google_transit.zip",
+    "https://gtfs.remix.com/harbor_transit_us.zip",
+    "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13299/GTFS_TCATA.zip"
+  ],
+  "fresh": [
+    "Lake Michigan",
+    "Grand River",
+    "Kalamazoo River",
+    "St. Joseph River",
+    "Muskegon Lake",
+    "Lake Macatawa",
+    "Gull Lake",
+    "Lake",
+    "River",
+    "Creek",
+    "Pond",
+    "Drain"
+  ],
+  "landmarks": [
+    [
+      "^Michigan State Capitol$",
+      "stone",
+      0
+    ],
+    [
+      "^Beaumont Tower$",
+      "brick",
+      0
+    ],
+    [
+      "^Spartan Stadium$",
+      "structure",
+      0
+    ],
+    [
+      "^Van Andel Arena$",
+      "modern",
+      0
+    ],
+    [
+      "^DeVos Place$",
+      "modern",
+      0
+    ],
+    [
+      "^Amway Grand Plaza",
+      "glass",
+      0
+    ],
+    [
+      "^Gerald R\\. Ford Presidential Museum$",
+      "modern",
+      0
+    ],
+    [
+      "^Kellogg",
+      "modern",
+      0
+    ],
+    [
+      "^Waldo Stadium$",
+      "structure",
+      0
+    ]
+  ]
+}

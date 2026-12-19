@@ -1,0 +1,379 @@
+{
+  "v": 1,
+  "id": "southwest-michigan",
+  "name": "Southwest Michigan",
+  "title": "Living Southwest Michigan",
+  "region": "Grand Rapids, Lansing and Kalamazoo to the Lake Michigan shore",
+  "description": "Grand Rapids, Lansing, Kalamazoo, Battle Creek, Holland and Muskegon as one live region, with city and campus buses, the Grand and Kalamazoo rivers, the Lake Michigan shore and Gerald R. Ford International.",
+  "tz": "America/Detroit",
+  "units": "us",
+  "center": {
+    "lat": 42.63,
+    "lon": -85.45
+  },
+  "bounds": {
+    "south": 41.76,
+    "west": -86.6,
+    "north": 43.5,
+    "east": -84.3
+  },
+  "air": {
+    "lat": 42.63,
+    "lon": -85.45,
+    "nm": 80
+  },
+  "sea": [
+    41.76,
+    -87.0,
+    43.5,
+    -86.0
+  ],
+  "airport": {
+    "icao": "KGRR",
+    "iata": "GRR",
+    "name": "Gerald R. Ford International",
+    "lat": 42.88083,
+    "lon": -85.52283,
+    "groundM": 242,
+    "geoidM": -34,
+    "runways": [
+      [
+        "8R",
+        42.87667,
+        -85.54217,
+        "26L",
+        42.88083,
+        -85.50533
+      ],
+      [
+        "17",
+        42.8895,
+        -85.51933,
+        "35",
+        42.8665,
+        -85.5145
+      ],
+      [
+        "8L",
+        42.88883,
+        -85.54017,
+        "26R",
+        42.89083,
+        -85.52167
+      ]
+    ]
+  },
+  "transit": [
+    {
+      "id": "therapid",
+      "name": "The Rapid",
+      "vehicles": "https://connect.ridetherapid.org/infopoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+      "gtfs": "https://connect.ridetherapid.org/InfoPoint/gtfs-zip.ashx"
+    },
+    {
+      "id": "kmetro",
+      "name": "Kalamazoo Metro",
+      "vehicles": "https://trackmybus.kmetro.org/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+      "gtfs": "https://trackmybus.kmetro.org/InfoPoint/GTFS-Zip.ashx"
+    },
+    {
+      "id": "mats",
+      "name": "Muskegon Area Transit",
+      "vehicles": "https://muskegon.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+      "gtfs": "https://muskegon.connexionz.net/rtt/public/utility/gtfs.aspx"
+    },
+    {
+      "id": "max",
+      "name": "Macatawa Area Express",
+      "gtfs": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/14960/MAXGTFS.zip",
+      "max": 30
+    },
+    {
+      "id": "battlecreek",
+      "name": "Battle Creek Transit",
+      "gtfs": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/5397/battlecreek_mi_gtfs.zip",
+      "max": 30
+    },
+    {
+      "id": "jata",
+      "name": "Jackson Area Transportation Authority",
+      "gtfs": "https://myride.mijata.org/gtfs/google_transit.zip",
+      "max": 30
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor Transit",
+      "gtfs": "https://gtfs.remix.com/harbor_transit_us.zip",
+      "max": 20
+    },
+    {
+      "id": "tcata",
+      "name": "Twin Cities Area Transportation Authority",
+      "gtfs": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13299/GTFS_TCATA.zip",
+      "max": 20
+    },
+    {
+      "id": "amtrak",
+      "name": "Amtrak",
+      "gtfs": "https://content.amtrak.com/content/gtfs/GTFS.zip",
+      "max": 12
+    }
+  ],
+  "view": {
+    "open": {
+      "x": -17890,
+      "z": -37040,
+      "dist": 4600,
+      "az": 340,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": -17890,
+      "z": -37040,
+      "dist": 6000,
+      "az": 340,
+      "tilt": 32
+    }
+  },
+  "places": [
+    [
+      "Grand Rapids",
+      {
+        "x": -17890,
+        "z": -37040,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Whole region",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 215000,
+        "az": 0,
+        "tilt": 50
+      }
+    ],
+    [
+      "Lansing and the Capitol",
+      {
+        "x": 73370,
+        "z": -11520,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "East Lansing and Michigan State",
+      {
+        "x": 79640,
+        "z": -10560,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Kalamazoo",
+      {
+        "x": -11250,
+        "z": 37580,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Battle Creek",
+      {
+        "x": 22170,
+        "z": 34300,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Jackson",
+      {
+        "x": 86020,
+        "z": 42670,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Holland",
+      {
+        "x": -54050,
+        "z": -17500,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Saugatuck",
+      {
+        "x": -61600,
+        "z": -2840,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "South Haven",
+      {
+        "x": -67560,
+        "z": 25210,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "St. Joseph and Benton Harbor",
+      {
+        "x": -83670,
+        "z": 57430,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Niles",
+      {
+        "x": -65970,
+        "z": 88890,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Grand Haven",
+      {
+        "x": -63850,
+        "z": -48110,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Muskegon",
+      {
+        "x": -65490,
+        "z": -67120,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Gerald R. Ford International Airport",
+      {
+        "x": -5970,
+        "z": -27860,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ]
+  ],
+  "labels": {
+    "water": [
+      [
+        "Lake Michigan",
+        -82030,
+        -7780,
+        160
+      ],
+      [
+        "Grand River",
+        -18870,
+        -36660,
+        12
+      ],
+      [
+        "Grand River",
+        73010,
+        -13330,
+        10
+      ],
+      [
+        "Kalamazoo River",
+        -8200,
+        37770,
+        10
+      ],
+      [
+        "St. Joseph River",
+        -66440,
+        87760,
+        12
+      ],
+      [
+        "Muskegon Lake",
+        -69720,
+        -66650,
+        20
+      ],
+      [
+        "Lake Macatawa",
+        -57420,
+        -16660,
+        20
+      ],
+      [
+        "Gull Lake",
+        3280,
+        25550,
+        16
+      ]
+    ]
+  },
+  "text": {
+    "picture": "Downtown Grand Rapids and the Grand River as a 3D miniature in autumn",
+    "searchHint": "Try “Grand Rapids”, “Michigan State”, “Holland”, “Route 4” or “Lake Michigan”.",
+    "layers": {
+      "buoys": "Water levels and river gauges"
+    },
+    "credits": [
+      "Map: © ",
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      " and Overture Maps Foundation. The Rapid, Kalamazoo Metro and Muskegon Area Transit live; Macatawa Area Express, Battle Creek Transit, JATA, Harbor Transit, Twin Cities Area Transportation Authority and Amtrak placed by their timetables, not by GPS. Weather alerts and storm reports: National Weather Service, Iowa Environmental Mesonet. Water levels: NOAA. River gauges: USGS. Also: FAA, ",
+      [
+        "adsb.fi",
+        "https://adsb.fi/"
+      ],
+      " and ",
+      [
+        "adsb.lol",
+        "https://adsb.lol/"
+      ],
+      " (ODbL), ",
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/"
+      ],
+      " (CC BY 4.0), ",
+      [
+        "iNaturalist",
+        "https://www.inaturalist.org/"
+      ],
+      ", CelesTrak and NASA JPL. Not affiliated with Michigan State University or Western Michigan University. "
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/im-hashim/living-michigan"
+}
