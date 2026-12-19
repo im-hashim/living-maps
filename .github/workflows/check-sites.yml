@@ -1,0 +1,31 @@
+# Open published sites in Chromium and WebKit (Safari's engine) and print what goes wrong. Started by hand.
+name: Check published sites
+run-name: Check ${{ inputs.urls }}
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: Addresses to open, separated by spaces
+        required: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Open each site
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          for u in $URLS; do case "$u" in https://*) ;; *) echo "::error::not an https address: $u"; exit 1;; esac; done
+          node tools/check-sites.mjs $URLS
