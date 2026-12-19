@@ -1,12 +1,12 @@
 {
   "_": "The live server for each Pages project (and region of a site), filled in once its Render service is up. An API_ORIGIN variable in the Pages project wins over this file.",
-  "living-madinah": "",
-  "living-makkah": "",
-  "living-qatar": "",
-  "living-hyderabad": "",
-  "living-detroit": "",
-  "living-michigan/southeast": "",
-  "living-michigan/southwest": "",
-  "living-michigan/northern": "",
-  "living-michigan/upper-peninsula": ""
+  "living-madinah": "https://living-madinah.onrender.com",
+  "living-makkah": "https://living-makkah.onrender.com",
+  "living-qatar": "https://living-qatar.onrender.com",
+  "living-hyderabad": "https://living-hyderabad.onrender.com",
+  "living-detroit": "https://living-detroit.onrender.com",
+  "living-michigan/southeast": "https://living-michigan-southeast.onrender.com",
+  "living-michigan/southwest": "https://living-michigan-southwest.onrender.com",
+  "living-michigan/northern": "https://living-michigan-northern.onrender.com",
+  "living-michigan/upper-peninsula": "https://living-michigan-upper-peninsula.onrender.com"
 }

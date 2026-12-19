@@ -17,6 +17,8 @@ export async function proxy(request, base, rest) {
   if (!['GET', 'HEAD'].includes(request.method)) init.body = request.body;
   try {
     const r = await fetch(new URL(rest + u.search, base), init);
+    // Render answers for a service that does not exist or is stopped itself, marked with x-render-routing
+    if (r.status >= 400 && r.headers.get('x-render-routing')) return offline('The live server is not running just now.');
     return new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers });
   } catch { return offline('The live server cannot be reached just now.'); }
 }

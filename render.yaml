@@ -5,7 +5,7 @@
 # the server's history (data/) is a cache that starts empty after each restart. No secrets belong in this file.
 services:
   - type: web
-    name: living-madinah-live
+    name: living-madinah
     runtime: docker
     plan: free
     region: frankfurt
@@ -22,7 +22,7 @@ services:
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
   - type: web
-    name: living-makkah-live
+    name: living-makkah
     runtime: docker
     plan: free
     region: frankfurt
@@ -39,7 +39,7 @@ services:
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
   - type: web
-    name: living-qatar-live
+    name: living-qatar
     runtime: docker
     plan: free
     region: frankfurt
@@ -56,7 +56,7 @@ services:
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
   - type: web
-    name: living-hyderabad-live
+    name: living-hyderabad
     runtime: docker
     plan: free
     region: singapore
@@ -73,7 +73,7 @@ services:
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
   - type: web
-    name: living-detroit-live
+    name: living-detroit
     runtime: docker
     plan: free
     region: ohio
@@ -90,7 +90,7 @@ services:
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
   - type: web
-    name: living-michigan-southeast-live
+    name: living-michigan-southeast
     runtime: docker
     plan: free
     region: ohio
@@ -107,7 +107,7 @@ services:
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
   - type: web
-    name: living-michigan-southwest-live
+    name: living-michigan-southwest
     runtime: docker
     plan: free
     region: ohio
@@ -124,7 +124,7 @@ services:
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
   - type: web
-    name: living-michigan-northern-live
+    name: living-michigan-northern
     runtime: docker
     plan: free
     region: ohio
@@ -141,7 +141,7 @@ services:
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
   - type: web
-    name: living-michigan-upper-peninsula-live
+    name: living-michigan-upper-peninsula
     runtime: docker
     plan: free
     region: ohio

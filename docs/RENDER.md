@@ -10,7 +10,7 @@ Render's 750 free hours a month are shared by all of them; a sleeping service us
 1. Sign in at render.com with GitHub.
 2. **New → Blueprint**, pick this repository, branch `main`. Render reads `render.yaml` and shows the services.
 3. **Apply**. The first build takes a few minutes. When the service shows **Live**, copy its address
-   (`https://living-madinah-live.onrender.com` or similar) and send it back.
+   (`https://living-madinah.onrender.com`; Render adds letters if the name is taken) and send it back.
 4. Each address goes into `deploy/pages/live.json` under its Pages project's name (`living-michigan/<region>` for
    a region), and the site is published again (no new bake). After adding services to render.yaml later, open the
    Blueprint in Render and choose **Manual sync**. From then on the page's `/api/` requests reach the server.

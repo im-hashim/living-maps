@@ -387,7 +387,7 @@ HTREE = STRtree([g for _, g in HOODS])
 TOWNS = set(BAKE.get('dense') or [n for n, _ in HOODS])
 
 def parse_num(s):
-    m = re.search(r'[\d.]+', str(s or ''))
+    m = re.search(r'\d+(?:\.\d+)?', str(s or ''))  # the first number: '2.4.6' (levels of a stepped building) is 2.4
     return float(m.group(0)) if m else None
 
 # OSM buildings lookup for heights, levels, names, and building type
