@@ -1,0 +1,2 @@
+/** Ontario 511 closures and camera stills on the Windsor side of the box. Dormant until ONTARIO_511_KEY (a free developer key) is set. */
+export { default } from '../../../_shared/ca/on511.ts';
