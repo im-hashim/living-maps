@@ -26,7 +26,7 @@ describe('a site of regions', () => {
     expect(project('abc123.living-michigan.pages.dev')).toBe('living-michigan'); expect(project('example.org')).toBe('');
     expect(origin(req('https://living-michigan.pages.dev/northern/api/x'), { API_ORIGIN_UPPER_PENINSULA: 'https://up.example.org' }, 'upper-peninsula')).toBe('https://up.example.org');
     expect(origin(req('https://living-michigan.pages.dev/x'), { API_ORIGIN_NORTHERN: 'javascript:alert(1)' }, 'northern')).toBe('');
-    const r: Response = await onRequest({ request: req('https://living-michigan.pages.dev/northern/api/health'), env: {}, params: { region: 'northern' } });
+    const r: Response = await onRequest({ request: req('https://living-example.pages.dev/northern/api/health'), env: {}, params: { region: 'northern' } });
     expect(r.status).toBe(503); expect((await r.json()).error).toBe('offline');
   });
 });
