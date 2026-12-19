@@ -29,7 +29,8 @@ export function keyed(url: string, key?: string, keyIn = 'Authorization'): [stri
   return [url, { headers: { [keyIn]: key } }];
 }
 
-export default (CITY.transit ?? []).map((f) => {
+// agencies with a realtime feed; those with only a timetable are placed by gtfs-scheduled.ts
+export default (CITY.transit ?? []).filter((f): f is typeof f & { vehicles: string } => !!f.vehicles).map((f) => {
   const id = 'transit-' + f.id; let routes: { at: number; r: Record<string, GtfsRoute> } | undefined;
   return defineAdapter({
     id,

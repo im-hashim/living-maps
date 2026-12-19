@@ -40,7 +40,7 @@ export function vehiclePositions(buf: Buffer): { t?: number; vehicles: RtVehicle
 }
 
 /** Read selected files from a GTFS zip (central directory, stored or deflated; no zip64). */
-export function unzip(buf: Buffer, names: string[]): Record<string, string> {
+export function unzip(buf: Buffer, names: string[], maxBytes = 50e6): Record<string, string> {
   const out: Record<string, string> = {};
   let e = buf.length - 22; while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
   if (e < 0) throw new Error('not a zip file');
@@ -48,9 +48,11 @@ export function unzip(buf: Buffer, names: string[]): Record<string, string> {
   for (let k = 0; k < n && buf.readUInt32LE(p) === 0x02014b50; k++) {
     const method = buf.readUInt16LE(p + 10), size = buf.readUInt32LE(p + 20), nl = buf.readUInt16LE(p + 28), xl = buf.readUInt16LE(p + 30), cl = buf.readUInt16LE(p + 32), off = buf.readUInt32LE(p + 42);
     const name = buf.toString('utf8', p + 46, p + 46 + nl);
-    if (names.includes(name)) {
+    // some agencies zip the files inside a folder: match on the file name alone
+    const base = name.slice(name.lastIndexOf('/') + 1);
+    if (names.includes(base) && !(base in out)) {
       const data = off + 30 + buf.readUInt16LE(off + 26) + buf.readUInt16LE(off + 28), body = buf.subarray(data, data + size);
-      out[name] = (method === 8 ? inflateRawSync(body, { maxOutputLength: 50e6 }) : body).toString('utf8');
+      out[base] = (method === 8 ? inflateRawSync(body, { maxOutputLength: maxBytes }) : body).toString('utf8');
     }
     p += 46 + nl + xl + cl;
   }

@@ -111,6 +111,10 @@ named `transit-kcm`, and needs a source record of that name (next section). An a
 that variable is set in `.env`, and the key never reaches the browser. Put the same zip under `"gtfs"` in `bake.json` and
 bake again, and trains run on their own lines. [The Mobility Database](https://mobilitydatabase.org/) lists feeds by place.
 
+An agency with only a timetable (a static GTFS zip and no realtime feed) can still be shown: leave out `vehicles` and give
+`gtfs`. Its vehicles are placed where the timetable says they are, each marked as scheduled on its card, so nobody takes them
+for GPS. `"max"` caps how many are shown at once (600 when left out), trains before buses.
+
 Check it against the real service before you start the server:
 
 ```sh

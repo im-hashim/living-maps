@@ -43,7 +43,9 @@ export interface City {
    * Each needs a source record of that name in the city's registry.
    */
   transit?: {
-    id: string; name: string; vehicles: string; gtfs?: string;
+    /** `vehicles` is the GTFS-realtime positions feed. Left out, vehicles are placed by the timetable in `gtfs` and marked as
+     * scheduled: for agencies with no realtime feed. `max` caps how many such vehicles are shown at once (600 when left out). */
+    id: string; name: string; vehicles?: string; gtfs?: string; max?: number;
     /** an environment variable holding the agency's API key; without it set, the feed stays dormant */
     key?: string;
     /** the request header the key goes in ("Authorization" when left out), or "?name" to send it as a query parameter */
@@ -150,6 +152,7 @@ export function check(c: any, id: string): City {
   if (n !== undefined && (!web(n?.action) || typeof n.label !== 'string' || !n.label || (n.tag !== undefined && !/^[a-z0-9-]+$/.test(n.tag)) || (n.credit !== undefined && !(Array.isArray(n.credit) && typeof n.credit[0] === 'string' && web(n.credit[1]))))) bad('"newsletter" needs an https "action" and a "label"; "tag" is lowercase letters, digits and hyphens; "credit" is [text, https address]');
   if (c.credit !== undefined && typeof c.credit !== 'boolean') bad('"credit" is true or false');
   if (c.seasons !== undefined && !['north', 'south', 'evergreen', 'monsoon'].includes(c.seasons)) bad('"seasons" is "north", "south", "evergreen" or "monsoon"');
+  for (const t of c.transit ?? []) if (!web(t.vehicles) && !web(t.gtfs)) bad(`transit "${t.id}": needs "vehicles" (a GTFS-realtime feed) or "gtfs" (a timetable), as https addresses`);
   for (const t of c.transit ?? []) if (t.key !== undefined && !/^[A-Z][A-Z0-9_]*$/.test(t.key)) bad(`transit "${t.id}": "key" names an environment variable, such as SWIFTLY_API_KEY`);
   return c as City;
 }
