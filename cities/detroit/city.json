@@ -123,6 +123,7 @@
     ]
   },
   "text": {
+    "cameras": ["Traffic cameras on MDOT Mi Drive", "https://www.michigan.gov/midrive"],
     "picture": "Downtown Detroit, the Renaissance Center and the Detroit River as a 3D miniature at golden hour",
     "searchHint": "Try “Renaissance Center”, “QLine”, “Belle Isle”, “Ambassador Bridge” or “Route 4”.",
     "bikeshare": "MoGo",

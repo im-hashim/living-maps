@@ -57,7 +57,7 @@ describe('a city served from a static host', () => {
     const h = headers(['', 'north']);
     expect(h).toContain('/north/city/pk/*\n  Access-Control-Allow-Origin: *'); expect(h).toContain('/city/manifest.json\n');
     expect(h).not.toMatch(/^\/\*$/m); expect(h.startsWith('/manifest.json\n  Access-Control-Allow-Origin: *')).toBe(true);
-    expect(siteManifest(site, ['north']).cities).toEqual([{ id: 'detroit', name: 'Detroit', path: '/north/', manifest: '/north/city/manifest.json', bounds: m.bounds }]);
+    expect(siteManifest(site, ['north'], { name: 'Living Test' })).toMatchObject({ name: 'Living Test', cities: [{ id: 'detroit', name: 'Detroit', path: '/north/', manifest: '/north/city/manifest.json', bounds: m.bounds, origin: { lat: 42.3, lon: -83 }, metresPerDegree: { lat: 111000.123457, lon: 82000 } }] });
   });
   it('knows a map-only site from the answer its host gives for /api', async () => {
     // @ts-expect-error a Pages Function with no types

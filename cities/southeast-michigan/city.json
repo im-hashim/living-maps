@@ -502,6 +502,7 @@
     ]
   },
   "text": {
+    "cameras": ["Traffic cameras on MDOT Mi Drive", "https://www.michigan.gov/midrive"],
     "picture": "Ann Arbor's Central Campus and the Huron River valley as a 3D miniature in autumn",
     "searchHint": "Try “Michigan Stadium”, “Flint”, “Blue Water Bridge”, “Route 4” or “Lake St. Clair”.",
     "layers": {

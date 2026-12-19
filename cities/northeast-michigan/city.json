@@ -410,6 +410,7 @@
     ]
   },
   "text": {
+    "cameras": ["Traffic cameras on MDOT Mi Drive", "https://www.michigan.gov/midrive"],
     "picture": "Traverse City and Grand Traverse Bay as a 3D miniature in autumn",
     "searchHint": "Try “Mackinac Bridge”, “Sleeping Bear”, “Traverse City”, “Alpena” or “Saginaw Bay”.",
     "layers": {

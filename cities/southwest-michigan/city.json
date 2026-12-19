@@ -340,6 +340,7 @@
     ]
   },
   "text": {
+    "cameras": ["Traffic cameras on MDOT Mi Drive", "https://www.michigan.gov/midrive"],
     "picture": "Downtown Grand Rapids and the Grand River as a 3D miniature in autumn",
     "searchHint": "Try “Grand Rapids”, “Michigan State”, “Holland”, “Route 4” or “Lake Michigan”.",
     "layers": {

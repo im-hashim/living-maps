@@ -82,6 +82,8 @@ export interface City {
     /** where building shapes come from, inside the core model and outside it */
     buildingCore?: string; buildingRest?: string;
     form?: string;
+    /** a button that opens the area's traffic cameras on their owner's own site: [label, https address] */
+    cameras?: [string, string];
     /** the Sources paragraph: strings, and [label, address] pairs for links */
     credits?: (string | [string, string])[];
     /** who runs this, and what it is not */

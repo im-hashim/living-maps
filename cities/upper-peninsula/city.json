@@ -396,6 +396,7 @@
     ]
   },
   "text": {
+    "cameras": ["Traffic cameras on MDOT Mi Drive", "https://www.michigan.gov/midrive"],
     "picture": "Marquette's ore dock and Lake Superior as a 3D miniature in autumn",
     "searchHint": "Try “Marquette”, “Pictured Rocks”, “Soo Locks”, “Tahquamenon” or “Lake Superior”.",
     "layers": {
