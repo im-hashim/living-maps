@@ -119,12 +119,12 @@
     "picture": "Ann Arbor's Central Campus and the Huron River valley as a 3D miniature in autumn",
     "searchHint": "Try “Michigan Stadium”, “Northville”, “The Henry Ford”, “Route 4” or “Huron River”.",
     "layers": {
-      "buoys": "Huron River gauge"
+      "buoys": "River gauges"
     },
     "credits": [
       "Map: © ",
       ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
-      " and Overture Maps Foundation. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide; TheRide buses are placed by their timetable, not by GPS. University of Michigan Magic Bus. SMART, with a Swiftly key. Weather alerts: National Weather Service. Huron River: USGS. Also: FAA, ",
+      " and Overture Maps Foundation. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide; TheRide buses are placed by their timetable, not by GPS. University of Michigan Magic Bus. SMART, with a Swiftly key. Weather alerts: National Weather Service. River gauges: USGS. Also: FAA, ",
       ["adsb.fi", "https://adsb.fi/"],
       " and ",
       ["adsb.lol", "https://adsb.lol/"],

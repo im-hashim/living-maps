@@ -1,6 +1,6 @@
 # Data sources
 
-Generated 2026-12-19 06:29 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
+Generated 2026-12-19 06:31 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
 
 **20 sources investigated.** 15 integrated with no credentials, 5 integrated but waiting for a key, 0 baked into the city, 0 verified but not integrated, 0 restricted by terms or access, 0 unavailable, 0 rejected.
 
@@ -33,5 +33,5 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 | [TheRide buses, by timetable](https://www.theride.org/business/software-developers) | Ann Arbor Area Transportation Authority… | scheduled | – | – | – | TheRide developer terms: derived products allowed, with the… | TheRide's realtime API is given out on request, so buses are placed by the timetable and marked scheduled. At most 150 shown at once. |
 | [U-M Magic Bus](https://ltp.umich.edu/transit/) | University of Michigan Logistics, Trans… | live | – | – | – | No licence published for the realtime or static feed (Trans… | Static GTFS from webapps.fo.umich.edu. Campus service is thin on weekends and between terms. |
 | [Open Waters AIS](https://openwaters.io/api/ais/) | Open Waters | live | – | – | median 40 s, 90% under … | Free personal use, beta, no SLA. Volunteer-receiver data CC… | Depends on volunteer receivers near the harbor; one station supplies most positions. Aids to navigation and base stations are dropped. Boat… |
-| [Huron River gauge](https://api.waterdata.usgs.gov/docs/ogcapi/migration/) | U.S. Geological Survey | live | – | – | – | U.S. government work, public domain | Uses the new USGS Water Data API, since the old WaterServices close in early 2027. Field names were read from USGS's migration guide (2026-… |
+| [River gauges](https://api.waterdata.usgs.gov/docs/ogcapi/migration/) | U.S. Geological Survey | live | – | – | – | U.S. government work, public domain | Uses the new USGS Water Data API, since the old WaterServices close in early 2027. Field names were read from USGS's migration guide (2026-… |
 | [Current weather at the city's centre](https://open-meteo.com/en/docs) | Open-Meteo | near-real-time | – | – | – | CC BY 4.0, non-commercial free tier | A weather model, not a station: readings are marked estimated. A city with its own weather service replaces this feed with one of the same … |

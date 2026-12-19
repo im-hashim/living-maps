@@ -1,13 +1,13 @@
 [
  {
   "id": "rivers",
-  "name": "Huron River gauge",
+  "name": "River gauges",
   "provider": "U.S. Geological Survey",
   "category": "water",
   "docs": "https://api.waterdata.usgs.gov/docs/ogcapi/migration/",
   "endpoint": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items",
   "dataType": "GeoJSON (OGC API Features), latest continuous values",
-  "coverage": "Huron River at Ann Arbor, USGS 04174500",
+  "coverage": "Huron River at Ann Arbor (USGS 04174500), River Rouge at Detroit (04166500), Lower River Rouge at Dearborn (04168400)",
   "auth": "none; optional USGS_API_KEY for more requests",
   "pricing": "free",
   "rateLimit": "a few requests an hour without a key; polled every 15 min",
