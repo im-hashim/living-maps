@@ -47,3 +47,13 @@ class Routes(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+
+
+class SpeedLimit(unittest.TestCase):
+    def test_posted_limits_in_their_units(self):
+        self.assertEqual(geo.speed_limit('65 mph'), (65, 'mph'))
+        self.assertEqual(geo.speed_limit('80'), (80, 'km/h'))     # OpenStreetMap's default unit
+        self.assertEqual(geo.speed_limit('100 km/h'), (100, 'km/h'))
+
+    def test_no_sign_for_what_is_not_a_number(self):
+        for v in ('none', 'signals', 'US:urban', '', None, '60;80', '2', '999'): self.assertIsNone(geo.speed_limit(v))

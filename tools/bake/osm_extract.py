@@ -6,7 +6,7 @@ from geo import *
 pbf, out = sys.argv[1], sys.argv[2]
 fab = osmium.geom.WKBFactory()
 PAD = 0.015
-L = {k: [] for k in ('road', 'rail', 'area', 'water', 'waterway', 'pier', 'tree', 'lamp', 'place', 'poi', 'runway', 'barrier', 'named_building', 'osm_building', 'part')}
+L = {k: [] for k in ('road', 'rail', 'area', 'water', 'waterway', 'pier', 'tree', 'lamp', 'place', 'poi', 'runway', 'barrier', 'named_building', 'osm_building', 'part', 'sign')}
 ROAD = {'motorway':0,'motorway_link':0,'trunk':1,'trunk_link':1,'primary':2,'primary_link':2,'secondary':3,'secondary_link':3,'tertiary':4,'tertiary_link':4,
         'residential':5,'unclassified':5,'living_street':5,'service':6,'pedestrian':7,'footway':8,'cycleway':8,'path':8,'steps':8,'busway':4,'track':9}
 AREA = {('leisure','park'):'park',('leisure','garden'):'park',('leisure','golf_course'):'golf',('leisure','pitch'):'pitch',('leisure','track'):'track',('leisure','playground'):'playground',
@@ -33,6 +33,7 @@ for o in fp:
         x, y = fwd(o.location.lon, o.location.lat); x, y = float(x), float(y)
         if t.get('natural') == 'tree': L['tree'].append((x, y, t.get('leaf_type', ''), t.get('height', '')))
         if t.get('highway') == 'street_lamp': L['lamp'].append((x, y))
+        if t.get('highway') in ('stop', 'give_way'): L['sign'].append((x, y, t['highway'], t.get('direction', '')))
         if 'place' in t and 'name' in t: L['place'].append((x, y, t['place'], t.get('_both') or t['name'], t.get('population', '')))
         if 'name' in t:
             for k, vs in POI.items():

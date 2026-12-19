@@ -69,7 +69,12 @@ fetch(BASE + 'city/places.json?v=' + en.city.version, { priority: 'low' }).then(
   const top = d.poi.filter((p: any) => p.w && /museum|attraction|stadium|university|library|monument|lighthouse|theatre|park|fort|ship|castle|terminal|zoo|aquarium|college/.test(p.k)).sort((a: any, b: any) => b.a - a.a); const seen = new Set<string>(); let i = 0; for (const p of top) { if (seen.has(p.n) || p.n.length > 34) continue; seen.add(p.n); L.push({ n: p.n, x: p.x, z: -p.y, rank: 40 + i++ * 0.01, cls: 'mark', lo: 0, hi: p.a > 60000 ? 4 : p.a > 6000 ? 2.2 : 1.1, pad: 14 }); if (i > 1400) break; }
   for (const s of d.streets) if (s[0].length < 26) L.push({ n: s[0], x: s[1], z: -s[2], rank: 70, cls: 'st', lo: 0, hi: 0.75 });
   // numbered routes: a small sign along each, from street level out to a whole region
-  for (const [n, x, y] of d.routes ?? []) L.push({ n, x, z: -y, rank: 60, cls: 'rt', lo: 0.4, hi: 120 }); labels.set(L);
+  for (const [n, x, y] of d.routes ?? []) L.push({ n, x, z: -y, rank: 60, cls: 'rt', lo: 0.4, hi: 120 });
+  // posted speed limits along highways, and stop and yield signs at street level, from OpenStreetMap
+  for (const [v, u, x, y] of d.speeds ?? []) L.push({ n: String(v), x, z: -y, rank: 66, cls: u === 'mph' ? 'sp mph' : 'sp kmh', lo: 0, hi: 6 });
+  const us = CITY.units !== 'metric';
+  for (const [k, x, y] of d.signs ?? []) L.push({ n: k === 's' ? 'STOP' : us ? 'YIELD' : 'GIVE WAY', x, z: -y, rank: 80, cls: k === 's' ? 'sg stop' : 'sg yield', lo: 0, hi: 0.32 });
+  labels.set(L);
 }).catch(() => {});
 live.onEntity.push((e) => { if (clock.isLive) fleet.set(e); }); live.onDrop.push((id) => { if (clock.isLive) fleet.drop(id); }); live.onEnv.push((k) => { if (k === 'radar') radar(); });
 fleet.show = (t) => { const l = layerOfEntity(t.e); return !l || l.on || t.e.id === fleet.selected; };

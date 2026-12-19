@@ -55,3 +55,8 @@ SHORE_STEP = max(25 * 32 / K, max(GW, GH) * CELL / 4000)
 def route_ref(r):
     """a road's route number as signed: one-letter systems written with a space take a hyphen ("I 94" -> "I-94", "M 14" -> "M-14"), others stay ("US 23")"""
     return re.sub(r'^([A-Z]) (\d)', r'\1-\2', r.strip())
+def speed_limit(ms):
+    """a road's posted limit from its OpenStreetMap maxspeed: (number, 'mph' or 'km/h'), or None for none, a zone or a variable limit"""
+    m = re.match(r'^\s*(\d{1,3})\s*(mph|km/h|kmh|kph)?\s*$', str(ms or ''), re.I)
+    if not m or not 5 <= int(m.group(1)) <= 160: return None
+    return int(m.group(1)), 'mph' if (m.group(2) or '').lower() == 'mph' else 'km/h'

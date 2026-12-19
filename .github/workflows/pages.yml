@@ -4,7 +4,7 @@
 # It needs two repository secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (docs/CLOUDFLARE.md). Without them
 # everything is still baked and packed, and the folder is kept as a downloadable artifact for a day.
 name: Deploy city site
-run-name: ${{ inputs.parts_from != '' && format('Republish {0} (no bake)', inputs.target) || inputs.regions != '' && format('Bake {0} regions {1} (no publish)', inputs.target, inputs.regions) || format('Bake and deploy {0}', inputs.target) }}
+run-name: ${{ inputs.parts_from != '' && format('Republish {0} (no bake)', inputs.target) || inputs.regions != '' && format('Bake {0} regions {1} (no publish)', inputs.target, inputs.regions) || inputs.publish == 'no' && format('Bake {0} (no publish)', inputs.target) || format('Bake and deploy {0}', inputs.target) }}
 on:
   workflow_dispatch:
     inputs:
@@ -15,6 +15,10 @@ on:
         description: To publish without baking, the numbers of earlier runs for the same target, separated by commas (their parts are kept for a day)
         required: false
         default: ''
+      publish:
+        description: Publish when baked (yes), or keep the parts for a later publish with parts_from (no)
+        required: false
+        default: 'yes'
       regions:
         description: For a site, bake only these regions (paths, separated by commas) and keep them for a later publish with parts_from
         required: false
@@ -102,7 +106,7 @@ jobs:
 
   publish:
     needs: [plan, bake]
-    if: ${{ !cancelled() && inputs.regions == '' && needs.plan.result == 'success' && (needs.bake.result == 'success' || (inputs.parts_from != '' && needs.bake.result == 'skipped')) }}
+    if: ${{ !cancelled() && inputs.regions == '' && inputs.publish != 'no' && needs.plan.result == 'success' && (needs.bake.result == 'success' || (inputs.parts_from != '' && needs.bake.result == 'skipped')) }}
     runs-on: ubuntu-latest
     env:
       PROJECT: ${{ needs.plan.outputs.project }}

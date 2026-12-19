@@ -103,10 +103,15 @@ def lanes(s, d):
 ROADS = []
 # numbered routes (motorways to secondary roads), for route labels and search: "I 94" -> "I-94", "US 23" stays
 ROUTES = collections.defaultdict(list)
+# posted speed limits on highways (motorways to secondary roads), from OpenStreetMap maxspeed, for small signs along them
+SPEEDS = collections.defaultdict(list)
 for g, c, link, br, tn, ly, name, ln, ow, svc, ref, sw, hw, ms, lit in L['road']:
     if ref and c <= 3 and not link:
         for r in ref.split(';'):
             if r.strip(): ROUTES[route_ref(r)].append(g)
+    if c <= 3 and not link and not tn:
+        sl = speed_limit(ms)
+        if sl: SPEEDS[(ref or name or hw, sl)].append(g)
     if tn: continue
     one = ow in ('yes', '1', '-1')
     d = 1 if link else (DEFL[c] if (not one or c in (0,)) else max(1, DEFL[c] - (1 if c > 3 else 0)))
@@ -710,5 +715,14 @@ if __name__ == '__main__':
             for d in np.arange(min(4000, q.length / 2), q.length, 8000):
                 p = q.interpolate(d); k = (round(p.x / 6000), round(p.y / 6000))
                 if k not in seen: seen.add(k); routes.append([ref, round(p.x), round(p.y)])
-    json.dump(dict(places=places, poi=poi, streets=[[k[0], v[0], v[1]] for k, v in st.items()], routes=routes, routeKm=route_km), open(f'{OUT}/places.json', 'w'), separators=(',', ':'))
-    log('done', dict(tot), {k: len(v) for k, v in man.items()})
+    speeds, seen = [], set()
+    for (_, (v, u)), gs in sorted(SPEEDS.items(), key=lambda kv: -sum(g.length for g in kv[1])):
+        m = shapely.line_merge(shapely.union_all(gs))
+        for q in shapely.get_parts(m):
+            if q.length < 400: continue
+            for d in np.arange(min(1500, q.length / 2), q.length, 5000):
+                p = q.interpolate(d); k = (round(p.x / 2500), round(p.y / 2500), v)
+                if k not in seen and X0 < p.x < X1 and N0 < p.y < N1: seen.add(k); speeds.append([v, u, round(p.x), round(p.y)])
+    signs = [['s' if k == 'stop' else 'y', round(x), round(y)] for x, y, k, _ in L.get('sign', []) if X0 < x < X1 and N0 < y < N1]
+    json.dump(dict(places=places, poi=poi, streets=[[k[0], v[0], v[1]] for k, v in st.items()], routes=routes, routeKm=route_km, speeds=speeds, signs=signs), open(f'{OUT}/places.json', 'w'), separators=(',', ':'))
+    log('done', dict(tot), {k: len(v) for k, v in man.items()}, 'speed signs', len(speeds), 'stop and yield signs', len(signs))
