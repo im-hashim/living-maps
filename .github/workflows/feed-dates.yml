@@ -1,0 +1,22 @@
+# Read the dates a city's transit timetables (GTFS) cover, from the addresses in its city.json and bake.json. Started by hand.
+name: Timetable dates
+run-name: Timetable dates for ${{ inputs.city }}
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: A city folder (hyderabad)
+        required: true
+permissions:
+  contents: read
+jobs:
+  dates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          CITY: ${{ inputs.city }}
+        run: |
+          case "$CITY" in *[!a-z0-9-]*|'') echo "::error::city is a folder name"; exit 1;; esac
+          python3 tools/gtfs-dates.py "cities/$CITY"
