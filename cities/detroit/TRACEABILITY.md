@@ -9,7 +9,7 @@ City of Detroit, its riverfront and Windsor's. IDs follow that plan. Keep them i
 | SyR | Requirement | From | Design (where it lives) | Status |
 |---|---|---|---|---|
 | SyR-01 | Box 42.20–42.48 N, 83.30–82.86 W (about 31 x 36 km): the whole city, Hamtramck, Highland Park, Dearborn's east side, the Grosse Pointes, Belle Isle and Windsor's riverfront; height texture far under 4,096 px | StR-01 | `city.json` | Met in config; bake not run (R12) |
-| SyR-02 | Every land tile baked, the Ontario side included, from merged Michigan and Ontario OSM plus Overture | StR-01 | `bake.sh`, `bake/osm_merge.py` | Merge step built and unit tested; full bake not run (R12) |
+| SyR-02 | Every land tile baked, the Ontario side included, from merged Michigan and Ontario OSM plus Overture | StR-01 | `bake.sh`, `cities/_shared/bake/osm_merge.py` | Merge step built and unit tested; full bake not run (R12) |
 | SyR-03 | Building heights from 3DEP LiDAR | StR-01 | not yet (milestone 3 of the plan) | Open |
 | SyR-04 | Interactive within 8 s on a mid-range phone, 30 fps | StR-01 | engine, unchanged | Needs a bake and a device test |
 | SyR-06 | Vehicles drawn within two reporting intervals; quiet feeds marked stale | StR-02 | `city.json` transit (engine GTFS-RT), `adapters/transit/mogo.ts` | DDOT, QLine, Transit Windsor, MoGo integrated; SMART waits on a key |
@@ -23,7 +23,7 @@ City of Detroit, its riverfront and Windsor's. IDs follow that plan. Keep them i
 
 | Level | ID | Test | Where | Result |
 |---|---|---|---|---|
-| Unit | UT-01 | OSM merge keeps both sides, drops far objects, completes ways, writes shared objects once | `bake/test_osm_merge.py` | Pass |
+| Unit | UT-01 | OSM merge keeps both sides, drops far objects, completes ways, writes shared objects once | `cities/_shared/bake/test_osm_merge.py` | Pass |
 | Unit | UT-03 | NWS alerts by county and polygon, storm reports, CBP and CBSA waits, GBFS 1–3 | `cities/_shared/tests/shared.test.ts` | Pass |
 | Unit | UT-04 | Great Lakes levels: datum named, change over an hour, no tide | `cities/_shared/tests/shared.test.ts` | Pass |
 | Unit | UT-05 | Camera stills only from https://511on.ca | `tests/detroit.test.ts` | Pass |
@@ -36,7 +36,7 @@ City of Detroit, its riverfront and Windsor's. IDs follow that plan. Keep them i
 | Acceptance | AT-01 | Hash's walkthrough on phone and desktop | — | After the bake |
 | Acceptance | AT-02 | Listed on Living World as "building" | draft PR, after Hash's yes to its text | Waiting on Hash |
 
-Run them: `CITY=detroit npm test` and `.geo/venv-world/bin/python -I cities/detroit/bake/test_osm_merge.py`.
+Run them: `CITY=detroit npm test` and `.geo/venv-world/bin/python -I cities/_shared/bake/test_osm_merge.py`.
 
 ## Risks (from the plan, with what changed)
 

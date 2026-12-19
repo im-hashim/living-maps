@@ -1,7 +1,7 @@
-"""UT-01 osm_merge: the cut keeps a Detroit street and a Windsor street, drops what is far away, completes a way that
+"""UT-01 (Detroit) and the defence-site rule (Hyderabad) for osm_merge: the cut keeps a Detroit street and a Windsor street, drops what is far away, completes a way that
 runs out of the box, and writes an object found in both extracts once.
 
-    .geo/venv-world/bin/python -I cities/detroit/bake/test_osm_merge.py      (or any Python with pyosmium 4)
+    .geo/venv-world/bin/python -I cities/_shared/bake/test_osm_merge.py      (or any Python with pyosmium 4)
 The two extracts are made up here, a handful of objects each; nothing is downloaded.
 """
 import os, sys, tempfile, unittest, importlib.util
@@ -49,6 +49,28 @@ class OsmMerge(unittest.TestCase):
             self.assertIn(('n', 10), ids)                 # the river's far end, outside the box, completes the way
             self.assertIn(('r', 500), ids)
             self.assertEqual(ids, sorted(ids, key=lambda x: ('nwr'.index(x[0]), x[1])))  # sorted, as the engine's reader expects
+
+    def test_unlabel_military(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, out = os.path.join(d, 'in.osm.pbf'), os.path.join(d, 'out.osm.pbf')
+            write(src, [node(1, 17.40, 78.48), node(2, 17.41, 78.49), node(3, 17.41, 78.48), node(4, 17.42, 78.50),
+                        way(10, [1, 2, 3, 1], landuse='military', name='Some Cantonment', **{'name:en': 'Some Cantonment'}),
+                        way(11, [3, 4], highway='primary', name='Tank Bund Road'),
+                        m.Relation(id=20, members=[('w', 10, 'outer')], tags={'type': 'multipolygon', 'aeroway': 'aerodrome', 'aerodrome:type': 'military', 'name': 'Air Force Station'}, version=1)])
+            os.environ['MERGE_BOX'] = '17.16,78.23,17.61,78.74'
+            osm_merge.main(['osm_merge.py', '--unlabel-military', out, src])
+            got = {(o.type_str(), o.id): dict(o.tags) for o in osmium.FileProcessor(out)}
+            self.assertEqual(got[('w', 10)], {'landuse': 'military'})                      # shape kept, names gone
+            self.assertNotIn('name', got[('r', 20)]); self.assertEqual(got[('r', 20)]['aeroway'], 'aerodrome')
+            self.assertEqual(got[('w', 11)]['name'], 'Tank Bund Road')                       # everything else untouched
+
+    def test_refuses_an_extract_that_misses_the_box(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, out = os.path.join(d, 'in.osm.pbf'), os.path.join(d, 'out.osm.pbf')
+            write(src, [node(1, 10.0, 76.0)])
+            os.environ['MERGE_BOX'] = '17.16,78.23,17.61,78.74'
+            with self.assertRaises(SystemExit):
+                osm_merge.main(['osm_merge.py', out, src])
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@
 # Detroit: the worldwide recipe (tools/bake/world.sh) with one step in front of it. The box takes in Windsor, across the
 # river, so the map needs Ontario's OpenStreetMap extract as well as Michigan's, and the engine reads one file. This
 # downloads every extract in bake.json ("osm", then "osm_more"), cuts each to the box with ways and relations kept
-# whole (bake/osm_merge.py, pyosmium only, no osmium-tool), merges them into region.osm.pbf, and hands over to the
+# whole (cities/_shared/bake/osm_merge.py, pyosmium only, no osmium-tool), merges them into region.osm.pbf, and hands over to the
 # worldwide recipe, which then skips its own download. Ontario's extract is about 1 GB; it is deleted after the cut
 # unless KEEP_OSM=1.
 set -e
@@ -16,7 +16,7 @@ if [ ! -s "$G/osm/region.osm.pbf" ]; then
     [ -s "$f" ] || { echo "downloading $u"; curl -fSL --retry 3 -o "$f.part" "$u" && mv "$f.part" "$f"; }
   done
   # shellcheck disable=SC2086  # the list is ours and holds no spaces
-  "$V/bin/python" "$C/bake/osm_merge.py" "$G/osm/region.osm.pbf" $parts
+  "$V/bin/python" cities/_shared/bake/osm_merge.py "$G/osm/region.osm.pbf" $parts
   [ "$KEEP_OSM" = 1 ] || rm -f $parts
 fi
 exec sh tools/bake/world.sh
