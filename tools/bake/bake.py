@@ -27,7 +27,7 @@ GEO, OUT = sys.argv[1], sys.argv[2]
 BAKE = BAKE_CFG
 ONLY = sys.argv[3] if len(sys.argv) > 3 else ''
 Q = 16.0
-for d in 'gfbmlt': os.makedirs(f'{OUT}/{d}', exist_ok=True)
+for d in 'gfwbmlt': os.makedirs(f'{OUT}/{d}', exist_ok=True)
 MAT = {k: i for i, k in enumerate(['land', 'park', 'wood', 'grass', 'pitch', 'cemetery', 'golf', 'beach', 'wetland', 'rock', 'residential', 'commercial', 'industrial', 'campus', 'railyard', 'construction', 'parking', 'plaza', 'aerodrome', 'apron', 'pier', 'seawall', 'track', 'playground', 'scrub', 'reserve', 'pool', 'sidewalk', 'footpath', 'service', 'street', 'avenue', 'highway', 'runway', 'taxiway', 'rail', 'breakwater', 'water', 'deckside', 'busway', 'concourse'])}
 t0 = time.time()
 def log(*a): print(f'[{time.time() - t0:6.1f}]', *a, flush=True)
@@ -145,11 +145,11 @@ class Mesh:
     def __init__(s): s.v = []; s.a = []; s.i = []; s.n = 0
     def add(s, xyz, attr, idx):
         s.v.append(xyz); s.a.append(attr); s.i.append(np.asarray(idx, 'i8').reshape(-1) + s.n); s.n += len(xyz)
-    def arrays(s, ox, on):
+    def arrays(s, ox, on, q=Q):
         if not s.n: return None
         v = np.concatenate(s.v); a = np.concatenate(s.a); i = np.concatenate(s.i).astype('u4')
-        p = np.empty((len(v), 4), 'i2'); p[:, 0] = np.clip(np.round((v[:, 0] - ox) * Q), -32767, 32767); p[:, 1] = np.clip(np.round(v[:, 2] * Q), -32767, 32767)
-        p[:, 2] = np.clip(np.round(-(v[:, 1] - on) * Q), -32767, 32767); p[:, 3] = np.clip(v[:, 3], -32767, 32767)
+        p = np.empty((len(v), 4), 'i2'); p[:, 0] = np.clip(np.round((v[:, 0] - ox) * q), -32767, 32767); p[:, 1] = np.clip(np.round(v[:, 2] * q), -32767, 32767)
+        p[:, 2] = np.clip(np.round(-(v[:, 1] - on) * q), -32767, 32767); p[:, 3] = np.clip(v[:, 3], -32767, 32767)
         return p, a.astype('u1'), i
 def write(path, head, secs):
     body = b''; tab = {}
@@ -159,8 +159,8 @@ def write(path, head, secs):
     h = json.dumps({**head, 's': tab}, separators=(',', ':'), ensure_ascii=True).encode(); h += b' ' * (-len(h) % 4)
     d = struct.pack('<4sI', b'LBT1', len(h)) + h + body
     with open(path + '.gz', 'wb') as f: f.write(gzip.compress(d, 6))
-def secs(prefix, mesh, ox, on):
-    r = mesh.arrays(ox, on)
+def secs(prefix, mesh, ox, on, q=Q):
+    r = mesh.arrays(ox, on, q)
     if r is None: return {}
     p, a, i = r
     if len(p) < 65536: i = i.astype('u2')
@@ -325,40 +325,43 @@ def ground_tile(tx, ty):
     write(f'{OUT}/g/{tx}_{ty}.bin', {}, S_)
     return (tx, ty, base.n, ov_.n, st.n)
 
-def far_tile(tx, ty):
-    SZ = 4000; x0, n0 = tx * SZ, ty * SZ; bx = box(x0, n0, x0 + SZ, n0 + SZ)
+def far_tile(tx, ty, wide=False):
+    """4 km ground seen from afar; wide: 16 km of it for a region seen whole, at a quarter of the precision
+    (the app draws it four times larger), keeping only big areas, water and main roads."""
+    SZ = 16000 if wide else 4000; x0, n0 = tx * SZ, ty * SZ; bx = box(x0, n0, x0 + SZ, n0 + SZ); qz = Q / 4 if wide else Q
+    AMIN, RMAX, D = (60000, 2, 500) if wide else (4000, 4, 125)
     if not bx.intersects(LIMIT): return None
     bx = bx.intersection(LIMIT)
-    land, oc, inl, wt, pr = land_water(bx, 6)
+    land, oc, inl, wt, pr = land_water(bx, 6 * SZ / 4000)
     if land.is_empty and inl.is_empty: return None
     cells = grid_cells(x0, n0, SZ, 32); ct = STRtree(cells); base, ov_, wa = Mesh(), Mesh(), Mesh()
     drape(base, land, cells, ct, MAT['land'], height); skirt_edges(base, land, bx, height, 7, MAT['seawall'])
     for q, k in wt:
-        if q.area < 3000: continue
+        if q.area < AMIN * 0.75: continue
         lvl = W_ITEMS[k][1]; hf = (lambda x, n, l=lvl: np.full(np.shape(x), l)) if lvl is not None else (lambda x, n: np.maximum(bil(LOWG, x, n) - 0.4, 0.75))
-        drape(wa, q.simplify(5).buffer(0), cells, ct, MAT['water'], hf)
+        drape(wa, q.simplify(5 * SZ / 4000).buffer(0), cells, ct, MAT['water'], hf)
     byc = collections.defaultdict(list)
     for k in ar_tree.query(bx, predicate='intersects'):
-        if AREAS[k][0].area > 4000 and AREAS[k][1] not in ('parking', 'pitch', 'track', 'playground', 'pool') or AREAS[k][0].area > 15000: byc[AREAS[k][1]].append(k)
+        if AREAS[k][0].area > AMIN and AREAS[k][1] not in ('parking', 'pitch', 'track', 'playground', 'pool') or AREAS[k][0].area > AMIN * 3.75: byc[AREAS[k][1]].append(k)
     for c in area_order:
         for k in byc.get(c, []):
-            g = AREAS[k][0].simplify(8); q = shapely.intersection(g if g.is_valid else g.buffer(0), bx); q = shapely.intersection(q, land); drape(ov_, q, cells, ct, MAT[c], height, rnd=k % 256)
+            g = AREAS[k][0].simplify(8 * SZ / 4000); q = shapely.intersection(g if g.is_valid else g.buffer(0), bx); q = shapely.intersection(q, land); drape(ov_, q, cells, ct, MAT[c], height, rnd=k % 256)
     for k in sorted(rd_tree.query(bx, predicate='intersects'), key=lambda k: -ROADS[k][1]):
         g, cl, mat, w, br, ly, one, nl, _, link, _ = ROADS[k]
-        if cl > 4: continue
-        for p in clip_lines(g.simplify(4), bx):
-            c = densify(shapely.get_coordinates(p)[:, :2], 125); z = height(c[:, 0], c[:, 1])
+        if cl > RMAX: continue
+        for p in clip_lines(g.simplify(4 * SZ / 4000), bx):
+            c = densify(shapely.get_coordinates(p)[:, :2], D); z = height(c[:, 0], c[:, 1])
             if ('r', k) in PROF: s, pp, zz = PROF[('r', k)]; z = np.maximum(z, np.interp([shapely.line_locate_point(g, shapely.points(q)) for q in c], s, zz))
             ribbon(ov_, c, w + (2.5 if cl < 4 else 1.0), mat, z, min(nl, 15) | (16 if one else 0), cap=False)
-    for k in rl_tree.query(bx, predicate='intersects'):
+    for k in ([] if wide else rl_tree.query(bx, predicate='intersects')):
         if RAILS[k][0].length < 40 or RAILS[k][5]: continue
         for p in clip_lines(RAILS[k][0].simplify(4), bx): c = densify(shapely.get_coordinates(p)[:, :2], 125); ribbon(ov_, c, 4, MAT['rail'], height(c[:, 0], c[:, 1]), 0, cap=False)
-    for k in rn_tree.query(bx, predicate='intersects'):
+    for k in ([] if wide else rn_tree.query(bx, predicate='intersects')):
         g, kd, w = RUN[k]
         for p in clip_lines(g, bx): c = densify(shapely.get_coordinates(p)[:, :2], 125); ribbon(ov_, c, w, MAT[kd], height(c[:, 0], c[:, 1]), 0, cap=False)
-    S_ = {**secs('b', base, x0 + 2000, n0 + 2000), **secs('o', ov_, x0 + 2000, n0 + 2000), **secs('w', wa, x0 + 2000, n0 + 2000)}
+    h = SZ / 2; S_ = {**secs('b', base, x0 + h, n0 + h, qz), **secs('o', ov_, x0 + h, n0 + h, qz), **secs('w', wa, x0 + h, n0 + h, qz)}
     if not S_: return None
-    write(f'{OUT}/f/{tx}_{ty}.bin', {}, S_)
+    write(f'{OUT}/{"w" if wide else "f"}/{tx}_{ty}.bin', {}, S_)
     return (tx, ty, base.n, ov_.n)
 
 # ------------------------------------------------------------------ buildings, areas, trees & lights
@@ -629,7 +632,7 @@ def building_tile(tx, ty):
 
 def run(job):
     k, tx, ty = job
-    try: return k, {'g': ground_tile, 'f': far_tile, 'b': building_tile}[k](tx, ty)
+    try: return k, {'g': ground_tile, 'f': far_tile, 'w': lambda x, y: far_tile(x, y, True), 'b': building_tile}[k](tx, ty)
     except Exception: print('ERR', job, traceback.format_exc()[-900:], flush=True); return k, None
 
 if __name__ == '__main__':
@@ -638,15 +641,16 @@ if __name__ == '__main__':
     if ONLY == 'core': rng = [(x, y) for x, y in rng if -14 <= x <= 14 and -12 <= y <= 12]
     jobs += [('b', *t) for t in rng] + [('g', *t) for t in rng]
     fr = sorted({(math.floor(x / 4), math.floor(y / 4)) for x, y in rng}); jobs += [('f', *t) for t in fr]
-    jobs.sort(key=lambda j: (abs(j[1]) + abs(j[2])) * (4 if j[0] == 'f' else 1))
-    man = {'g': [], 'f': [], 'b': [], 'm': [], 'l': [], 't': []}; far = collections.defaultdict(list); tot = collections.Counter()
+    if K < 32: jobs += [('w', *t) for t in sorted({(math.floor(x / 16), math.floor(y / 16)) for x, y in rng})]  # a wide region is also seen whole
+    jobs.sort(key=lambda j: (abs(j[1]) + abs(j[2])) * {'f': 4, 'w': 16}.get(j[0], 1))
+    man = {'g': [], 'f': [], 'w': [], 'b': [], 'm': [], 'l': [], 't': []}; far = collections.defaultdict(list); tot = collections.Counter()
     ncpu = min(16, max(4, (os.cpu_count() or 8) - 1))
     with Pool(ncpu) as p:
         for c, (k, r) in enumerate(p.imap_unordered(run, jobs, chunksize=2)):
             if c % 500 == 0: log(c, '/', len(jobs), dict(tot))
             if r is None: continue
             if k == 'g': man['g'].append(r[:2]); tot['gbase'] += r[2]; tot['gover'] += r[3]
-            elif k == 'f': man['f'].append(r[:2]); tot['fover'] += r[3]
+            elif k in ('f', 'w'): man[k].append(r[:2]); tot[k + 'over'] += r[3]
             else:
                 tx, ty, bn, mn, tn, ln, keep = r; tot['bv'] += bn; tot['mv'] += mn; tot['trees'] += tn; tot['lamps'] += ln
                 if bn: man['b'].append((tx, ty))
