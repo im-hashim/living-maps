@@ -1,0 +1,23 @@
+[
+ {
+  "id": "rivers",
+  "name": "Huron River gauge",
+  "provider": "U.S. Geological Survey",
+  "category": "water",
+  "docs": "https://api.waterdata.usgs.gov/docs/ogcapi/migration/",
+  "endpoint": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items",
+  "dataType": "GeoJSON (OGC API Features), latest continuous values",
+  "coverage": "Huron River at Ann Arbor, USGS 04174500",
+  "auth": "none; optional USGS_API_KEY for more requests",
+  "pricing": "free",
+  "rateLimit": "a few requests an hour without a key; polled every 15 min",
+  "updateFrequency": "15 minutes",
+  "observedLatency": null,
+  "license": "U.S. government work, public domain",
+  "class": "live",
+  "status": "integrated",
+  "tested": null,
+  "limitations": "Uses the new USGS Water Data API, since the old WaterServices close in early 2027. Field names were read from USGS's migration guide (2026-12-19); run npm run probe to confirm the first live reading.",
+  "adapter": "cities/_shared/us/usgs.ts"
+ }
+]
