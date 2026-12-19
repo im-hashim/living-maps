@@ -1,12 +1,12 @@
 # Living Southeast Michigan
 
-Southeast Michigan from Saginaw and Port Huron to Monroe, with Windsor and Sarnia across the border, as one world on the
-Living Boston engine: about 156 by 200 km. The ground is kept at 20 height samples a km so the region fits one world;
+Southeast Michigan from Saginaw and Port Huron to Monroe, with Windsor and Sarnia across the border and the edge of Toledo, as one world on the
+Living Boston engine: about 156 by 201 km. The ground is kept at 20 height samples a km so the region fits one world;
 buildings, streets and water keep full detail. Living Detroit is a separate, closer city in the same fork. Every feed
 here is a short call into `cities/_shared/`.
 
 ```sh
-CITY=southeast-michigan npm run bake    # Michigan and Ontario extracts, cut to the box and merged, then the worldwide recipe
+CITY=southeast-michigan npm run bake    # Michigan, Ontario and Ohio extracts, cut to the box and merged, then the worldwide recipe
 CITY=southeast-michigan npm run dev
 CITY=southeast-michigan npm test
 ```

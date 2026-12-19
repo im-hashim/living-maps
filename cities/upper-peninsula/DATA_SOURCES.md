@@ -1,6 +1,6 @@
 # Data sources
 
-Generated 2026-12-19 07:15 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
+Generated 2026-12-19 07:43 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
 
 **21 sources investigated.** 17 integrated with no credentials, 3 integrated but waiting for a key, 0 baked into the city, 0 verified but not integrated, 1 restricted by terms or access, 0 unavailable, 0 rejected.
 

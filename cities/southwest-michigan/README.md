@@ -1,10 +1,10 @@
 # Living Southwest Michigan
 
 Southwest Michigan from Grand Rapids, Lansing and Jackson to the Lake Michigan shore, as one world on the Living Boston
-engine: about 188 by 193 km, kept at 20 height samples a km. It meets Living Southeast Michigan at 84.30 W.
+engine: about 188 by 201 km, kept at 20 height samples a km. It meets Living Southeast Michigan at 84.30 W.
 
 ```sh
-CITY=southwest-michigan npm run bake    # Michigan's extract with the worldwide recipe
+CITY=southwest-michigan npm run bake    # Michigan, Indiana and Ohio extracts, cut to the box and merged, then the worldwide recipe
 CITY=southwest-michigan npm run dev
 CITY=southwest-michigan npm test
 ```

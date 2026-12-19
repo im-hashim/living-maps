@@ -3,8 +3,8 @@
   "id": "upper-peninsula",
   "name": "Upper Peninsula",
   "title": "Living Upper Peninsula",
-  "region": "Michigan's Upper Peninsula, Ironwood to Sault Ste. Marie",
-  "description": "Michigan's Upper Peninsula as one live region, from Ironwood and the Porcupine Mountains to Houghton, Marquette, Pictured Rocks, Tahquamenon Falls, the Soo Locks and St. Ignace, with Lake Superior's ships.",
+  "region": "Michigan's Upper Peninsula and Isle Royale",
+  "description": "Michigan's Upper Peninsula and Isle Royale as one live region, from Ironwood and the Porcupine Mountains to Houghton, Marquette, Pictured Rocks, Tahquamenon Falls, the Soo Locks and St. Ignace, with Lake Superior's ships.",
   "tz": "America/Detroit",
   "units": "us",
   "center": {
@@ -14,8 +14,8 @@
   "bounds": {
     "south": 45.08,
     "west": -90.42,
-    "north": 47.5,
-    "east": -83.4
+    "north": 48.32,
+    "east": -83.3
   },
   "air": {
     "lat": 46.3,
@@ -25,8 +25,8 @@
   "sea": [
     45.08,
     -90.42,
-    47.5,
-    -83.4
+    48.32,
+    -83.3
   ],
   "airport": {
     "icao": "KSAW",
@@ -285,6 +285,36 @@
       }
     ],
     [
+      "Isle Royale",
+      {
+        "x": -149490,
+        "z": -190080,
+        "dist": 30000,
+        "az": 50,
+        "tilt": 34
+      }
+    ],
+    [
+      "Rock Harbor",
+      {
+        "x": -121440,
+        "z": -206310,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Windigo",
+      {
+        "x": -172990,
+        "z": -180300,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
       "Sawyer Airport",
       {
         "x": -37400,
@@ -397,7 +427,7 @@
         "iNaturalist",
         "https://www.inaturalist.org/"
       ],
-      ", CelesTrak and NASA JPL. Isle Royale is outside the map. "
+      ", CelesTrak and NASA JPL. "
     ],
     "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
   },

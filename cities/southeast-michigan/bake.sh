@@ -1,6 +1,6 @@
 #!/bin/sh
 # Southeast Michigan: the worldwide recipe (tools/bake/world.sh) with one step in front of it. The region takes in
-# Windsor and Sarnia, so the map needs Ontario's OpenStreetMap extract as well as Michigan's, and the engine reads one
+# Windsor, Sarnia and the edge of Toledo, so the map needs Ontario's and Ohio's OpenStreetMap extracts as well as Michigan's, and the engine reads one
 # file. This downloads every extract in bake.json ("osm", then "osm_more"), cuts each to the box with ways and relations
 # kept whole (cities/_shared/bake/osm_merge.py), merges them into region.osm.pbf, and hands over to the worldwide recipe.
 # Ontario's extract is about 1 GB; it is deleted after the cut unless KEEP_OSM=1.

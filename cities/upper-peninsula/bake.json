@@ -2,6 +2,7 @@
   "osm": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf",
   "osm_more": [
     "https://download.geofabrik.de/north-america/us/wisconsin-latest.osm.pbf",
+    "https://download.geofabrik.de/north-america/us/minnesota-latest.osm.pbf",
     "https://download.geofabrik.de/north-america/canada/ontario-latest.osm.pbf"
   ],
   "heightCellsPerKm": 7,

@@ -1,5 +1,9 @@
 {
   "osm": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf",
+  "osm_more": [
+    "https://download.geofabrik.de/north-america/us/indiana-latest.osm.pbf",
+    "https://download.geofabrik.de/north-america/us/ohio-latest.osm.pbf"
+  ],
   "heightCellsPerKm": 20,
   "gtfs": [
     "https://connect.ridetherapid.org/InfoPoint/gtfs-zip.ashx",

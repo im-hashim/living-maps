@@ -1,7 +1,7 @@
 # Living Northern Michigan
 
 The northern Lower Peninsula, from Bay City and Ludington to Traverse City, Sleeping Bear, Petoskey, Alpena and the
-Straits of Mackinac, as one world on the Living Boston engine: about 324 by 267 km, kept at 12 height samples a km.
+Straits of Mackinac, as one world on the Living Boston engine: about 332 by 267 km, kept at 12 height samples a km.
 It meets the two southern regions at 43.50 N.
 
 ```sh

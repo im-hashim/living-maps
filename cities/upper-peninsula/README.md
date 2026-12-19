@@ -1,11 +1,11 @@
 # Living Upper Peninsula
 
-Michigan's Upper Peninsula, from Ironwood and the Porcupine Mountains to Marquette, Pictured Rocks, the Soo Locks and
-St. Ignace, as one world on the Living Boston engine: about 540 by 269 km, kept at 7 height samples a km. Northern
-Wisconsin and Sault Ste. Marie, Ontario are in the box too.
+Michigan's Upper Peninsula and Isle Royale, from Ironwood and the Porcupine Mountains to Marquette, Pictured Rocks, the Soo Locks and
+St. Ignace, as one world on the Living Boston engine: about 548 by 360 km, kept at 7 height samples a km. Northern
+Wisconsin, Minnesota's north shore and Sault Ste. Marie, Ontario are in the box too.
 
 ```sh
-CITY=upper-peninsula npm run bake    # Michigan, Wisconsin and Ontario extracts, cut to the box and merged, then the worldwide recipe
+CITY=upper-peninsula npm run bake    # Michigan, Wisconsin, Minnesota and Ontario extracts, cut to the box and merged, then the worldwide recipe
 CITY=upper-peninsula npm run dev
 CITY=upper-peninsula npm test
 ```

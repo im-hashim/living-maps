@@ -1,7 +1,7 @@
 #!/bin/sh
 # Upper Peninsula: the worldwide recipe (tools/bake/world.sh) with one step in front of it. The box takes in northern
-# Wisconsin and Sault Ste. Marie, Ontario, so the map needs Wisconsin's and Ontario's OpenStreetMap extracts as well as
-# Michigan's. This downloads every extract in bake.json ("osm", then "osm_more"), cuts each to the box with ways and
+# Wisconsin, Minnesota's north shore and Sault Ste. Marie, Ontario, so the map needs those OpenStreetMap extracts as
+# well as Michigan's. This downloads every extract in bake.json ("osm", then "osm_more"), cuts each to the box with ways and
 # relations kept whole (cities/_shared/bake/osm_merge.py), merges them into region.osm.pbf, and hands over to the worldwide
 # recipe. Ontario's extract is about 1 GB; the extracts are deleted after the cut unless KEEP_OSM=1.
 set -e
