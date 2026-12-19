@@ -1,6 +1,6 @@
 # Data sources
 
-Generated 2026-12-19 07:06 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
+Generated 2026-12-19 18:28 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
 
 **18 sources investigated.** 9 integrated with no credentials, 4 integrated but waiting for a key, 0 baked into the city, 0 verified but not integrated, 1 restricted by terms or access, 4 unavailable, 0 rejected.
 
@@ -27,13 +27,13 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 | [Moon, planets, meteor showers, eclipses](https://www.imo.net/) | Computed (Meeus; JPL approximate elemen… | scheduled | – | – | – | own computation | Moon 0.02 degree, planets a few arcminutes; planet magnitudes rough. |
 | [Satellites overhead and ISS/Tiangong/Hubble passes](https://celestrak.org/NORAD/documentation/gp-data-formats.php) | CelesTrak + local SGP4 | live | – | – | 0.46 to 3.8 s | free, credit CelesTrak (as commonly published by the provid… | Basis is estimated. Near-Earth orbits only. Elements refreshed every 6 h (limit 1 per 2 h). Reboosts shift passes by seconds to minutes unt… |
 | [Open Waters AIS](https://openwaters.io/api/ais/) | Open Waters | live | – | – | median 40 s, 90% under … | Free personal use, beta, no SLA. Volunteer-receiver data CC… | Depends on volunteer receivers near the harbor; one station supplies most positions. Aids to navigation and base stations are dropped. Boat… |
-| [Current weather at the city's centre](https://open-meteo.com/en/docs) | Open-Meteo | near-real-time | – | – | – | CC BY 4.0, non-commercial free tier | A weather model, not a station: readings are marked estimated. A city with its own weather service replaces this feed with one of the same … |
+| [Current weather at the airport nearest the city](https://aviationweather.gov/data/api/) | NOAA Aviation Weather Center | near-real-time | – | – | – | Public domain (US government work) | One airport stands for the whole city, and a METAR gives no snow depth. Rain and snow rates are rough, from the reported intensity. A city … |
 
 ## Restricted (1)
 
 | Source | Provider | Tested | Why |
 |---|---|---|---|
-| [National Center for Meteorology observations and warnings](https://ncm.gov.sa/) | National Center for Meteorology (Saudi … | not tested | Not used. Airport METARs and Open-Meteo give the weather. |
+| [National Center for Meteorology observations and warnings](https://ncm.gov.sa/) | National Center for Meteorology (Saudi … | not tested | Not used. Airport METARs from NOAA give the weather. |
 
 ## Unavailable (4)
 

@@ -245,26 +245,23 @@
  },
  {
   "id": "weather-now",
-  "name": "Current weather at the city's centre",
-  "provider": "Open-Meteo",
+  "name": "Current weather at the airport nearest the city",
+  "provider": "NOAA Aviation Weather Center",
   "category": "weather",
-  "docs": "https://open-meteo.com/en/docs",
-  "endpoint": "https://api.open-meteo.com/v1/forecast",
-  "dataType": "JSON, model",
-  "coverage": "Worldwide, by coordinates",
+  "docs": "https://aviationweather.gov/data/api/",
+  "endpoint": "https://aviationweather.gov/api/data/metar",
+  "dataType": "JSON, METAR observations",
+  "coverage": "Worldwide, wherever an airport reports",
   "auth": "none",
   "pricing": "free",
-  "rateLimit": "10000/day",
-  "updateFrequency": "15 min",
+  "rateLimit": "no daily quota; asks for moderate use",
+  "updateFrequency": "hourly, more often in changing weather",
   "observedLatency": null,
-  "license": "CC BY 4.0, non-commercial free tier",
+  "license": "Public domain (US government work)",
   "class": "near-real-time",
   "status": "integrated",
-  "tested": {
-   "at": "2026-12-05",
-   "result": "Run for Seattle: HTTP 200 in 0.2 s; 5.5 C, 37% cloud"
-  },
-  "limitations": "A weather model, not a station: readings are marked estimated. A city with its own weather service replaces this feed with one of the same name.",
+  "tested": null,
+  "limitations": "One airport stands for the whole city, and a METAR gives no snow depth. Rain and snow rates are rough, from the reported intensity. A city with its own weather service replaces this feed with one of the same name.",
   "adapter": "server/src/adapters/env/weather.ts"
  }
 ]

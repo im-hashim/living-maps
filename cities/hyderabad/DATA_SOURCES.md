@@ -1,6 +1,6 @@
 # Data sources
 
-Generated 2026-12-19 10:47 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
+Generated 2026-12-19 18:28 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
 
 **19 sources investigated.** 10 integrated with no credentials, 4 integrated but waiting for a key, 1 baked into the city, 0 verified but not integrated, 2 restricted by terms or access, 2 unavailable, 0 rejected.
 
@@ -28,7 +28,7 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 | [Satellites overhead and ISS/Tiangong/Hubble passes](https://celestrak.org/NORAD/documentation/gp-data-formats.php) | CelesTrak + local SGP4 | live | – | – | 0.46 to 3.8 s | free, credit CelesTrak (as commonly published by the provid… | Basis is estimated. Near-Earth orbits only. Elements refreshed every 6 h (limit 1 per 2 h). Reboosts shift passes by seconds to minutes unt… |
 | [TGSRTC city buses, by timetable](https://data.opencity.in/dataset/hyderabad-bus-stops) | Telangana State Road Transport Corporat… | scheduled | – | – | – | TGSRTC open data, credit "Contains data provided by TGSRTC"… | No realtime feed. At most 500 buses are shown at once (city.json max). If the mirror moves, take the official file through TGSRTC's form an… |
 | [Open Waters AIS](https://openwaters.io/api/ais/) | Open Waters | live | – | – | median 40 s, 90% under … | Free personal use, beta, no SLA. Volunteer-receiver data CC… | Depends on volunteer receivers near the harbor; one station supplies most positions. Aids to navigation and base stations are dropped. Boat… |
-| [Current weather at the city's centre](https://open-meteo.com/en/docs) | Open-Meteo | near-real-time | – | – | – | CC BY 4.0, non-commercial free tier | A weather model, not a station: readings are marked estimated. A city with its own weather service replaces this feed with one of the same … |
+| [Current weather at the airport nearest the city](https://aviationweather.gov/data/api/) | NOAA Aviation Weather Center | near-real-time | – | – | – | Public domain (US government work) | One airport stands for the whole city, and a METAR gives no snow depth. Rain and snow rates are rough, from the reported intensity. A city … |
 
 ## Baked into the city (1)
 
@@ -40,7 +40,7 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 
 | Source | Provider | Tested | Why |
 |---|---|---|---|
-| [IMD observations](https://mausam.imd.gov.in/) | India Meteorological Department | not tested | Not used: needs IMD to whitelist the server's address. Engine Open-Meteo weather and the METARs cover the sky. |
+| [IMD observations](https://mausam.imd.gov.in/) | India Meteorological Department | not tested | Not used: needs IMD to whitelist the server's address. Airport METARs from NOAA cover the weather and the sky. |
 | [RailRadar train positions](https://railradar.in/) | RailRadar (third party) | not tested | Not usable on a public map. |
 
 ## Unavailable (2)

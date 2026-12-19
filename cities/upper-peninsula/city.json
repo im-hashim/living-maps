@@ -419,11 +419,8 @@
         "https://adsb.lol/"
       ],
       " (ODbL), ",
-      [
-        "Open-Meteo",
-        "https://open-meteo.com/"
-      ],
-      " (CC BY 4.0), ",
+      ["NOAA Aviation Weather Center", "https://aviationweather.gov/"],
+      " (current weather, from airport reports), ",
       [
         "iNaturalist",
         "https://www.inaturalist.org/"
