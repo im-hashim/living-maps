@@ -45,6 +45,8 @@ const city: Plugin = {
 
 export default defineConfig({
   root,
+  // "/" for a city at its own address; BASE_PATH such as "/southeast/" for one region of a combined site
+  base: process.env.BASE_PATH || '/',
   publicDir: join(root, 'static'),
   build: { outDir: out, emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 1200 },
   server: { port: 5173, host: true, proxy: { '/api': 'http://localhost:8787' } },
