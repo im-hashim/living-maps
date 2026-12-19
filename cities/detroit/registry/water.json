@@ -17,7 +17,7 @@
   "class": "live",
   "status": "integrated",
   "tested": null,
-  "limitations": "Heights above Low Water Datum. Shown as gauges only: the lakes have no tide, and the engine's tide setting would label lake level as tide (see TRACEABILITY.md, SyR-07).",
+  "limitations": "Heights above Low Water Datum. Shown as gauges only: the lakes have no tide, and the engine's tide setting would label lake level as tide.",
   "adapter": "cities/_shared/us/coops.ts"
  }
 ]

@@ -1,6 +1,6 @@
 # Data sources
 
-Generated 2026-12-19 06:10 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
+Generated 2026-12-19 06:25 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
 
 **19 sources investigated.** 11 integrated with no credentials, 4 integrated but waiting for a key, 1 baked into the city, 0 verified but not integrated, 2 restricted by terms or access, 1 unavailable, 0 rejected.
 
@@ -48,4 +48,4 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 
 | Source | Provider | Tested | Why |
 |---|---|---|---|
-| [Windy webcams](https://api.windy.com/webcams) | Windy.com | not tested | No adapter: no Hyderabad camera is confirmed, and the key waits for Hash's yes. Hyderabad traffic police cameras are not public. |
+| [Windy webcams](https://api.windy.com/webcams) | Windy.com | not tested | No adapter: no Hyderabad camera is confirmed. Hyderabad traffic police cameras are not public. |

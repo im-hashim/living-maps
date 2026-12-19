@@ -103,7 +103,7 @@
   "class": "live",
   "status": "needs-key",
   "tested": null,
-  "limitations": "No adapter yet: the feed format can only be read after Hash opens the MiLogin for Business account. Planned in cities/_shared/michigan/."
+  "limitations": "No adapter yet: the feed format is only shown to MiLogin for Business account holders."
  },
  {
   "id": "mdot-cameras",
@@ -119,7 +119,7 @@
   "rateLimit": "unknown",
   "updateFrequency": "minutes",
   "observedLatency": null,
-  "license": "The Mi Drive disclaimer says nothing about reuse (read by the planning thread, 2026-12-19).",
+  "license": "The Mi Drive disclaimer says nothing about reuse (read 2026-12-19).",
   "class": "live",
   "status": "restricted",
   "tested": null,
@@ -139,7 +139,7 @@
   "rateLimit": "—",
   "updateFrequency": "—",
   "observedLatency": null,
-  "license": "All rights reserved; no API or embed offered (read by the planning thread, 2026-12-19).",
+  "license": "All rights reserved; no API or embed offered (read 2026-12-19).",
   "class": "live",
   "status": "rejected",
   "tested": null,

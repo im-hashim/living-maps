@@ -27,4 +27,4 @@ and timetable transit (a `transit` entry with `gtfs` and no `vehicles`). The nex
 | Air quality (CPCB and TSPCB monitors through OpenAQ) | `OPENAQ_API_KEY` | free key; the feed starts by itself |
 | Camera stills (Windy) | none yet | no Hyderabad camera confirmed; the key needs your yes |
 
-See `TRACEABILITY.md` for requirements, tests and risks.
+See `TESTS.md` for what each part does, its tests and known limits.

@@ -27,4 +27,4 @@ the engine's worldwide feeds (aircraft, ships, weather, sky, earthquakes, wildli
 | MDOT camera stills | none: needs MDOT's written permission first | MDOT |
 
 Nothing on the map is simulated. The People Mover publishes no vehicle positions, so its loop is drawn without trains.
-See `TRACEABILITY.md` for requirements, tests and open risks.
+See `TESTS.md` for what each part does, its tests and known limits.

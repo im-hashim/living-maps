@@ -5,7 +5,7 @@ import { cbsaWaits } from '../../../_shared/ca/cbsa.ts';
  * Waits at the three crossings to Windsor, both ways. Into the U.S. (CBP) is shown at the Detroit plazas, into Canada
  * (CBSA) at the Windsor plazas. The Windsor positions are the Windsor-Essex fork's, read from OpenStreetMap
  * border_control nodes. The Detroit ones are placed by hand near each crossing's Detroit end, to about 200 m: replace
- * them with the border_control nodes from the baked OpenStreetMap layers once the bake has run (see TRACEABILITY.md, R11).
+ * them with the border_control nodes from the baked OpenStreetMap layers once the bake has run (see TESTS.md).
  */
 export default [
   cbpWaits({

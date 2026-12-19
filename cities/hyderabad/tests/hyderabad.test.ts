@@ -4,7 +4,7 @@ import { CITY } from '../../../shared/city.ts';
 import { loadAdapters, loadRegistry } from '../../../server/src/core/load.ts';
 import { distM } from '../../../server/src/core/adapter.ts';
 
-// What must stay true of Living Hyderabad. IDs refer to cities/hyderabad/TRACEABILITY.md (the Hyderabad plan's).
+// What must stay true of Living Hyderabad. IDs refer to cities/hyderabad/TESTS.md.
 const inside = (lat: number, lon: number) => lat > CITY.bounds.south && lat < CITY.bounds.north && lon > CITY.bounds.west && lon < CITY.bounds.east;
 
 describe('Living Hyderabad', async () => {
