@@ -4,7 +4,7 @@ The window comes from geo.py, the same frame the bake uses, and the result is ch
 that misses the frame once produced a bake with no buildings and no error."""
 import sys, re, urllib.request, duckdb
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from geo import S, W, N, E
+from geo import S, W, N, E, NAMES
 out = sys.argv[1]
 x = urllib.request.urlopen('https://overturemaps-us-west-2.s3.amazonaws.com/?list-type=2&prefix=release/&delimiter=/', timeout=60).read().decode()
 rel = sorted(re.findall(r'<Prefix>release/([0-9][^/]+)/</Prefix>', x))[-1]
@@ -13,8 +13,10 @@ c = duckdb.connect()
 c.execute("install spatial;load spatial;install httpfs;load httpfs;set s3_region='us-west-2'")
 bb = f'bbox.xmin<{E + 0.01} and bbox.xmax>{W - 0.01} and bbox.ymin<{N + 0.01} and bbox.ymax>{S - 0.01}'
 p = f's3://overturemaps-us-west-2/release/{rel}'
-c.execute(f"copy (select id,height,num_floors,min_height,roof_shape,roof_height,ST_AsWKB(geometry) wkb,names.primary as name,subtype,class,has_parts,sources[1].dataset as ds from read_parquet('{p}/theme=buildings/type=building/*') where {bb}) to '{out}/building.parquet' (format parquet)")
-c.execute(f"copy (select id,subtype,class,names.primary as name,is_salt,ST_AsWKB(geometry) wkb from read_parquet('{p}/theme=base/type=water/*') where {bb} and ST_GeometryType(geometry) in ('POLYGON','MULTIPOLYGON')) to '{out}/water.parquet' (format parquet)")
+NM = ''.join(f"list_extract(map_extract(names.common, '{l}'), 1), " for l in NAMES)
+NM = f'coalesce({NM}names.primary)' if NAMES else 'names.primary'
+c.execute(f"copy (select id,height,num_floors,min_height,roof_shape,roof_height,ST_AsWKB(geometry) wkb,{NM} as name,subtype,class,has_parts,sources[1].dataset as ds from read_parquet('{p}/theme=buildings/type=building/*') where {bb}) to '{out}/building.parquet' (format parquet)")
+c.execute(f"copy (select id,subtype,class,{NM} as name,is_salt,ST_AsWKB(geometry) wkb from read_parquet('{p}/theme=base/type=water/*') where {bb} and ST_GeometryType(geometry) in ('POLYGON','MULTIPOLYGON')) to '{out}/water.parquet' (format parquet)")
 print('overture clipped ok', flush=True)
 
 # Verify the clip actually covers the frame. A window mismatch here is silent downstream: the buildings

@@ -27,12 +27,13 @@ for o in fp:
     if n % 5000000 == 0: print(n, round(time.time() - t0), {k: len(v) for k, v in L.items()}, flush=True)
     t = o.tags
     if not t: continue
+    if NAMES and any(k.startswith('name') for k, _ in t): t = {**dict(t), 'name': label(t), '_both': label(t, True)}
     if o.is_node():
         if not inb(o.location.lon, o.location.lat): continue
         x, y = fwd(o.location.lon, o.location.lat); x, y = float(x), float(y)
         if t.get('natural') == 'tree': L['tree'].append((x, y, t.get('leaf_type', ''), t.get('height', '')))
         if t.get('highway') == 'street_lamp': L['lamp'].append((x, y))
-        if 'place' in t and 'name' in t: L['place'].append((x, y, t['place'], t['name'], t.get('population', '')))
+        if 'place' in t and 'name' in t: L['place'].append((x, y, t['place'], t.get('_both') or t['name'], t.get('population', '')))
         if 'name' in t:
             for k, vs in POI.items():
                 if t.get(k) in vs: L['poi'].append((x, y, k, t[k], t['name'], t.get('wikidata', ''), 0.0, 'n%d' % o.id)); break

@@ -35,6 +35,17 @@ def grid(tiles_x, tiles_y, k):
         raise SystemExit(f'the height grid would be {gw} by {gh} samples, over {MAX_GRID}: set bake.json "heightCellsPerKm" to {fit} or less' if fit >= 4 else f'the bounds span {max(tiles_x, tiles_y)} km, too wide for one world')
     return TILE / k, gw, gh
 K = cells_per_km(BAKE_CFG)
+# bake.json "names": languages to label the map in, in order of preference (OpenStreetMap name:<lang>, Overture
+# names.common), for a place whose plain name is in a script most visitors do not read. Towns and districts also
+# carry the next listed language after a middle dot. Left out, the plain name is used.
+NAMES = BAKE_CFG.get('names') or []
+if not (isinstance(NAMES, list) and all(isinstance(l, str) and l.isalpha() and l.islower() and 2 <= len(l) <= 3 for l in NAMES)): raise SystemExit('bake.json "names" is a list of language codes such as ["en", "ar"]')
+def label(tags, both=False):
+    """the name to show for an OpenStreetMap object's tags, with the second listed language when both"""
+    found = [tags[f'name:{l}'] for l in NAMES if f'name:{l}' in tags]
+    if not found: return tags.get('name', '')
+    if both and len(found) > 1 and found[1] != found[0]: return f'{found[0]} · {found[1]}'
+    return found[0]
 GX0, GN0 = TX0 * TILE, TY0 * TILE
 CELL, GW, GH = grid(TX1 - TX0 + 1, TY1 - TY0 + 1, K)
 # the ground raster the grid is sampled from (10 m at full detail) and the shore field, coarser with the grid

@@ -28,4 +28,16 @@ class Grid(unittest.TestCase):
         self.assertEqual(geo.K, 32); self.assertEqual(geo.DTM_STEP, 10); self.assertEqual(geo.SHORE_STEP, 25)
 
 
+class Names(unittest.TestCase):
+    def test_labels_follow_the_listed_languages(self):
+        t = {'name': 'الدوحة', 'name:en': 'Doha', 'name:ar': 'الدوحة'}
+        self.assertEqual(geo.label(t), 'الدوحة')  # Boston lists none: the plain name
+        old = geo.NAMES; geo.NAMES = ['en', 'ar']
+        try:
+            self.assertEqual(geo.label(t), 'Doha'); self.assertEqual(geo.label(t, True), 'Doha · الدوحة')
+            self.assertEqual(geo.label({'name': 'Souq Waqif', 'name:en': 'Souq Waqif'}, True), 'Souq Waqif')
+            self.assertEqual(geo.label({'name': 'شارع'}), 'شارع')
+        finally: geo.NAMES = old
+
+
 if __name__ == '__main__': unittest.main()
