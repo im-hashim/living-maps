@@ -1,0 +1,14 @@
+{
+  "project": "living-michigan",
+  "title": "Living Michigan",
+  "description": "All of Michigan as four live miniatures, with buses, trains, ships, aircraft and the weather as they are now.",
+  "regions": [
+    { "city": "upper-peninsula", "path": "upper-peninsula" },
+    { "city": "northeast-michigan", "path": "northern" },
+    { "city": "southwest-michigan", "path": "southwest" },
+    { "city": "southeast-michigan", "path": "southeast" }
+  ],
+  "links": [
+    { "title": "Living Detroit", "url": "https://living-detroit.pages.dev/", "note": "The city of Detroit up close, at full detail." }
+  ]
+}

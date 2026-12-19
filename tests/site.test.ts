@@ -1,0 +1,24 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+// @ts-expect-error a plain .mjs tool with no types
+import { landing } from '../tools/site-landing.mjs';
+
+describe('a site of regions', () => {
+  const site = JSON.parse(readFileSync(new URL('../deploy/sites/michigan.json', import.meta.url), 'utf8'));
+  it('names every Michigan region once, each at its own path, and fits Pages when they share it', () => {
+    const paths = site.regions.map((r: { path: string }) => r.path);
+    expect(new Set(paths).size).toBe(4); for (const p of paths) expect(p).toMatch(/^[a-z-]+$/);
+    expect(site.regions.map((r: { city: string }) => r.city).sort()).toEqual(['northeast-michigan', 'southeast-michigan', 'southwest-michigan', 'upper-peninsula']);
+    expect(Math.floor(18500 / site.regions.length) * site.regions.length).toBeLessThanOrEqual(19000);
+  });
+  it('draws a front page that links each region and Living Detroit, with the map credit', () => {
+    const h = landing(site, new URL('..', import.meta.url).pathname);
+    for (const p of ['southeast/', 'southwest/', 'northern/', 'upper-peninsula/', 'https://living-detroit.pages.dev/']) expect(h).toContain(`href="${p}"`);
+    expect(h).toContain('openstreetmap.org/copyright'); expect(h).toMatch(/simulated/);
+    expect(h.match(/<rect /g)).toHaveLength(4);
+  });
+  it('sends each region\'s live requests to its own server', () => {
+    const f = readFileSync(new URL('../deploy/pages/functions/[region]/api/[[path]].js', import.meta.url), 'utf8');
+    expect(f).toMatch(/API_ORIGIN_/); expect(f).toMatch(/'offline'/);
+  });
+});

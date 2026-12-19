@@ -26,17 +26,23 @@ Workers cannot run it: a free Worker gets 10 ms of computing per request. So the
    `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the ID).
 5. The **Run workflow** button only appears once `.github/workflows/pages.yml` is on the default branch, `main`.
 
-## Steps (each city)
+## Steps (each city or site)
 
-1. **Actions → pages → Run workflow**. Pick the branch that holds the city and type its folder name, such as
-   `southeast-michigan`. A large region takes one to three hours to bake.
-2. The run's last step prints the address. If `living-<city>` was already taken on Pages, Cloudflare adds a few letters
-   to it; run again with that address in **url** so the page names itself correctly.
-3. Without the two secrets the run still bakes and packs the city, and keeps the folder as a download for a day.
+1. **Actions → pages → Run workflow**, on `main`, and type a city's folder name (`detroit`) or a site's name
+   (`michigan`). A large region takes one to three hours to bake.
+2. A city is published as its own project, `living-<city>`, unless `deploy/pages/projects.json` names another
+   (Makkah and Jeddah is `living-makkah`). A site in `deploy/sites/` bakes each of its regions in parallel, puts each
+   under its own path, adds a front page with a map of them, and publishes them together: `michigan` becomes
+   `living-michigan.pages.dev` with `/southeast/`, `/southwest/`, `/northern/` and `/upper-peninsula/`. Its regions share
+   the 20,000 files, so each is packed to a quarter.
+3. If the address `<project>.pages.dev` is taken by someone else's project, the run stops before publishing and says so;
+   put another name in `deploy/pages/projects.json` (or the site's file) and run again.
+4. Without the two secrets the run still bakes and packs everything, and keeps the folder as a download for a day.
 
 ## The live server (optional)
 
 Run the city's server on any computer that stays on (`CITY=<city> npm start`, or Docker as in `docs/DEPLOY.md`) and give
 it a free Cloudflare Tunnel address, as `docs/DEPLOY.md` describes. Then, in the Pages project: **Settings → Variables
 and Secrets → Add**, name `API_ORIGIN`, value the tunnel address (such as `https://live.example.org`), and run the
-workflow again. Feeds that need a key take it from that server's `.env`, as before.
+workflow again. For a site of regions, each region's server has its own variable, named after its path:
+`API_ORIGIN_SOUTHEAST`, `API_ORIGIN_SOUTHWEST`, `API_ORIGIN_NORTHERN`, `API_ORIGIN_UPPER_PENINSULA`. Feeds that need a key take it from that server's `.env`, as before.

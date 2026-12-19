@@ -1,36 +1,63 @@
-# Bake one city on GitHub's runner and publish it to its own Cloudflare Pages project. Run it by hand from the
-# Actions tab (Run workflow, then pick the city). Nothing runs on a push or a pull request.
+# Bake a city, or a site of several regions (deploy/sites/<name>.json), on GitHub's runners and publish it to its own
+# Cloudflare Pages project. Started by hand from the Actions tab: Run workflow, then type a city folder (detroit) or a
+# site (michigan). Nothing runs on a push or a pull request.
 # It needs two repository secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (docs/CLOUDFLARE.md). Without them
-# the city is still baked and packed, and the folder is kept as a downloadable artifact for a day.
+# everything is still baked and packed, and the folder is kept as a downloadable artifact for a day.
 name: pages
 on:
   workflow_dispatch:
     inputs:
-      city:
-        description: City folder under cities/, such as southeast-michigan
+      target:
+        description: A city folder under cities/ (detroit) or a site under deploy/sites/ (michigan)
         required: true
-      url:
-        description: The page's address, if not https://living-<city>.pages.dev
-        required: false
 permissions:
   contents: read
 concurrency:
-  group: pages-${{ inputs.city }}
+  group: pages-${{ inputs.target }}
   cancel-in-progress: false
 
 jobs:
-  publish:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      project: ${{ steps.p.outputs.project }}
+      parts: ${{ steps.p.outputs.parts }}
+      site: ${{ steps.p.outputs.site }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          node -e '
+            const fs = require("fs"), t = process.env.TARGET, out = (k, v) => fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
+            if (!/^[a-z0-9-]+$/.test(t)) throw new Error("target is a folder name such as detroit or michigan");
+            const site = `deploy/sites/${t}.json`;
+            if (fs.existsSync(site)) {
+              const s = JSON.parse(fs.readFileSync(site, "utf8")), cap = Math.floor(18500 / s.regions.length);
+              out("project", s.project); out("site", site);
+              out("parts", JSON.stringify(s.regions.map((r) => ({ city: r.city, path: r.path, cap, url: `https://${s.project}.pages.dev/${r.path}` }))));
+            } else {
+              if (!fs.existsSync(`cities/${t}/city.json`)) throw new Error(`no city or site called ${t}`);
+              const project = JSON.parse(fs.readFileSync("deploy/pages/projects.json", "utf8"))[t] ?? `living-${t}`;
+              out("project", project); out("site", "");
+              out("parts", JSON.stringify([{ city: t, path: "", cap: 19000, url: `https://${project}.pages.dev` }]));
+            }'
+
+  bake:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
     env:
-      CITY: ${{ inputs.city }}
-      PROJECT: living-${{ inputs.city }}
-      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+      CITY: ${{ matrix.part.city }}
+      BASE_PATH: ${{ matrix.part.path && format('/{0}/', matrix.part.path) || '/' }}
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
     steps:
       - uses: actions/checkout@v7
-      - name: The city exists
-        run: test -f "cities/$CITY/city.json" || { echo "::error::cities/$CITY/city.json is missing"; exit 1; }
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -38,6 +65,8 @@ jobs:
       - run: npm ci
       - name: Tests (the engine's, and this city's)
         run: npm test
+      - name: Room on the runner for a large region
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true; df -h .
       - name: Tools for the bake
         run: python3 -m pip install --user uv && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Bake the city from public sources
@@ -45,7 +74,33 @@ jobs:
       - name: Build the page
         run: npm run build
       - name: Pack it for Pages
-        run: node tools/static-site.mjs dist web/public/city site "${{ inputs.url || format('https://living-{0}.pages.dev', inputs.city) }}"
+        run: node tools/static-site.mjs dist web/public/city "site/${{ matrix.part.path }}" "${{ matrix.part.url }}" "${{ matrix.part.cap }}"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: part-${{ matrix.part.city }}
+          path: site
+          retention-days: 1
+
+  publish:
+    needs: [plan, bake]
+    runs-on: ubuntu-latest
+    env:
+      PROJECT: ${{ needs.plan.outputs.project }}
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: part-*
+          path: site
+          merge-multiple: true
+      - name: The front page of a site of regions
+        if: ${{ needs.plan.outputs.site != '' }}
+        run: node tools/site-landing.mjs "${{ needs.plan.outputs.site }}" site
+      - name: Within Pages' limits
+        run: |
+          n=$(find site -type f | wc -l); echo "$n files"; [ "$n" -le 20000 ] || { echo "::error::$n files, over Pages' 20,000"; exit 1; }
+          big=$(find site -type f -size +25M | head -3); [ -z "$big" ] || { echo "::error::over 25 MiB: $big"; exit 1; }
       - name: Keep the folder if there is nowhere to publish it
         if: ${{ env.HAS_CF != 'true' }}
         uses: actions/upload-artifact@v6
@@ -54,11 +109,13 @@ jobs:
           path: site
           retention-days: 1
       - name: Publish to Cloudflare Pages
+        if: ${{ env.HAS_CF == 'true' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        if: ${{ env.HAS_CF == 'true' }}
         working-directory: deploy/pages
         run: |
           npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || true
+          # a name taken elsewhere on Pages gets letters added to its address: stop rather than publish there
+          npx --yes wrangler@4 pages project list | grep -q " $PROJECT.pages.dev" || { echo "::error::the address $PROJECT.pages.dev is not this project's (the name may be taken); pick another name in deploy/pages/projects.json"; npx --yes wrangler@4 pages project list | grep "$PROJECT" || true; exit 1; }
           npx --yes wrangler@4 pages deploy ../../site --project-name "$PROJECT" --branch main --commit-dirty=true
