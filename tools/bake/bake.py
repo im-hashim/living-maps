@@ -101,6 +101,7 @@ def lanes(s, d):
     try: return max(1, min(6, int(float(s.split(';')[0]))))
     except Exception: return d
 ROADS = []
+ROAD_LIMIT = []  # each road's posted limit (number, unit) or None, in step with ROADS
 # numbered routes (motorways to secondary roads), for route labels and search: "I 94" -> "I-94", "US 23" stays
 ROUTES = collections.defaultdict(list)
 # posted speed limits on highways (motorways to secondary roads), from OpenStreetMap maxspeed, for small signs along them
@@ -128,7 +129,12 @@ for g, c, link, br, tn, ly, name, ln, ow, svc, ref, sw, hw, ms, lit in L['road']
     except Exception: lyr = 0
     if hw == 'footway' and g.length < 4: continue
     ROADS.append((g, c, MAT[mat], w, br, lyr, one, n, name, link, lit))
+    ROAD_LIMIT.append(speed_limit(ms))
 rd_tree = STRtree([r[0] for r in ROADS])
+# stop and give-way signs, for the ground tiles that hold them
+_SG = L.get('sign', [])
+SGX, SGY = (np.array([s[0] for s in _SG], 'f8'), np.array([s[1] for s in _SG], 'f8')) if _SG else (np.zeros(0), np.zeros(0))
+SGK = ['s' if s[2] == 'stop' else 'y' for s in _SG]
 RAILS = [(g, k, br, tn, n, s) for g, k, br, tn, ly, n, s, u in L['rail'] if not tn]
 rl_tree = STRtree([r[0] for r in RAILS])
 RUN = [(g, k, (float(w) if w.replace('.', '').isdigit() else (45 if k == 'runway' else 22))) for g, k, r, w in L['runway']]
@@ -332,7 +338,18 @@ def ground_tile(tx, ty):
             ribbon(st, p, w, mat, z + 0.05, info, cap=False)
     S_ = {**secs('b', base, x0 + 500, n0 + 500), **secs('o', ov_, x0 + 500, n0 + 500), **secs('s', st, x0 + 500, n0 + 500), **secs('w', wa, x0 + 500, n0 + 500)}
     if not S_: return None
-    write(f'{OUT}/g/{tx}_{ty}.bin', {}, S_)
+    # for programs that drive the map (docs/MANIFEST.md): each road's posted limit along its centreline, and the signs,
+    # in metres from the tile's south-west corner
+    lim = []
+    for k in rk:
+        sl = ROAD_LIMIT[k]
+        if not sl: continue
+        for p in clip_lines(ROADS[k][0], bx):
+            c = shapely.get_coordinates(p)[:, :2]
+            if len(c) > 1: lim.append([sl[0], sl[1], ROADS[k][1], [round(float(v), 1) for v in (c - (x0, n0)).ravel()]])
+    m = (SGX >= x0) & (SGX < x0 + TILE) & (SGY >= n0) & (SGY < n0 + TILE)
+    sg = [[SGK[i], round(float(SGX[i] - x0), 1), round(float(SGY[i] - n0), 1)] for i in np.flatnonzero(m)]
+    write(f'{OUT}/g/{tx}_{ty}.bin', {**({'lim': lim} if lim else {}), **({'sg': sg} if sg else {})}, S_)
     return (tx, ty, base.n, ov_.n, st.n)
 
 def far_tile(tx, ty, wide=False):

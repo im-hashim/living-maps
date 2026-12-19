@@ -63,3 +63,18 @@ then the tiles. Offsets count from the end of that table. Each tile is a gzip of
 web/src/engine/codec.ts. `pk/index.json` is `{"format": "LBP1", "side": 4, "packs": {"g": [[px, py], ...], ...}}`.
 
 Pages does not answer range requests, so fetch a whole pack.
+
+## Speed limits and signs in the ground tiles
+
+A ground tile (`g`) may carry two extra fields in its JSON header, beside `s`, for programs that drive the map.
+Positions are metres from the tile's south-west corner, `x` east and `y` north.
+
+- `lim`: `[[limit, unit, class, [x0, y0, x1, y1, ...]], ...]`, the posted limit of each road that has one in
+  OpenStreetMap (`maxspeed`), along the road's centreline as clipped to the tile. `unit` is `mph` or `km/h`, as
+  posted. `class` runs from 0 (motorway) through 1 trunk, 2 primary, 3 secondary, 4 tertiary, 5 residential,
+  6 service, 7 pedestrian, 8 footway or cycleway to 9 track. A road with no limit mapped is left out.
+- `sg`: `[[kind, x, y], ...]`, the stop (`s`) and give-way or yield (`y`) signs mapped in OpenStreetMap.
+
+`places.json` also lists `speeds` (`[limit, unit, x, y]`, a sign about every 5 km along highways) and `signs`
+(`[kind, x, y]`), in the city's frame, as the page draws them.
+
