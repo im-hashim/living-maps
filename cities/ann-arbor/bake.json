@@ -1,0 +1,77 @@
+{
+  "osm": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf",
+  "gtfs": [
+    "https://www.theride.org/sites/default/files/google/google_transit.zip",
+    "https://webapps.fo.umich.edu/transit_uploads/google_transit.zip"
+  ],
+  "fresh": [
+    "Huron River",
+    "River",
+    "Pond",
+    "Lake",
+    "Creek",
+    "Drain"
+  ],
+  "landmarks": [
+    [
+      "^Michigan Stadium$",
+      "structure",
+      0
+    ],
+    [
+      "^Burton Memorial Tower$",
+      "stone",
+      3
+    ],
+    [
+      "^Michigan Union$",
+      "stone",
+      0
+    ],
+    [
+      "^Hatcher Graduate Library$",
+      "stone",
+      0
+    ],
+    [
+      "^Horace H\\. Rackham School of Graduate Studies$|^Rackham Building$",
+      "stone",
+      0
+    ],
+    [
+      "^Michigan League$",
+      "brick",
+      0
+    ],
+    [
+      "^Hill Auditorium$",
+      "brick",
+      0
+    ],
+    [
+      "^Michigan Theater$",
+      "brick",
+      0
+    ],
+    [
+      "^Crisler Center$",
+      "modern",
+      0
+    ],
+    [
+      "^Lurie Tower$",
+      "stone",
+      3
+    ],
+    [
+      "^University of Michigan Museum of Art$",
+      "stone",
+      0
+    ],
+    [
+      "^Ypsilanti Water Tower$",
+      "stone",
+      0
+    ]
+  ]
+}
