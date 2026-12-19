@@ -650,6 +650,24 @@ if __name__ == '__main__':
     jobs.sort(key=lambda j: (abs(j[1]) + abs(j[2])) * {'f': 4, 'w': 16}.get(j[0], 1))
     man = {'g': [], 'f': [], 'w': [], 'b': [], 'm': [], 'l': [], 't': []}; far = collections.defaultdict(list); tot = collections.Counter()
     ncpu = min(16, max(4, (os.cpu_count() or 8) - 1))
+    # A region too big for one machine's time limit is baked in pieces (docs/CLOUDFLARE.md): BAKE_SHARD=i/n bakes every
+    # n-th tile from the i-th and saves what the last steps need; BAKE_MERGE=1 then takes the pieces' tiles, already
+    # copied into OUT, and their saved parts, and finishes as one bake would.
+    SHARD, MERGE = os.environ.get('BAKE_SHARD', ''), os.environ.get('BAKE_MERGE') == '1'
+    if SHARD:
+        si, sn = (int(v) for v in SHARD.split('/'))
+        if not 0 <= si < sn: raise SystemExit('BAKE_SHARD is i/n with 0 <= i < n')
+        jobs = jobs[si::sn]; log('piece', si + 1, 'of', sn, len(jobs), 'jobs')
+    if MERGE:
+        import glob
+        pieces = sorted(glob.glob(f'{OUT}/shard-*.pkl'))
+        if not pieces: raise SystemExit(f'BAKE_MERGE: no shard-*.pkl in {OUT}')
+        for f in pieces:
+            pm, pf, pt = pickle.load(open(f, 'rb'))
+            for k, v in pm.items(): man[k] += [tuple(t) for t in v]
+            for k, v in pf.items(): far[k] += v
+            tot.update(pt); os.remove(f)
+        jobs = []; log('merged', len(pieces), 'pieces', dict(tot))
     with Pool(ncpu) as p:
         for c, (k, r) in enumerate(p.imap_unordered(run, jobs, chunksize=2)):
             if c % 500 == 0: log(c, '/', len(jobs), dict(tot))
@@ -662,6 +680,9 @@ if __name__ == '__main__':
                 if mn: man['m'].append((tx, ty))
                 if tn or ln: man['t'].append((tx, ty))
                 far[(math.floor(tx / 4), math.floor(ty / 4))] += keep
+    if SHARD:
+        pickle.dump((man, dict(far), tot), open(f'{OUT}/shard-{si}.pkl', 'wb'), protocol=5)
+        log('piece done', dict(tot)); sys.exit(0)
     for (tx, ty), items in far.items():
         B = BMesh(); ox, on = tx * 4000 + 2000, ty * 4000 + 2000
         for v, z0, sty, r, i, top, a, tint in items: B.add(v, z0, sty, r, i, top, ox, on, tint)

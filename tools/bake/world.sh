@@ -21,6 +21,7 @@ i=0; cfg gtfs | while read -r u; do [ -n "$u" ] || continue; get "$u" "$G/misc/g
 [ -s "$G/osm/layers.pkl" ] || "$PY" $B/osm_extract.py "$G/osm/region.osm.pbf" "$G/osm/layers.pkl"
 [ -s "$G/ras/dtm10f.npy" ] || "$PY" $B/fill_dtm.py "$G/ras"
 "$PY" $B/bake.py "$G" "$OUT"
+[ -z "$BAKE_SHARD" ] || { echo "$CITY piece $BAKE_SHARD baked into $OUT"; exit 0; }
 "$PY" $B/shore.py "$G" "$OUT"
 "$PY" $B/shapes.py "$G" "$OUT"
 "$PY" $B/codec.py "$OUT"

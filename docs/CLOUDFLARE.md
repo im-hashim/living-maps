@@ -42,6 +42,9 @@ Workers cannot run it: a free Worker gets 10 ms of computing per request. So the
    **parts_from** set to the number of an earlier run for the same target from the last day (several, separated by
    commas, to combine them). For a site, **regions** bakes only the regions named, to be published with the others later. Each site also gets a
    `manifest.json` and open access to its tiles for other programs; see `docs/MANIFEST.md`.
+6. A place too big to bake within GitHub's six hours on one runner: **Actions → Bake in pieces**, with the city or
+   site, the region and how many runners share it. It keeps the result as a part; publish it with **parts_from** as
+   in step 5, together with the runs that hold the site's other regions.
 
 ## The live server (optional)
 

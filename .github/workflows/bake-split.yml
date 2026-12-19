@@ -1,0 +1,118 @@
+# Bake one city, or one region of a site, in pieces on several runners at once, for a place too big to bake within
+# GitHub's six hours on one. It keeps the result as a part that the Deploy city site workflow publishes with
+# parts_from (docs/CLOUDFLARE.md). Started by hand; nothing runs on a push.
+name: Bake in pieces
+run-name: Bake ${{ inputs.target }}${{ inputs.region != '' && format(' {0}', inputs.region) || '' }} in ${{ inputs.pieces }} pieces
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: A city folder (detroit) or a site (michigan)
+        required: true
+      region:
+        description: For a site, the region's path (upper-peninsula)
+        required: false
+        default: ''
+      pieces:
+        description: How many runners share the bake (2 to 8)
+        required: true
+        default: '4'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: split-${{ inputs.target }}-${{ inputs.region }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      part: ${{ steps.p.outputs.part }}
+      pieces: ${{ steps.p.outputs.pieces }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        env:
+          TARGET: ${{ inputs.target }}
+          REGION: ${{ inputs.region }}
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          node -e '
+            const fs = require("fs"), { TARGET: t, REGION: r, PIECES: n } = process.env, out = (k, v) => fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
+            if (!/^[a-z0-9-]+$/.test(t) || !/^[a-z0-9-]*$/.test(r)) throw new Error("target and region are folder names");
+            if (!/^[2-8]$/.test(n)) throw new Error("pieces is a number from 2 to 8");
+            const site = `deploy/sites/${t}.json`; let part;
+            if (fs.existsSync(site)) {
+              const s = JSON.parse(fs.readFileSync(site, "utf8")), g = s.regions.find((x) => x.path === r);
+              if (!g) throw new Error(`region must be one of ${s.regions.map((x) => x.path).join(", ")}`);
+              part = { city: g.city, path: g.path, cap: Math.floor(18500 / s.regions.length), url: `https://${s.project}.pages.dev/${g.path}` };
+            } else {
+              if (r) throw new Error("region is only for a site of regions");
+              if (!fs.existsSync(`cities/${t}/city.json`)) throw new Error(`no city or site called ${t}`);
+              const project = JSON.parse(fs.readFileSync("deploy/pages/projects.json", "utf8"))[t] ?? `living-${t}`;
+              part = { city: t, path: "", cap: 19000, url: `https://${project}.pages.dev` };
+            }
+            out("part", JSON.stringify(part)); out("pieces", JSON.stringify([...Array(+n).keys()]));'
+
+  piece:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: true
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.pieces) }}
+    env:
+      CITY: ${{ fromJSON(needs.plan.outputs.part).city }}
+      BAKE_SHARD: ${{ matrix.i }}/${{ inputs.pieces }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Room on the runner
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Tools for the bake
+        run: python3 -m pip install --user uv && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Bake this piece
+        run: sh tools/bake.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: piece-${{ matrix.i }}
+          path: web/public/city
+          retention-days: 1
+
+  merge:
+    needs: [plan, piece]
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      CITY: ${{ fromJSON(needs.plan.outputs.part).city }}
+      BAKE_MERGE: '1'
+      BASE_PATH: ${{ fromJSON(needs.plan.outputs.part).path && format('/{0}/', fromJSON(needs.plan.outputs.part).path) || '/' }}
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Room on the runner
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Tools for the bake
+        run: python3 -m pip install --user uv && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: piece-*
+          path: web/public/city
+          merge-multiple: true
+      - name: Finish the bake from the pieces
+        run: npm run bake
+      - name: Build the page
+        run: npm run build
+      - name: Pack it for Pages
+        run: node tools/static-site.mjs dist web/public/city "site/${{ fromJSON(needs.plan.outputs.part).path }}" "${{ fromJSON(needs.plan.outputs.part).url }}" "${{ fromJSON(needs.plan.outputs.part).cap }}"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: part-${{ fromJSON(needs.plan.outputs.part).city }}
+          path: site
+          retention-days: 1
