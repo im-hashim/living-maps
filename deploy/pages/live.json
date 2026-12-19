@@ -1,0 +1,12 @@
+{
+  "_": "The live server for each Pages project (and region of a site), filled in once its Render service is up. An API_ORIGIN variable in the Pages project wins over this file.",
+  "living-madinah": "",
+  "living-makkah": "",
+  "living-qatar": "",
+  "living-hyderabad": "",
+  "living-detroit": "",
+  "living-michigan/southeast": "",
+  "living-michigan/southwest": "",
+  "living-michigan/northern": "",
+  "living-michigan/upper-peninsula": ""
+}

@@ -21,3 +21,139 @@ services:
         value: cloudflare
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
+  - type: web
+    name: living-makkah-live
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [Dockerfile, package.json, package-lock.json, server/**, shared/**, registry/**, cities/_shared/**, cities/makkah-jeddah/**]
+    envVars:
+      - key: CITY
+        value: makkah-jeddah
+      - key: TRUST_PROXY
+        value: cloudflare
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
+  - type: web
+    name: living-qatar-live
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [Dockerfile, package.json, package-lock.json, server/**, shared/**, registry/**, cities/_shared/**, cities/qatar/**]
+    envVars:
+      - key: CITY
+        value: qatar
+      - key: TRUST_PROXY
+        value: cloudflare
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
+  - type: web
+    name: living-hyderabad-live
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [Dockerfile, package.json, package-lock.json, server/**, shared/**, registry/**, cities/_shared/**, cities/hyderabad/**]
+    envVars:
+      - key: CITY
+        value: hyderabad
+      - key: TRUST_PROXY
+        value: cloudflare
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
+  - type: web
+    name: living-detroit-live
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [Dockerfile, package.json, package-lock.json, server/**, shared/**, registry/**, cities/_shared/**, cities/detroit/**]
+    envVars:
+      - key: CITY
+        value: detroit
+      - key: TRUST_PROXY
+        value: cloudflare
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
+  - type: web
+    name: living-michigan-southeast-live
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [Dockerfile, package.json, package-lock.json, server/**, shared/**, registry/**, cities/_shared/**, cities/southeast-michigan/**]
+    envVars:
+      - key: CITY
+        value: southeast-michigan
+      - key: TRUST_PROXY
+        value: cloudflare
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
+  - type: web
+    name: living-michigan-southwest-live
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [Dockerfile, package.json, package-lock.json, server/**, shared/**, registry/**, cities/_shared/**, cities/southwest-michigan/**]
+    envVars:
+      - key: CITY
+        value: southwest-michigan
+      - key: TRUST_PROXY
+        value: cloudflare
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
+  - type: web
+    name: living-michigan-northern-live
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [Dockerfile, package.json, package-lock.json, server/**, shared/**, registry/**, cities/_shared/**, cities/northeast-michigan/**]
+    envVars:
+      - key: CITY
+        value: northeast-michigan
+      - key: TRUST_PROXY
+        value: cloudflare
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
+  - type: web
+    name: living-michigan-upper-peninsula-live
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [Dockerfile, package.json, package-lock.json, server/**, shared/**, registry/**, cities/_shared/**, cities/upper-peninsula/**]
+    envVars:
+      - key: CITY
+        value: upper-peninsula
+      - key: TRUST_PROXY
+        value: cloudflare
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384

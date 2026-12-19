@@ -1,7 +1,9 @@
 # A city's live server on Render (free)
 
 The map is on Cloudflare Pages (docs/CLOUDFLARE.md). The live layers (trains, buses, planes, weather) come from a small
-server. `render.yaml` describes one free Render web service per city for it. Today it lists Madinah.
+server. `render.yaml` describes one free Render web service per city for it: Madinah, Makkah and Jeddah, Qatar,
+Hyderabad, Detroit, and one for each of Michigan's four regions (a server runs one city at a time).
+Render's 750 free hours a month are shared by all of them; a sleeping service uses none.
 
 ## Steps (once)
 
@@ -9,8 +11,9 @@ server. `render.yaml` describes one free Render web service per city for it. Tod
 2. **New → Blueprint**, pick this repository, branch `main`. Render reads `render.yaml` and shows the services.
 3. **Apply**. The first build takes a few minutes. When the service shows **Live**, copy its address
    (`https://living-madinah-live.onrender.com` or similar) and send it back.
-4. That address goes into `deploy/pages/live.json` under the Pages project's name, and the site is published again
-   (no new bake). From then on the page's `/api/` requests reach the server.
+4. Each address goes into `deploy/pages/live.json` under its Pages project's name (`living-michigan/<region>` for
+   a region), and the site is published again (no new bake). After adding services to render.yaml later, open the
+   Blueprint in Render and choose **Manual sync**. From then on the page's `/api/` requests reach the server.
 
 ## What to expect
 

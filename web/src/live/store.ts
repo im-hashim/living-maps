@@ -13,7 +13,7 @@ export class Live {
   get<T = any>(k: string): T | undefined { return this.env.get(k)?.value as T; }
   start() {
     this.es?.close(); const es = (this.es = new EventSource(BASE + 'api/stream')); this.lastMsg = Date.now();
-    es.addEventListener('s', (m) => { this.wait = 1000; this.snapshot(JSON.parse((m as MessageEvent).data)); this.state(true); });
+    es.addEventListener('s', (m) => { this.wait = 1000; this.offline = false; this.snapshot(JSON.parse((m as MessageEvent).data)); this.state(true); });
     es.addEventListener('d', (m) => { this.lastMsg = Date.now(); this.delta(JSON.parse((m as MessageEvent).data), false); });
     es.addEventListener('t', (m) => { this.lastMsg = Date.now(); this.clock(+(m as MessageEvent).data); });
     es.onerror = () => {
