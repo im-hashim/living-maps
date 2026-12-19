@@ -5,7 +5,9 @@ type Fn = () => void;
 /** Client mirror of the server's state, kept in step over Server-Sent Events. */
 export class Live {
   entities = new Map<string, Entity>(); events = new Map<string, CityEvent>(); env = new Map<string, EnvReading>(); obs = new Map<string, Observation>(); health = new Map<string, SourceHealth>();
-  skew = 0; connected = false; lastMsg = 0; private es: EventSource | null = null; private wait = 1000;
+  skew = 0; connected = false; lastMsg = 0;
+  /** true when the host says this city has no live server (a map-only static site): the page then says so */
+  offline = false; private es: EventSource | null = null; private wait = 1000;
   onEntity: ((e: Entity, fresh: boolean) => void)[] = []; onDrop: ((id: string) => void)[] = []; onStatic: Fn[] = []; onEvents: ((added: CityEvent[], snapshot: boolean) => void)[] = []; onEnv: ((k: string) => void)[] = []; onObs: Fn[] = []; onState: Fn[] = []; onReset: Fn[] = [];
   now() { return Date.now() + this.skew; }
   get<T = any>(k: string): T | undefined { return this.env.get(k)?.value as T; }
@@ -14,10 +16,19 @@ export class Live {
     es.addEventListener('s', (m) => { this.wait = 1000; this.snapshot(JSON.parse((m as MessageEvent).data)); this.state(true); });
     es.addEventListener('d', (m) => { this.lastMsg = Date.now(); this.delta(JSON.parse((m as MessageEvent).data), false); });
     es.addEventListener('t', (m) => { this.lastMsg = Date.now(); this.clock(+(m as MessageEvent).data); });
-    es.onerror = () => { this.state(false); es.close(); if (this.es !== es) return; this.es = null; setTimeout(() => this.start(), this.wait * (0.8 + Math.random() * 0.4)); this.wait = Math.min(30000, this.wait * 1.8); };
+    es.onerror = () => {
+      this.state(false); es.close(); if (this.es !== es) return; this.es = null;
+      if (!this.offline) this.probe();
+      setTimeout(() => this.start(), this.offline ? 300000 : this.wait * (0.8 + Math.random() * 0.4)); this.wait = Math.min(30000, this.wait * 1.8);
+    };
     if (!this.dog) this.dog = setInterval(() => { if (this.es && Date.now() - this.lastMsg > 45000) { this.state(false); this.es.close(); this.start(); } }, 10000);
   }
-  private dog: any = 0;
+  private dog: any = 0; private probing = false;
+  /** a static host answers /api with {"error": "offline"} when no live server is set (deploy/pages/functions) */
+  private probe() {
+    if (this.probing) return; this.probing = true;
+    fetch(BASE + 'api/health', { cache: 'no-store' }).then((r) => (r.status === 503 ? r.json() : null)).then((j) => { if (isOffline(j)) { this.offline = true; this.onState.forEach((f) => f()); } }).catch(() => {}).finally(() => { this.probing = false; });
+  }
   private state(c: boolean) { if (c !== this.connected) { this.connected = c; this.onState.forEach((f) => f()); } }
   private clock(t: number) { const s = t - Date.now(); this.skew = this.skew ? this.skew * 0.9 + s * 0.1 : s; }
   private snapshot(d: Delta) {
@@ -35,3 +46,5 @@ export class Live {
     for (const h of d.health ?? []) this.health.set(h.id, h); if (st) this.onStatic.forEach((f) => f());
   }
 }
+/** what the static host's /api answers when the city has no live server */
+export const isOffline = (j: unknown) => !!j && typeof j === 'object' && (j as { error?: unknown }).error === 'offline';

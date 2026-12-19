@@ -8,6 +8,7 @@ import { build, choosePack, packTiles, FORMATS } from '../tools/static-site.mjs'
 // @ts-expect-error a plain .mjs tool with no types
 import { cityPaths, headers, siteManifest } from '../tools/site-extras.mjs';
 import { findInPack, gunzip, packOf } from '../web/src/engine/pack.ts';
+import { isOffline } from '../web/src/live/store.ts';
 
 const ab = (b: Buffer) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
 
@@ -58,5 +59,11 @@ describe('a city served from a static host', () => {
     expect(h).not.toMatch(/^\/\*$/m);
     expect(siteManifest(site, ['north']).cities).toEqual([{ id: 'detroit', name: 'Detroit', path: '/north/', manifest: '/north/city/manifest.json', bounds: m.bounds }]);
   });
+  it('knows a map-only site from the answer its host gives for /api', async () => {
+    // @ts-expect-error a Pages Function with no types
+    const { onRequest } = await import('../deploy/pages/functions/api/[[path]].js');
+    const r: Response = await onRequest({ request: new Request('https://x.pages.dev/api/health'), env: {} });
+    expect(r.status).toBe(503); expect(isOffline(await r.json())).toBe(true);
+    expect(isOffline({ error: 'stale' })).toBe(false); expect(isOffline(null)).toBe(false);
+  });
 });
-
