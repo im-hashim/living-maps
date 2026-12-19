@@ -66,4 +66,16 @@ describe('a city served from a static host', () => {
     expect(r.status).toBe(503); expect(isOffline(await r.json())).toBe(true);
     expect(isOffline({ error: 'stale' })).toBe(false); expect(isOffline(null)).toBe(false);
   });
+  it('keeps a height grid too big for the host gzipped, and the app reads it either way', async () => {
+    const t = mkdtempSync(join(tmpdir(), 'lb-')), dist = join(t, 'dist'), tiles = join(t, 'tiles'), out = join(t, 'out');
+    mkdirSync(dist); writeFileSync(join(dist, 'index.html'), '<p>'); mkdirSync(tiles);
+    writeFileSync(join(tiles, 'meta.json'), JSON.stringify({ v: 'x' }));
+    const big = Buffer.alloc(26 * 1024 * 1024, 7); writeFileSync(join(tiles, 'height.bin.gz'), gzipSync(big));
+    build(dist, tiles, out, 'https://x.pages.dev');
+    const kept = readFileSync(join(out, 'city/height.bin'));
+    expect(kept.length).toBeLessThan(1024 * 1024); expect(kept[0]).toBe(0x1f);
+    const { maybeGunzip } = await import('../web/src/engine/tiles.ts');
+    expect((await maybeGunzip(ab(kept))).byteLength).toBe(big.length);
+    expect(new Uint8Array(await maybeGunzip(ab(Buffer.from('LBH2'))))[0]).toBe(76);
+  });
 });

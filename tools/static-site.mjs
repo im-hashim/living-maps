@@ -7,7 +7,8 @@
 //  - map tiles are packed: every tile of one kind in a square of pack x pack tiles goes into one file,
 //    city/pk/<kind>/<bx>_<by>.bin, and meta.json says "pack". The smallest square that keeps the site under the cap is
 //    chosen; the app reads the pack once and takes tiles from it.
-//  - other .gz files are written unpacked (the host compresses what it sends), and %PUBLIC_URL% is filled in.
+//  - other .gz files are written unpacked (the host compresses what it sends), and %PUBLIC_URL% is filled in. A height
+//    grid too big for the host unpacked stays gzipped, and the app ungzips it.
 //  - city/manifest.json describes the city for programs other than this page (the frame, the tile and pack formats
 //    and where the packs are), and city/pk/index.json lists every pack. Its shape is in docs/MANIFEST.md.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -70,7 +71,9 @@ export function build(dist, tiles, out, publicUrl, cap = MAX_FILES) {
   const pack = choosePack(byKind, rest.length + walk(out).length + 2, cap);
   for (const r of rest) {
     const src = join(tiles, r), dst = join(city, r.endsWith('.gz') ? r.slice(0, -3) : r); mkdirSync(dirname(dst), { recursive: true });
-    writeFileSync(dst, r.endsWith('.gz') ? gunzipSync(readFileSync(src)) : readFileSync(src));
+    let b = r.endsWith('.gz') ? gunzipSync(readFileSync(src)) : readFileSync(src);
+    if (b.length > MAX_BYTES && r === 'height.bin.gz') b = readFileSync(src); // too big for the host plain: the app ungzips it
+    writeFileSync(dst, b);
   }
   let packs = 0, biggest = 0; const index = {};
   for (const [kind, list] of Object.entries(byKind)) {

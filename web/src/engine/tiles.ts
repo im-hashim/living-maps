@@ -3,7 +3,7 @@ import { U } from './env.ts';
 import { groundMaterial } from './ground.ts';
 import { buildingMaterial, depthMaterial } from './buildings.ts';
 import { waterMaterial, shore } from './water.ts';
-import { packOf } from './pack.ts';
+import { gunzip, packOf } from './pack.ts';
 import { decodeHeight, type Sections } from './codec.ts';
 import { lampMaterial, treeDepth, treeGeometry, treeMaterial, treeUniforms } from './trees.ts';
 import { BASE } from '../base.ts';
@@ -58,7 +58,7 @@ export class City {
     this.meta = await (await fetch(BASE + 'city/meta.json', { cache: 'no-cache' })).json(); this.version = this.meta.v ?? this.meta.built;
     for (const [k, v] of Object.entries(this.meta.tiles)) this.have[k] = new Set(v.map(([x, y]) => `${x}_${y}`));
     onProgress('terrain');
-    const m = this.meta, h = decodeHeight(await (await fetch(BASE + 'city/height.bin?v=' + this.version)).arrayBuffer(), m.gw, m.gh);
+    const m = this.meta, h = decodeHeight(await maybeGunzip(await (await fetch(BASE + 'city/height.bin?v=' + this.version)).arrayBuffer()), m.gw, m.gh);
     this.heightData = new Float32Array(h.length); const tex = new Uint16Array(m.gw * m.gh);
     for (let r = 0; r < m.gh; r++) for (let c = 0; c < m.gw; c++) { const v = h[r * m.gw + c] / 16; this.heightData[r * m.gw + c] = v; tex[(m.gh - 1 - r) * m.gw + c] = THREE.DataUtils.toHalfFloat(v); }
     const t = new THREE.DataTexture(tex, m.gw, m.gh, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
@@ -236,3 +236,5 @@ export class City {
   }
   stats() { let n = 0, b = 0; for (const t of this.tiles.values()) if (t.state === 2) { n++; b += t.bytes; } return { tiles: n, mb: Math.round(b / 1e6), queue: this.queue.length, pending: this.pending }; }
 }
+/** a static host keeps a height grid over its file-size limit gzipped (tools/static-site.mjs); others are sent plain */
+export const maybeGunzip = async (b: ArrayBuffer) => { const u = new Uint8Array(b); return u[0] === 0x1f && u[1] === 0x8b ? gunzip(u) : b; };
