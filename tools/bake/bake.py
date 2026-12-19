@@ -101,7 +101,12 @@ def lanes(s, d):
     try: return max(1, min(6, int(float(s.split(';')[0]))))
     except Exception: return d
 ROADS = []
+# numbered routes (motorways to secondary roads), for route labels and search: "I 94" -> "I-94", "US 23" stays
+ROUTES = collections.defaultdict(list)
 for g, c, link, br, tn, ly, name, ln, ow, svc, ref, sw, hw, ms, lit in L['road']:
+    if ref and c <= 3 and not link:
+        for r in ref.split(';'):
+            if r.strip(): ROUTES[route_ref(r)].append(g)
     if tn: continue
     one = ow in ('yes', '1', '-1')
     d = 1 if link else (DEFL[c] if (not one or c in (0,)) else max(1, DEFL[c] - (1 if c > 3 else 0)))
@@ -676,5 +681,13 @@ if __name__ == '__main__':
             p = g.interpolate(.5, normalized=True); k = (name, round(p.x / 2500), round(p.y / 2500))
             if k not in st or g.length > st[k][2]: st[k] = (round(p.x), round(p.y), g.length)
     json.dump(dict(lat0=LAT0, lon0=LON0, mLat=M_LAT, mLon=M_LON, tile=TILE, cell=CELL, gx0=GX0, gn0=GN0, gw=GW, gh=GH, mats=list(MAT), styles=list(STY), tiles=man, hoods=hd, built=time.strftime('%Y-%m-%d'), city=CITY_ID), open(f'{OUT}/meta.json', 'w'), separators=(',', ':'))
-    json.dump(dict(places=places, poi=poi, streets=[[k[0], v[0], v[1]] for k, v in st.items()]), open(f'{OUT}/places.json', 'w'), separators=(',', ':'))
+    routes, route_km = [], {}
+    for ref, gs in sorted(ROUTES.items()):
+        m = shapely.line_merge(shapely.union_all(gs)); parts = [q for q in shapely.get_parts(m) if q.length > 300]; seen = set()
+        route_km[ref] = round(sum(q.length for q in shapely.get_parts(m)) / 1000, 1)
+        for q in parts:
+            for d in np.arange(min(4000, q.length / 2), q.length, 8000):
+                p = q.interpolate(d); k = (round(p.x / 6000), round(p.y / 6000))
+                if k not in seen: seen.add(k); routes.append([ref, round(p.x), round(p.y)])
+    json.dump(dict(places=places, poi=poi, streets=[[k[0], v[0], v[1]] for k, v in st.items()], routes=routes, routeKm=route_km), open(f'{OUT}/places.json', 'w'), separators=(',', ':'))
     log('done', dict(tot), {k: len(v) for k, v in man.items()})

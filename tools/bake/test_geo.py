@@ -40,4 +40,10 @@ class Names(unittest.TestCase):
         finally: geo.NAMES = old
 
 
+class Routes(unittest.TestCase):
+    def test_route_numbers_read_as_signed(self):
+        for a, b in (('I 94', 'I-94'), ('I-94', 'I-94'), ('M 14', 'M-14'), ('M14', 'M14'), ('US 23', 'US 23'), (' US 131 ', 'US 131'), ('A1', 'A1'), ('MA 2', 'MA 2')):
+            self.assertEqual(geo.route_ref(a), b)
+
+
 if __name__ == '__main__': unittest.main()

@@ -1,6 +1,6 @@
 """Local metric frame shared with shared/geo.ts. x = east, n = north, metres from the city's centre.
 The place comes from cities/<CITY>/city.json, the same file the app reads."""
-import json, math, os, numpy as np
+import json, math, os, re, numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CITY_ID = os.environ.get('CITY') or 'boston'
 CITY_DIR = os.path.join(ROOT, 'cities', CITY_ID)
@@ -51,3 +51,7 @@ CELL, GW, GH = grid(TX1 - TX0 + 1, TY1 - TY0 + 1, K)
 # the ground raster the grid is sampled from (10 m at full detail) and the shore field, coarser with the grid
 DTM_STEP = 10 * 32 / K
 SHORE_STEP = max(25 * 32 / K, max(GW, GH) * CELL / 4000)
+
+def route_ref(r):
+    """a road's route number as signed: one-letter systems written with a space take a hyphen ("I 94" -> "I-94", "M 14" -> "M-14"), others stay ("US 23")"""
+    return re.sub(r'^([A-Z]) (\d)', r'\1-\2', r.strip())
