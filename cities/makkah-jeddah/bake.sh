@@ -9,7 +9,7 @@ set -e
 mkdir -p "$G/osm"
 if [ ! -s "$G/osm/region.osm.pbf" ]; then
   u=$("$V/bin/python" -c "import json; print(json.load(open('$C/bake.json'))['osm'])"); f="$G/osm/src.osm.pbf"
-  [ -s "$f" ] || { echo "downloading $u"; curl -fSL --retry 8 --retry-delay 60 --retry-all-errors -o "$f.part" "$u" && mv "$f.part" "$f"; }
+  [ -s "$f" ] || { echo "downloading $u"; curl -fSL --retry 8 --retry-delay 60 --retry-all-errors --connect-timeout 30 --speed-limit 20000 --speed-time 120 -o "$f.part" "$u" && mv "$f.part" "$f"; }
   "$V/bin/python" cities/_shared/bake/osm_merge.py --unlabel-military "$G/osm/region.osm.pbf" "$f"
   [ "$KEEP_OSM" = 1 ] || rm -f "$f"
 fi

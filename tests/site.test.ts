@@ -17,6 +17,12 @@ describe('a site of regions', () => {
     expect(h).toContain('openstreetmap.org/copyright'); expect(h).toMatch(/simulated/);
     expect(h.match(/<rect /g)).toHaveLength(4);
   });
+  it('shows a region not published yet as coming, without a link', async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path');
+    const out = mkdtempSync(join(tmpdir(), 'lm-')); mkdirSync(join(out, 'southeast')); writeFileSync(join(out, 'southeast', 'index.html'), '');
+    const h = landing(site, new URL('..', import.meta.url).pathname, out);
+    expect(h).toContain('href="southeast/"'); expect(h).not.toContain('href="northern/"'); expect(h.match(/coming soon/g)!.length).toBeGreaterThanOrEqual(3);
+  });
   it('sends each region\'s live requests to its own server, and says offline without one', async () => {
     // @ts-expect-error plain .js with no types
     const { onRequest } = await import('../deploy/pages/functions/[region]/api/[[path]].js');
