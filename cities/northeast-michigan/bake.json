@@ -1,0 +1,70 @@
+{
+  "osm": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf",
+  "heightCellsPerKm": 12,
+  "gtfs": [
+    "https://batabustracker.com/gtfs",
+    "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11684/BMTA_GTFS.zip",
+    "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13245/DARTGTFS.zip"
+  ],
+  "fresh": [
+    "Lake Michigan",
+    "Lake Huron",
+    "Houghton Lake",
+    "Torch Lake",
+    "Higgins Lake",
+    "Lake Charlevoix",
+    "Burt Lake",
+    "Mullett Lake",
+    "Black Lake",
+    "Elk Lake",
+    "Glen Lake",
+    "Crystal Lake",
+    "Lake Leelanau",
+    "Lake",
+    "River",
+    "Creek",
+    "Pond"
+  ],
+  "landmarks": [
+    [
+      "^Mackinac Bridge$",
+      "structure",
+      0
+    ],
+    [
+      "^Grand Hotel$",
+      "wood",
+      9
+    ],
+    [
+      "^Fort Mackinac$",
+      "stone",
+      9
+    ],
+    [
+      "^Old Mission Point Light",
+      "wood",
+      9
+    ],
+    [
+      "^Point Betsie Light",
+      "brick",
+      9
+    ],
+    [
+      "^Dow Diamond$",
+      "brick",
+      0
+    ],
+    [
+      "^Kelly Johnson",
+      "modern",
+      0
+    ],
+    [
+      "^Sleeping Bear Point",
+      "wood",
+      0
+    ]
+  ]
+}

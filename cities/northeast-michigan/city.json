@@ -1,0 +1,449 @@
+{
+  "v": 1,
+  "id": "northeast-michigan",
+  "name": "Northern Michigan",
+  "title": "Living Northern Michigan",
+  "region": "The northern Lower Peninsula, Bay City to the Straits of Mackinac",
+  "description": "The northern Lower Peninsula as one live region, from Bay City, Midland and Ludington to Traverse City, Sleeping Bear, Petoskey, Alpena and the Mackinac Bridge, with buses, ships and two Great Lakes.",
+  "tz": "America/Detroit",
+  "units": "us",
+  "center": {
+    "lat": 44.7,
+    "lon": -84.45
+  },
+  "bounds": {
+    "south": 43.5,
+    "west": -86.5,
+    "north": 45.9,
+    "east": -82.4
+  },
+  "air": {
+    "lat": 44.7,
+    "lon": -84.45,
+    "nm": 110
+  },
+  "sea": [
+    43.5,
+    -87.2,
+    45.9,
+    -82.4
+  ],
+  "airport": {
+    "icao": "KTVC",
+    "iata": "TVC",
+    "name": "Cherry Capital",
+    "lat": 44.7415,
+    "lon": -85.58183,
+    "groundM": 190,
+    "geoidM": -35,
+    "runways": [
+      [
+        "10",
+        44.74117,
+        -85.59083,
+        "28",
+        44.74,
+        -85.56383
+      ],
+      [
+        "18",
+        44.75033,
+        -85.58767,
+        "36",
+        44.7355,
+        -85.58783
+      ]
+    ]
+  },
+  "transit": [
+    {
+      "id": "bata",
+      "name": "BATA",
+      "vehicles": "https://batabustracker.com/gtfs-rt/vehiclepositions",
+      "gtfs": "https://batabustracker.com/gtfs"
+    },
+    {
+      "id": "baymetro",
+      "name": "Bay Metro",
+      "gtfs": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11684/BMTA_GTFS.zip",
+      "max": 30
+    },
+    {
+      "id": "dart",
+      "name": "Big Rapids DART",
+      "gtfs": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13245/DARTGTFS.zip",
+      "max": 15
+    }
+  ],
+  "view": {
+    "open": {
+      "x": -92780,
+      "z": -7010,
+      "dist": 4600,
+      "az": 340,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": -92780,
+      "z": -7010,
+      "dist": 6000,
+      "az": 340,
+      "tilt": 32
+    }
+  },
+  "places": [
+    [
+      "Traverse City",
+      {
+        "x": -92780,
+        "z": -7010,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Whole region",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 300000,
+        "az": 0,
+        "tilt": 50
+      }
+    ],
+    [
+      "Sleeping Bear Dunes",
+      {
+        "x": -126260,
+        "z": -20110,
+        "dist": 4200,
+        "az": 60,
+        "tilt": 34
+      }
+    ],
+    [
+      "Frankfort",
+      {
+        "x": -141430,
+        "z": 7380,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Charlevoix",
+      {
+        "x": -64070,
+        "z": -68690,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Petoskey",
+      {
+        "x": -40050,
+        "z": -74850,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Harbor Springs",
+      {
+        "x": -42930,
+        "z": -81310,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Mackinaw City and the Mackinac Bridge",
+      {
+        "x": -22030,
+        "z": -122240,
+        "dist": 5200,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "Mackinac Island",
+      {
+        "x": -13390,
+        "z": -127710,
+        "dist": 3000,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "Cheboygan",
+      {
+        "x": -1940,
+        "z": -105230,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Alpena",
+      {
+        "x": 80630,
+        "z": -40190,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Oscoda",
+      {
+        "x": 88770,
+        "z": 31120,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Tawas City",
+      {
+        "x": 74130,
+        "z": 47820,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Gaylord",
+      {
+        "x": -17820,
+        "z": -36390,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Grayling",
+      {
+        "x": -20990,
+        "z": 4290,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Houghton Lake",
+      {
+        "x": -24940,
+        "z": 42820,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Cadillac",
+      {
+        "x": -75390,
+        "z": 49800,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Manistee",
+      {
+        "x": -148540,
+        "z": 50630,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Ludington",
+      {
+        "x": -158720,
+        "z": 82760,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Big Rapids",
+      {
+        "x": -81930,
+        "z": 111340,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Mount Pleasant",
+      {
+        "x": -25160,
+        "z": 122480,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Midland",
+      {
+        "x": 16070,
+        "z": 120500,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Bay City",
+      {
+        "x": 44470,
+        "z": 122850,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Cherry Capital Airport",
+      {
+        "x": -89730,
+        "z": -4600,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ]
+  ],
+  "labels": {
+    "water": [
+      [
+        "Lake Michigan",
+        -182290,
+        11110,
+        200
+      ],
+      [
+        "Lake Huron",
+        122850,
+        11110,
+        200
+      ],
+      [
+        "Grand Traverse Bay",
+        -87180,
+        -22230,
+        60
+      ],
+      [
+        "Little Traverse Bay",
+        -45970,
+        -75570,
+        30
+      ],
+      [
+        "Straits of Mackinac",
+        -27740,
+        -123350,
+        40
+      ],
+      [
+        "Saginaw Bay",
+        67370,
+        88900,
+        120
+      ],
+      [
+        "Thunder Bay",
+        88770,
+        -36670,
+        40
+      ],
+      [
+        "Houghton Lake",
+        -21400,
+        41120,
+        40
+      ],
+      [
+        "Torch Lake",
+        -68160,
+        -31120,
+        20
+      ],
+      [
+        "Higgins Lake",
+        -19810,
+        24450,
+        24
+      ],
+      [
+        "Lake Charlevoix",
+        -55480,
+        -61120,
+        24
+      ],
+      [
+        "Burt Lake",
+        -18230,
+        -83340,
+        24
+      ]
+    ]
+  },
+  "text": {
+    "picture": "Traverse City and Grand Traverse Bay as a 3D miniature in autumn",
+    "searchHint": "Try “Mackinac Bridge”, “Sleeping Bear”, “Traverse City”, “Alpena” or “Saginaw Bay”.",
+    "layers": {
+      "buoys": "Water levels and river gauges"
+    },
+    "credits": [
+      "Map: © ",
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      " and Overture Maps Foundation. BATA buses live; Bay Metro and Big Rapids DART placed by their timetables, not by GPS. Weather alerts and storm reports: National Weather Service, Iowa Environmental Mesonet. Water levels: NOAA. River gauges: USGS. Also: FAA, ",
+      [
+        "adsb.fi",
+        "https://adsb.fi/"
+      ],
+      " and ",
+      [
+        "adsb.lol",
+        "https://adsb.lol/"
+      ],
+      " (ODbL), ",
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/"
+      ],
+      " (CC BY 4.0), ",
+      [
+        "iNaturalist",
+        "https://www.inaturalist.org/"
+      ],
+      ", CelesTrak and NASA JPL. "
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/im-hashim/living-michigan"
+}
