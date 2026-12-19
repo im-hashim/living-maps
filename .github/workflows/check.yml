@@ -1,6 +1,6 @@
 # Runs on every pull request and on main. Nothing here calls a data provider: tests load the feed files but
 # never poll them, and the image is started with every feed switched off.
-name: check
+name: Checks
 on:
   pull_request:
   push:

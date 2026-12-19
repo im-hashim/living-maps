@@ -28,7 +28,7 @@ Workers cannot run it: a free Worker gets 10 ms of computing per request. So the
 
 ## Steps (each city or site)
 
-1. **Actions → pages → Run workflow**, on `main`, and type a city's folder name (`detroit`) or a site's name
+1. **Actions → Deploy city site → Run workflow**, on `main`, and type a city's folder name (`detroit`) or a site's name
    (`michigan`). A large region takes one to three hours to bake.
 2. A city is published as its own project, `living-<city>`, unless `deploy/pages/projects.json` names another
    (Makkah and Jeddah is `living-makkah`). A site in `deploy/sites/` bakes each of its regions in parallel, puts each

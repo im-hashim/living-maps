@@ -3,7 +3,8 @@
 # site (michigan). Nothing runs on a push or a pull request.
 # It needs two repository secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (docs/CLOUDFLARE.md). Without them
 # everything is still baked and packed, and the folder is kept as a downloadable artifact for a day.
-name: pages
+name: Deploy city site
+run-name: ${{ inputs.parts_from != '' && format('Republish {0} (no bake)', inputs.target) || format('Bake and deploy {0}', inputs.target) }}
 on:
   workflow_dispatch:
     inputs:
