@@ -1,0 +1,93 @@
+{
+  "osm": "https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf",
+  "gtfs": [
+    "https://drive.google.com/uc?export=download&id=1q8hqxY6WVZYYqd2LE8vNNQ4RjFPkfORJ",
+    "https://data.opencity.in/dataset/88e2d145-7ec6-4666-88dd-6cf18b18312e/resource/1b0d18bb-b2fb-4a79-8ed0-1e071da5790c/download/telangana_opendata_gtfs_tgsrtc_08_february_2026.zip",
+    "https://data.telangana.gov.in/sites/default/files/Open_Data_MMTS_Hyd.zip"
+  ],
+  "fresh": [
+    "Sagar",
+    "Cheruvu",
+    "Kunta",
+    "Musi",
+    "Tank",
+    "Talab"
+  ],
+  "landmarks": [
+    [
+      "^Charminar$",
+      "stone",
+      0
+    ],
+    [
+      "^Golconda Fort$|^Golkonda Fort$",
+      "stone",
+      0
+    ],
+    [
+      "^Mecca Masjid$",
+      "stone",
+      0
+    ],
+    [
+      "^Chowmahalla Palace$",
+      "stone",
+      3
+    ],
+    [
+      "^Falaknuma Palace$",
+      "stone",
+      3
+    ],
+    [
+      "^Salar Jung Museum$",
+      "civic",
+      0
+    ],
+    [
+      "^Birla Mandir$",
+      "stone",
+      3
+    ],
+    [
+      "^Telangana State Secretariat$|^Dr\\. B\\. R\\. Ambedkar Telangana State Secretariat$",
+      "civic",
+      3
+    ],
+    [
+      "^Telangana Martyrs'? Memorial$",
+      "glass",
+      0
+    ],
+    [
+      "^Cyber Towers$",
+      "glass",
+      0
+    ],
+    [
+      "^Cyber Gateway$",
+      "glass",
+      0
+    ],
+    [
+      "^T-Hub$",
+      "modern",
+      0
+    ],
+    [
+      "^High Court for the State of Telangana$|^Telangana High Court$",
+      "stone",
+      0
+    ],
+    [
+      "^Osmania University Arts College$",
+      "stone",
+      0
+    ],
+    [
+      "^Qutb Shahi Tombs$",
+      "stone",
+      0
+    ]
+  ]
+}

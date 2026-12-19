@@ -1,0 +1,118 @@
+{
+  "v": 1,
+  "id": "hyderabad",
+  "name": "Hyderabad",
+  "title": "Living Hyderabad",
+  "region": "Hyderabad and the Outer Ring Road",
+  "description": "A miniature of the Deccan's city of lakes, from Charminar to HITEC City, with metro trains and buses by timetable and aircraft over Shamshabad.",
+  "tz": "Asia/Kolkata",
+  "units": "metric",
+  "drive": "left",
+  "seasons": "monsoon",
+  "center": { "lat": 17.385, "lon": 78.4867 },
+  "bounds": { "south": 17.16, "west": 78.23, "north": 17.61, "east": 78.74 },
+  "air": { "lat": 17.3, "lon": 78.45, "nm": 40 },
+  "airport": {
+    "icao": "VOHS",
+    "iata": "HYD",
+    "name": "Rajiv Gandhi International",
+    "lat": 17.2403,
+    "lon": 78.4294,
+    "groundM": 619,
+    "geoidM": -77,
+    "runways": [
+      ["09R", 17.228667, 78.412833, "27L", 17.229167, 78.452833],
+      ["09L", 17.230667, 78.415167, "27R", 17.231167, 78.45]
+    ]
+  },
+  "transit": [
+    {
+      "id": "hmrl",
+      "name": "Hyderabad Metro",
+      "gtfs": "https://drive.google.com/uc?export=download&id=1q8hqxY6WVZYYqd2LE8vNNQ4RjFPkfORJ",
+      "max": 120
+    },
+    {
+      "id": "tgsrtc",
+      "name": "TGSRTC city buses",
+      "gtfs": "https://data.opencity.in/dataset/88e2d145-7ec6-4666-88dd-6cf18b18312e/resource/1b0d18bb-b2fb-4a79-8ed0-1e071da5790c/download/telangana_opendata_gtfs_tgsrtc_08_february_2026.zip",
+      "max": 500
+    }
+  ],
+  "view": {
+    "open": { "x": -1300, "z": -1500, "dist": 6200, "az": 340, "tilt": 30 },
+    "openPhone": { "x": -1300, "z": -1500, "dist": 8000, "az": 340, "tilt": 32 }
+  },
+  "places": [
+    [
+      "Hussain Sagar and the Buddha statue",
+      { "x": -1280, "z": -3390, "dist": 2600, "az": 330, "tilt": 32 }
+    ],
+    [
+      "Whole city",
+      { "x": -3000, "z": 0, "dist": 52000, "az": 0, "tilt": 50 }
+    ],
+    [
+      "Charminar",
+      { "x": -1280, "z": 2590, "dist": 1400, "az": 20, "tilt": 38 }
+    ],
+    [
+      "Golconda Fort",
+      { "x": -9100, "z": 190, "dist": 2200, "az": 60, "tilt": 32 }
+    ],
+    [
+      "HITEC City",
+      { "x": -11230, "z": -7240, "dist": 3200, "az": 300, "tilt": 32 }
+    ],
+    [
+      "Financial District",
+      { "x": -14710, "z": -4310, "dist": 3200, "az": 320, "tilt": 32 }
+    ],
+    [
+      "Secunderabad station",
+      { "x": 1580, "z": -5390, "dist": 1800, "az": 10, "tilt": 36 }
+    ],
+    [
+      "Falaknuma Palace",
+      { "x": -2040, "z": 5940, "dist": 1600, "az": 0, "tilt": 34 }
+    ],
+    [
+      "Rajiv Gandhi airport",
+      { "x": -6090, "z": 16010, "dist": 7000, "az": 0, "tilt": 36 }
+    ]
+  ],
+  "labels": {
+    "water": [
+      ["Hussain Sagar", -1370, -4310, 20],
+      ["Osman Sagar", -19840, 220, 40],
+      ["Himayat Sagar", -15270, 8080, 40],
+      ["Musi River", -710, 1440, 8]
+    ]
+  },
+  "text": {
+    "picture": "Hussain Sagar, the Buddha statue and the city beyond as a 3D miniature at dusk",
+    "searchHint": "Try “Charminar”, “Red Line”, “Golconda”, “Hussain Sagar” or “HITEC City”.",
+    "layers": {
+      "buoys": "Airport weather",
+      "air-sensors": "Air quality"
+    },
+    "credits": [
+      "Map: © ",
+      ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      " and Overture Maps Foundation. Contains data provided by Hyderabad Metro Rail Ltd. (",
+      ["open data", "https://hmrl.co.in/open-data.html"],
+      "). Contains data provided by TGSRTC. Metro trains and buses are placed by their published timetables, not by GPS. Airport weather: NOAA Aviation Weather Center. Also: ",
+      ["adsb.fi", "https://adsb.fi/"],
+      " and ",
+      ["adsb.lol", "https://adsb.lol/"],
+      " (ODbL), ",
+      ["Open-Meteo", "https://open-meteo.com/"],
+      " (CC BY 4.0), ",
+      ["iNaturalist", "https://www.inaturalist.org/"],
+      ", CelesTrak, USGS and NASA JPL. Defence sites are drawn but not named. "
+    ],
+    "more": ["Metro trains and city buses move where their timetables put them. Their cards say so: neither Hyderabad Metro nor TGSRTC publishes live positions yet."],
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/im-hashim/living-michigan"
+}
