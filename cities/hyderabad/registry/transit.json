@@ -15,10 +15,10 @@
   "observedLatency": null,
   "license": "HMRL open data licence: redistribution, derived products and commercial use allowed with the credit \"Contains data provided by Hyderabad Metro Rail Ltd.\" (Transitland atlas record of hmrl.co.in/open-data.html, read 2026-12-19; HMRL's own page did not load that day).",
   "class": "scheduled",
-  "status": "integrated",
+  "status": "unavailable",
   "tested": null,
-  "limitations": "No realtime feed exists. Trains are placed where the timetable puts them and every one is marked scheduled. The file is served from Google Drive, as HMRL's open data page links it.",
-  "adapter": "server/src/adapters/transit/gtfs-scheduled.ts"
+  "limitations": "No realtime feed exists. The timetable is linked from HMRL's open data page as a Google Drive file, and Drive answered automated downloads from build servers with a web page instead of the file on 2026-12-19, so it is not used. The lines and stations come from OpenStreetMap.",
+  "adapter": null
  },
  {
   "id": "transit-tgsrtc",

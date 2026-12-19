@@ -1,7 +1,6 @@
 {
   "osm": "https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf",
   "gtfs": [
-    "https://drive.google.com/uc?export=download&id=1q8hqxY6WVZYYqd2LE8vNNQ4RjFPkfORJ",
     "https://data.opencity.in/dataset/88e2d145-7ec6-4666-88dd-6cf18b18312e/resource/1b0d18bb-b2fb-4a79-8ed0-1e071da5790c/download/telangana_opendata_gtfs_tgsrtc_08_february_2026.zip",
     "https://data.telangana.gov.in/sites/default/files/Open_Data_MMTS_Hyd.zip"
   ],

@@ -1,8 +1,8 @@
 # Data sources
 
-Generated 2026-12-19 06:24 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
+Generated 2026-12-19 10:47 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
 
-**19 sources investigated.** 11 integrated with no credentials, 4 integrated but waiting for a key, 1 baked into the city, 0 verified but not integrated, 2 restricted by terms or access, 1 unavailable, 0 rejected.
+**19 sources investigated.** 10 integrated with no credentials, 4 integrated but waiting for a key, 1 baked into the city, 0 verified but not integrated, 2 restricted by terms or access, 2 unavailable, 0 rejected.
 
 Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulated*. "Age" is how old the newest observation was when we last heard from the source. Full fields (endpoints, limits, licenses, caveats) are in the registry files and in the app under data sources.
 
@@ -15,7 +15,7 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 | AIS Stream | AIS position and static messages over websocket | AISSTREAM_API_KEY (free at aisstream.io) |
 | AISHub data exchange | Latest vessel positions JSON | AISHUB_USERNAME (run and share an AIS receiver) |
 
-## Integrated (11)
+## Integrated (10)
 
 | Source | Provider | Class | State | Age | Response | License | Known limitations |
 |---|---|---|---|---|---|---|---|
@@ -26,7 +26,6 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 | [Asteroid close approaches](https://ssd-api.jpl.nasa.gov/doc/cad.html) | NASA JPL CNEOS | scheduled | – | – | 0.36 to 0.64 s | US Government work, public domain | Sizes are a range inferred from brightness. |
 | [Moon, planets, meteor showers, eclipses](https://www.imo.net/) | Computed (Meeus; JPL approximate elemen… | scheduled | – | – | – | own computation | Moon 0.02 degree, planets a few arcminutes; planet magnitudes rough. |
 | [Satellites overhead and ISS/Tiangong/Hubble passes](https://celestrak.org/NORAD/documentation/gp-data-formats.php) | CelesTrak + local SGP4 | live | – | – | 0.46 to 3.8 s | free, credit CelesTrak (as commonly published by the provid… | Basis is estimated. Near-Earth orbits only. Elements refreshed every 6 h (limit 1 per 2 h). Reboosts shift passes by seconds to minutes unt… |
-| [Hyderabad Metro trains, by timetable](https://hmrl.co.in/open-data.html) | Hyderabad Metro Rail Ltd. (L&T Metro Ra… | scheduled | – | – | – | HMRL open data licence: redistribution, derived products an… | No realtime feed exists. Trains are placed where the timetable puts them and every one is marked scheduled. The file is served from Google … |
 | [TGSRTC city buses, by timetable](https://data.opencity.in/dataset/hyderabad-bus-stops) | Telangana State Road Transport Corporat… | scheduled | – | – | – | TGSRTC open data, credit "Contains data provided by TGSRTC"… | No realtime feed. At most 500 buses are shown at once (city.json max). If the mirror moves, take the official file through TGSRTC's form an… |
 | [Open Waters AIS](https://openwaters.io/api/ais/) | Open Waters | live | – | – | median 40 s, 90% under … | Free personal use, beta, no SLA. Volunteer-receiver data CC… | Depends on volunteer receivers near the harbor; one station supplies most positions. Aids to navigation and base stations are dropped. Boat… |
 | [Current weather at the city's centre](https://open-meteo.com/en/docs) | Open-Meteo | near-real-time | – | – | – | CC BY 4.0, non-commercial free tier | A weather model, not a station: readings are marked estimated. A city with its own weather service replaces this feed with one of the same … |
@@ -44,8 +43,9 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 | [IMD observations](https://mausam.imd.gov.in/) | India Meteorological Department | not tested | Not used: needs IMD to whitelist the server's address. Engine Open-Meteo weather and the METARs cover the sky. |
 | [RailRadar train positions](https://railradar.in/) | RailRadar (third party) | not tested | Not usable on a public map. |
 
-## Unavailable (1)
+## Unavailable (2)
 
 | Source | Provider | Tested | Why |
 |---|---|---|---|
 | [Windy webcams](https://api.windy.com/webcams) | Windy.com | not tested | No adapter: no Hyderabad camera is confirmed. Hyderabad traffic police cameras are not public. |
+| [Hyderabad Metro trains, by timetable](https://hmrl.co.in/open-data.html) | Hyderabad Metro Rail Ltd. (L&T Metro Ra… | not tested | No realtime feed exists. The timetable is linked from HMRL's open data page as a Google Drive file, and Drive answered automated downloads from build… |

@@ -29,9 +29,11 @@ describe('Living Hyderabad', async () => {
     }
     expect(readFileSync(new URL('../../../server/src/adapters/transit/gtfs-scheduled.ts', import.meta.url), 'utf8')).toMatch(/basis: 'scheduled'/);
   });
-  it('SYS-08 credits OpenStreetMap, HMRL and TGSRTC as their terms ask, and says vehicles are by timetable', () => {
+  it('SYS-08 credits OpenStreetMap and TGSRTC as their terms ask, says buses are by timetable, and says why no Metro trains run', () => {
     const s = JSON.stringify(CITY.text?.credits);
-    for (const w of ['openstreetmap.org/copyright', 'Contains data provided by Hyderabad Metro Rail Ltd.', 'Contains data provided by TGSRTC', 'not by GPS']) expect(s).toContain(w);
+    for (const w of ['openstreetmap.org/copyright', 'Contains data provided by TGSRTC', 'not by GPS']) expect(s).toContain(w);
+    expect(CITY.transit?.map((t: { id: string }) => t.id)).not.toContain('hmrl');
+    expect(JSON.stringify(CITY.text?.more)).toMatch(/no Metro trains run here yet/);
   });
   it('SYS-09 names no defence site, and the bake drops their names', () => {
     const words = JSON.stringify([CITY.places, CITY.labels, CITY.text?.searchHint, CITY.text?.picture]);

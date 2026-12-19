@@ -27,12 +27,6 @@
   },
   "transit": [
     {
-      "id": "hmrl",
-      "name": "Hyderabad Metro",
-      "gtfs": "https://drive.google.com/uc?export=download&id=1q8hqxY6WVZYYqd2LE8vNNQ4RjFPkfORJ",
-      "max": 120
-    },
-    {
       "id": "tgsrtc",
       "name": "TGSRTC city buses",
       "gtfs": "https://data.opencity.in/dataset/88e2d145-7ec6-4666-88dd-6cf18b18312e/resource/1b0d18bb-b2fb-4a79-8ed0-1e071da5790c/download/telangana_opendata_gtfs_tgsrtc_08_february_2026.zip",
@@ -99,9 +93,7 @@
     "credits": [
       "Map: © ",
       ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
-      " and Overture Maps Foundation. Contains data provided by Hyderabad Metro Rail Ltd. (",
-      ["open data", "https://hmrl.co.in/open-data.html"],
-      "). Contains data provided by TGSRTC. Metro trains and buses are placed by their published timetables, not by GPS. Airport weather: NOAA Aviation Weather Center. Also: ",
+      " and Overture Maps Foundation. Contains data provided by TGSRTC. Buses are placed by their published timetables, not by GPS. Airport weather: NOAA Aviation Weather Center. Also: ",
       ["adsb.fi", "https://adsb.fi/"],
       " and ",
       ["adsb.lol", "https://adsb.lol/"],
@@ -111,7 +103,7 @@
       ["iNaturalist", "https://www.inaturalist.org/"],
       ", CelesTrak, USGS and NASA JPL. Defence sites are drawn but not named. "
     ],
-    "more": ["Metro trains and city buses move where their timetables put them. Their cards say so: neither Hyderabad Metro nor TGSRTC publishes live positions yet."],
+    "more": ["Hyderabad Metro's open timetable file could not be read automatically, so no Metro trains run here yet. Its lines and stations are drawn from OpenStreetMap.", "City buses move where their timetables put them. Their cards say so: TGSRTC publishes no live positions yet."],
     "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
   },
   "repo": "https://github.com/im-hashim/living-maps"
