@@ -1,0 +1,195 @@
+{
+  "v": 1,
+  "id": "madinah",
+  "name": "Madinah",
+  "title": "Living Madinah",
+  "region": "Madinah and Mount Uhud",
+  "description": "Madinah, Medina in English, as one live miniature around the Prophet's Mosque, with Quba, Al-Qiblatayn and Mount Uhud, labelled in English and Arabic, and aircraft over Prince Mohammad bin Abdulaziz International.",
+  "tz": "Asia/Riyadh",
+  "units": "metric",
+  "seasons": "evergreen",
+  "center": {
+    "lat": 24.4672,
+    "lon": 39.6111
+  },
+  "bounds": {
+    "south": 24.33,
+    "west": 39.45,
+    "north": 24.62,
+    "east": 39.82
+  },
+  "air": {
+    "lat": 24.5,
+    "lon": 39.63,
+    "nm": 40
+  },
+  "airport": {
+    "icao": "OEMA",
+    "iata": "MED",
+    "name": "Prince Mohammad bin Abdulaziz International",
+    "lat": 24.55033,
+    "lon": 39.70583,
+    "groundM": 650,
+    "geoidM": 9,
+    "runways": [
+      [
+        "17",
+        24.57633,
+        39.70333,
+        "35",
+        24.538,
+        39.7115
+      ],
+      [
+        "18",
+        24.5635,
+        39.704,
+        "36",
+        24.536,
+        39.702
+      ]
+    ]
+  },
+  "quiet": [
+    [
+      24.4672,
+      39.6111,
+      2000
+    ],
+    [
+      24.4393,
+      39.6173,
+      700
+    ]
+  ],
+  "view": {
+    "open": {
+      "x": 0,
+      "z": 0,
+      "dist": 3400,
+      "az": 0,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": 0,
+      "z": 0,
+      "dist": 4420,
+      "az": 0,
+      "tilt": 32
+    }
+  },
+  "places": [
+    [
+      "The Prophet's Mosque · المسجد النبوي",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 1600,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "Whole city",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 52000,
+        "az": 0,
+        "tilt": 50
+      }
+    ],
+    [
+      "Madinah · المدينة المنورة",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 5200,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "Quba Mosque · مسجد قباء",
+      {
+        "x": 630,
+        "z": 3090,
+        "dist": 1400,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "Masjid al-Qiblatayn · مسجد القبلتين",
+      {
+        "x": -3240,
+        "z": -1890,
+        "dist": 1400,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "Mount Uhud · جبل أحد",
+      {
+        "x": 400,
+        "z": -4410,
+        "dist": 3600,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "Prince Mohammad bin Abdulaziz Airport",
+      {
+        "x": 9600,
+        "z": -9200,
+        "dist": 5200,
+        "az": 340,
+        "tilt": 34
+      }
+    ]
+  ],
+  "text": {
+    "picture": "The Prophet's Mosque and its courtyards in Madinah as a 3D miniature at dusk",
+    "searchHint": "Try “Prophet’s Mosque”, “Quba”, “Uhud”, “Al-Qiblatayn” or “airport”.",
+    "layers": {
+      "buoys": "Airport weather",
+      "air-sensors": "Air quality"
+    },
+    "credits": [
+      "Map: © ",
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      " and Overture Maps Foundation, labelled in English and Arabic. Airport weather: NOAA Aviation Weather Center. Also: ",
+      [
+        "adsb.fi",
+        "https://adsb.fi/"
+      ],
+      " and ",
+      [
+        "adsb.lol",
+        "https://adsb.lol/"
+      ],
+      " (ODbL), ",
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/"
+      ],
+      " (CC BY 4.0), ",
+      [
+        "iNaturalist",
+        "https://www.inaturalist.org/"
+      ],
+      ", CelesTrak, USGS and NASA JPL. Military sites are drawn but not named. Street traffic is simulated, except near the holy sites, where none is drawn. "
+    ],
+    "more": [
+      "The Haramain railway and Madinah Buses publish no open timetable or live positions, so no trains or buses run here yet. Their lines are drawn from OpenStreetMap.",
+      "No simulated street traffic is drawn around the Prophet's Mosque or Quba Mosque."
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/im-hashim/living-michigan"
+}

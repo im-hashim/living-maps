@@ -1,0 +1,25 @@
+{
+  "osm": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+  "names": [
+    "en",
+    "ar"
+  ],
+  "fresh": [],
+  "landmarks": [
+    [
+      "^Al-Masjid an-Nabawi$|^Prophet's Mosque$|^Masjid an-Nabawi|^المسجد النبوي",
+      "stone",
+      9
+    ],
+    [
+      "^Quba Mosque$|^Masjid Quba|^مسجد قباء",
+      "stone",
+      9
+    ],
+    [
+      "^Masjid al-Qiblatayn$|^Qiblatayn Mosque|^مسجد القبلتين",
+      "stone",
+      9
+    ]
+  ]
+}
