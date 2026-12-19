@@ -73,3 +73,21 @@ describe('GBFS 1 to 3', () => {
     expect(d).toHaveLength(1); expect(d[0].props).toMatchObject({ bikes: 2, docks: 5, status: 'Rentals only' });
   });
 });
+
+import { station as metarStation } from '../metar.ts';
+import { station as aqStation } from '../openaq.ts';
+
+describe('METAR and OpenAQ', () => {
+  it('turns a METAR into readings in metric, from knots and statute miles', () => {
+    const e = metarStation({ icaoId: 'VOHS', name: 'Hyderabad Intl', lat: 17.24, lon: 78.43, obsTime: 1766120400, temp: 24, dewp: 12, wspd: 10, visib: '6+', altim: 1015, rawOb: 'VOHS 190500Z 09010KT 6000 NSC 24/12 Q1015' });
+    expect(e).toMatchObject({ id: 'metar:VOHS', basis: 'observed', t: 1766120400000 });
+    expect(e.props!.readings).toEqual([{ name: 'Temperature', value: 24, unit: '°C' }, { name: 'Dew point', value: 12, unit: '°C' }, { name: 'Wind', value: 5.14, unit: 'm/s' }, { name: 'Visibility', value: 9.66, unit: 'km' }, { name: 'Pressure', value: 1015, unit: 'hPa' }]);
+  });
+  it('shows an OpenAQ station\'s current pollutants in a fixed order and drops old or negative values', () => {
+    const now = Date.parse('2026-12-19T10:00:00Z');
+    const loc = { id: 7, name: 'Zoo Park', coordinates: { latitude: 17.35, longitude: 78.45 }, provider: { name: 'CPCB' }, sensors: [{ id: 1, parameter: { name: 'pm10', units: 'µg/m³' } }, { id: 2, parameter: { name: 'pm25', units: 'µg/m³' } }, { id: 3, parameter: { name: 'no2', units: 'µg/m³' } }, { id: 4, parameter: { name: 'temperature', units: 'c' } }] };
+    const e = aqStation(loc, [{ sensorsId: 1, value: 80, datetime: { utc: '2026-12-19T09:00:00Z' } }, { sensorsId: 2, value: 40, datetime: { utc: '2026-12-19T09:00:00Z' } }, { sensorsId: 3, value: -1, datetime: { utc: '2026-12-19T09:00:00Z' } }, { sensorsId: 4, value: 25, datetime: { utc: '2026-12-19T09:00:00Z' } }], now)!;
+    expect((e.props!.readings as { name: string }[]).map((r) => r.name)).toEqual(['PM2.5', 'PM10']);
+    expect(aqStation(loc, [{ sensorsId: 2, value: 40, datetime: { utc: '2026-12-18T09:00:00Z' } }], now)).toBeUndefined();
+  });
+});
