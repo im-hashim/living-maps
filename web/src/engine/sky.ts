@@ -47,12 +47,19 @@ export function applySky(ms: number, w: WeatherLike, season: { leaf: number; aut
 }
 /**
  * Phenology for a northern temperate city (tuned on Boston) by day of year (leaf-out late April, peak colour ~Oct 20, bare by late November).
- * A city's `seasons` moves it: "south" is the same calendar six months on, and "evergreen" is always in leaf.
+ * A city's `seasons` moves it: "south" is the same calendar six months on, "evergreen" is always in leaf, and "monsoon"
+ * is a tropical wet and dry year with no leafless winter.
  */
 export function phenology(ms: number, seasons: City['seasons'] = CITY.seasons ?? 'north') {
   if (seasons === 'evergreen') return { leaf: 1, autumn: 0, spring: 0, grass: 1 };
   const d = new Date(ms); let doy = (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1;
   if (seasons === 'south') doy = (doy + 182) % 365 + 1;
+  if (seasons === 'monsoon') {
+    // a tropical wet and dry year, as in peninsular India: grass browns through the dry months and greens with the rains
+    // (onset in June, full by mid-July, drying from November); dry-deciduous trees thin out February to April and flush in May
+    const thin = S(45, 90, doy) * (1 - S(125, 165, doy));
+    return { leaf: 1 - 0.35 * thin, autumn: 0, spring: 0.6 * S(110, 125, doy) * (1 - S(140, 165, doy)), grass: 0.35 + 0.65 * S(165, 200, doy) * (1 - S(300, 350, doy)) };
+  }
   const out = S(108, 140, doy), fall = 1 - S(298, 332, doy);
   return { leaf: Math.max(0.0, Math.min(out, fall)), autumn: S(262, 292, doy), spring: S(104, 118, doy) * (1 - S(125, 148, doy)), grass: Math.min(S(88, 122, doy), 1 - S(305, 345, doy) * 0.85) };
 }

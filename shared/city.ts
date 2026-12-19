@@ -52,9 +52,10 @@ export interface City {
   /**
    * How leaves and grass follow the year. "north" is a northern temperate city, tuned on Boston, and is what a city gets
    * when this is left out. "south" is the same calendar six months on. "evergreen" has no seasons: trees stay in leaf and
-   * grass stays green.
+   * grass stays green. "monsoon" is a tropical wet and dry year (peninsular India): trees stay mostly in leaf, grass browns
+   * from March to June and greens with the rains from late June.
    */
-  seasons?: 'north' | 'south' | 'evergreen';
+  seasons?: 'north' | 'south' | 'evergreen' | 'monsoon';
   /** how numbers and times are written: "us" (the default) is °F, mph, feet and a 12-hour clock with the month first;
    * "metric" is °C, km/h, metres and a 24-hour clock with the day first. The words stay English either way. */
   units?: 'us' | 'metric';
@@ -148,7 +149,7 @@ export function check(c: any, id: string): City {
   const n = c.newsletter;
   if (n !== undefined && (!web(n?.action) || typeof n.label !== 'string' || !n.label || (n.tag !== undefined && !/^[a-z0-9-]+$/.test(n.tag)) || (n.credit !== undefined && !(Array.isArray(n.credit) && typeof n.credit[0] === 'string' && web(n.credit[1]))))) bad('"newsletter" needs an https "action" and a "label"; "tag" is lowercase letters, digits and hyphens; "credit" is [text, https address]');
   if (c.credit !== undefined && typeof c.credit !== 'boolean') bad('"credit" is true or false');
-  if (c.seasons !== undefined && !['north', 'south', 'evergreen'].includes(c.seasons)) bad('"seasons" is "north", "south" or "evergreen"');
+  if (c.seasons !== undefined && !['north', 'south', 'evergreen', 'monsoon'].includes(c.seasons)) bad('"seasons" is "north", "south", "evergreen" or "monsoon"');
   for (const t of c.transit ?? []) if (t.key !== undefined && !/^[A-Z][A-Z0-9_]*$/.test(t.key)) bad(`transit "${t.id}": "key" names an environment variable, such as SWIFTLY_API_KEY`);
   return c as City;
 }

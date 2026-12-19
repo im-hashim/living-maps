@@ -71,9 +71,9 @@ describe('files', () => {
     expect(ok({ home: 'boston.example.org' })).toBe(false);
     expect(ok({ credit: 'no' })).toBe(false);
   });
-  it('takes the three kinds of seasons and no other', () => {
+  it('takes the four kinds of seasons and no other', () => {
     const base = JSON.parse(readFileSync(join(ROOT, 'cities/seattle/city.json'), 'utf8')), ok = (seasons: unknown) => { try { check({ ...base, seasons }, 'seattle'); return true; } catch { return false; } };
-    for (const s of [undefined, 'north', 'south', 'evergreen']) expect(ok(s)).toBe(true);
+    for (const s of [undefined, 'north', 'south', 'evergreen', 'monsoon']) expect(ok(s)).toBe(true);
     for (const s of ['tropical', 'South', true, '']) expect(ok(s)).toBe(false);
   });
   it('credits the engine and the list of cities by https addresses', () => { for (const u of [ENGINE.repo, ENGINE.world[1]]) expect(new URL(u).protocol).toBe('https:'); });
@@ -91,6 +91,12 @@ describe('sky', () => {
     expect(at(9, 20)).toEqual({ leaf: 1, autumn: 1, spring: 0, grass: 1 });
     expect(at(10, 15)).toEqual({ leaf: 0.3267860777529005, autumn: 1, spring: 0, grass: 0.7605125 });
     expect(at(11, 8)).toEqual({ leaf: 0, autumn: 1, spring: 0, grass: 0.16362656249999996 });
+  });
+  it('browns a monsoon city\'s grass in the dry months and greens it with the rains, never leafless', () => {
+    const at = (m: number, d: number) => phenology(Date.UTC(2026, m, d), 'monsoon');
+    expect(at(0, 15).grass).toBeCloseTo(0.35, 2); expect(at(4, 15).grass).toBeCloseTo(0.35, 2); expect(at(7, 15).grass).toBe(1); expect(at(9, 1).grass).toBe(1);
+    expect(at(3, 1).leaf).toBeCloseTo(0.65, 2); expect(at(6, 1).leaf).toBe(1);
+    for (let m = 0; m < 12; m++) { expect(at(m, 10).leaf).toBeGreaterThanOrEqual(0.65); expect(at(m, 10).autumn).toBe(0); }
   });
   it('keeps an evergreen city green all year', () => { for (const m of [0, 3, 6, 9, 11]) expect(phenology(Date.UTC(2026, m, 8), 'evergreen')).toEqual({ leaf: 1, autumn: 0, spring: 0, grass: 1 }); });
   it('gives a southern city the northern calendar six months on', () => {

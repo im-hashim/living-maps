@@ -40,7 +40,8 @@ Then check what it guessed:
 - **`sea`.** `[south, west, north, east]` of the water you want ships on. Left out, the bounds are used.
 - **`seasons`.** How leaves and grass follow the year. Left out, trees leaf in spring, turn in October and stand bare in winter, on
   a calendar tuned on Boston. `"south"` is the same calendar six months on, for a temperate city south of the equator.
-  `"evergreen"` keeps trees in leaf and grass green all year, for a place without a leafless winter.
+  `"evergreen"` keeps trees in leaf and grass green all year, for a place without a leafless winter. `"monsoon"` is a tropical
+  wet and dry year, as in peninsular India: trees stay mostly in leaf, grass browns from March to June and greens with the rains.
 - **`units`.** How numbers and times are written. Left out (`"us"`): °F, mph, feet, knots and a 12-hour clock with the month
   first. `"metric"`: °C, km/h, metres and a 24-hour clock with the day first ("Thursday 10 December, 10:31"). The words stay English.
 
@@ -271,9 +272,8 @@ removes the files that moved.
 
 - **Features of your own.** A city can add feeds, rules, words and pictures, but not its own server routes or panels.
 - **Country-wide feeds.** Weather alerts, tide predictions and river gauges are still inside Boston's folder, written for the United States.
-- **Seasons of other kinds.** `seasons` in `city.json` gives Boston's calendar, the same six months on, or none. A place with a wet
-  and a dry season, or leaves that turn at other dates, has no calendar of its own yet, and the time panel offers the Snow and
-  Autumn previews everywhere.
+- **Seasons of other kinds.** `seasons` in `city.json` gives Boston's calendar, the same six months on, none, or a monsoon year.
+  Leaves that turn at other dates have no calendar of their own yet, and the time panel offers the Snow and Autumn previews everywhere.
 - **English, and Boston's habits.** The interface is in English, temperatures in Fahrenheit, cars on the right.
 - **Replayed transit.** Playback draws past vehicles on their lines using Boston's route names.
 - **Some of Boston's vocabulary.** The model still has Silver Line and Amtrak as kinds of vehicle, and cards know the Green Line's branches.
