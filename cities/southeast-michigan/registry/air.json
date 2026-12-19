@@ -7,7 +7,7 @@
   "docs": "https://nasstatus.faa.gov/",
   "endpoint": "https://nasstatus.faa.gov/api/airport-status-information",
   "dataType": "XML",
-  "coverage": "DTW, about 30 km east",
+  "coverage": "DTW, inside the box",
   "auth": "none",
   "pricing": "free",
   "rateLimit": "polled every 60 s",

@@ -1,0 +1,140 @@
+{
+  "v": 1,
+  "id": "southeast-michigan",
+  "name": "Southeast Michigan",
+  "title": "Living Southeast Michigan",
+  "region": "Ann Arbor to Dearborn",
+  "description": "Ann Arbor, Ypsilanti, Canton, Plymouth, Northville, Farmington Hills and Dearborn as one live miniature, with campus and suburban buses, the Huron River and the region's main airport.",
+  "tz": "America/Detroit",
+  "units": "us",
+  "center": { "lat": 42.365, "lon": -83.48 },
+  "bounds": { "south": 42.19, "west": -83.84, "north": 42.54, "east": -83.12 },
+  "air": { "lat": 42.3, "lon": -83.45, "nm": 40 },
+  "airport": {
+    "icao": "KDTW",
+    "iata": "DTW",
+    "name": "Detroit Metro",
+    "lat": 42.2138,
+    "lon": -83.3538,
+    "groundM": 197,
+    "geoidM": -35,
+    "runways": [
+      ["3L", 42.207836, -83.351219, "21R", 42.228294, -83.336141],
+      ["3R", 42.195614, -83.351802, "21L", 42.219682, -83.33407],
+      ["4L", 42.202173, -83.384, "22R", 42.226245, -83.366281],
+      ["4R", 42.202324, -83.371269, "22L", 42.231212, -83.34999],
+      ["9L", 42.216967, -83.363168, "27R", 42.217506, -83.331032],
+      ["9R", 42.199015, -83.361729, "27L", 42.199538, -83.330369]
+    ]
+  },
+  "transit": [
+    {
+      "id": "umich",
+      "name": "U-M Magic Bus",
+      "vehicles": "https://mbus.ltp.umich.edu/gtfsrt/vehicles",
+      "gtfs": "https://webapps.fo.umich.edu/transit_uploads/google_transit.zip"
+    },
+    {
+      "id": "theride",
+      "name": "TheRide",
+      "gtfs": "https://www.theride.org/sites/default/files/google/google_transit.zip",
+      "max": 150
+    },
+    {
+      "id": "smart",
+      "name": "SMART",
+      "vehicles": "https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-vehicle-positions",
+      "gtfs": "https://apps1.smartbus.org/gtfs/smart_gtfs.zip",
+      "key": "SWIFTLY_API_KEY",
+      "keyIn": "Authorization"
+    }
+  ],
+  "view": {
+    "open": { "x": -21500, "z": 10200, "dist": 4200, "az": 340, "tilt": 30 },
+    "openPhone": { "x": -21500, "z": 10200, "dist": 5600, "az": 340, "tilt": 32 }
+  },
+  "places": [
+    [
+      "Ann Arbor",
+      { "x": -22120, "z": 9440, "dist": 2400, "az": 340, "tilt": 36 }
+    ],
+    [
+      "Whole region",
+      { "x": 0, "z": 0, "dist": 62000, "az": 0, "tilt": 50 }
+    ],
+    [
+      "Central Campus and the Diag",
+      { "x": -21270, "z": 9800, "dist": 1400, "az": 350, "tilt": 36 }
+    ],
+    [
+      "Michigan Stadium",
+      { "x": -22130, "z": 11020, "dist": 1200, "az": 20, "tilt": 34 }
+    ],
+    [
+      "North Campus",
+      { "x": -19440, "z": 8000, "dist": 1800, "az": 340, "tilt": 34 }
+    ],
+    [
+      "Ypsilanti",
+      { "x": -10960, "z": 13760, "dist": 3200, "az": 340, "tilt": 34 }
+    ],
+    [
+      "Canton",
+      { "x": -170, "z": 6250, "dist": 3600, "az": 340, "tilt": 34 }
+    ],
+    [
+      "Plymouth",
+      { "x": 810, "z": -710, "dist": 2400, "az": 340, "tilt": 36 }
+    ],
+    [
+      "Northville",
+      { "x": -270, "z": -7340, "dist": 2400, "az": 340, "tilt": 36 }
+    ],
+    [
+      "Farmington Hills",
+      { "x": 8480, "z": -13360, "dist": 4200, "az": 340, "tilt": 34 }
+    ],
+    [
+      "Dearborn",
+      { "x": 25020, "z": 4740, "dist": 4200, "az": 330, "tilt": 34 }
+    ],
+    [
+      "The Henry Ford",
+      { "x": 20210, "z": 6820, "dist": 1600, "az": 330, "tilt": 34 }
+    ],
+    [
+      "Detroit Metro Airport",
+      { "x": 10430, "z": 16950, "dist": 5200, "az": 0, "tilt": 36 }
+    ]
+  ],
+  "labels": {
+    "water": [
+      ["Huron River", -20590, 8390, 10],
+      ["Ford Lake", -8240, 16550, 16],
+      ["Belleville Lake", -820, 17550, 16],
+      ["Rouge River", 18950, 3890, 10]
+    ]
+  },
+  "text": {
+    "picture": "Ann Arbor's Central Campus and the Huron River valley as a 3D miniature in autumn",
+    "searchHint": "Try “Michigan Stadium”, “Northville”, “The Henry Ford”, “Route 4” or “Huron River”.",
+    "layers": {
+      "buoys": "Huron River gauge"
+    },
+    "credits": [
+      "Map: © ",
+      ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      " and Overture Maps Foundation. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide; TheRide buses are placed by their timetable, not by GPS. University of Michigan Magic Bus. SMART, with a Swiftly key. Weather alerts: National Weather Service. Huron River: USGS. Also: FAA, ",
+      ["adsb.fi", "https://adsb.fi/"],
+      " and ",
+      ["adsb.lol", "https://adsb.lol/"],
+      " (ODbL), ",
+      ["Open-Meteo", "https://open-meteo.com/"],
+      " (CC BY 4.0), ",
+      ["iNaturalist", "https://www.inaturalist.org/"],
+      ", CelesTrak and NASA JPL. Not affiliated with the University of Michigan. "
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/im-hashim/living-michigan"
+}

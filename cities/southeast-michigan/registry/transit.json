@@ -21,6 +21,28 @@
   "adapter": "server/src/adapters/transit/gtfs-rt.ts"
  },
  {
+  "id": "transit-smart",
+  "name": "SMART buses",
+  "provider": "Suburban Mobility Authority for Regional Transportation",
+  "category": "transit",
+  "docs": "https://goswift.ly/realtime-api-key",
+  "endpoint": "https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-vehicle-positions",
+  "dataType": "GTFS-realtime vehicle positions",
+  "coverage": "Wayne, Oakland and Macomb counties",
+  "auth": "API key from Swiftly in the Authorization header (SWIFTLY_API_KEY)",
+  "pricing": "free with a key",
+  "rateLimit": "per the Swiftly licence; polled every 15 s",
+  "updateFrequency": "seconds",
+  "observedLatency": null,
+  "license": "Swiftly API licence (https://www.goswift.ly/api-license), accepted when the key is issued. Static GTFS from apps1.smartbus.org: use and derived products allowed without attribution (Transitland atlas, read 2026-12-19).",
+  "class": "live",
+  "status": "needs-key",
+  "tested": null,
+  "limitations": "Dormant until SWIFTLY_API_KEY is set. The key comes with Swiftly's licence, to be read before use.",
+  "adapter": "server/src/adapters/transit/gtfs-rt.ts",
+  "activation": "Set SWIFTLY_API_KEY in .env"
+ },
+ {
   "id": "transit-theride",
   "name": "TheRide buses, by timetable",
   "provider": "Ann Arbor Area Transportation Authority (TheRide)",

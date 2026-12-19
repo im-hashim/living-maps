@@ -1,8 +1,8 @@
 # Data sources
 
-Generated 2026-12-19 06:24 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
+Generated 2026-12-19 06:29 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
 
-**19 sources investigated.** 15 integrated with no credentials, 4 integrated but waiting for a key, 0 baked into the city, 0 verified but not integrated, 0 restricted by terms or access, 0 unavailable, 0 rejected.
+**20 sources investigated.** 15 integrated with no credentials, 5 integrated but waiting for a key, 0 baked into the city, 0 verified but not integrated, 0 restricted by terms or access, 0 unavailable, 0 rejected.
 
 Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulated*. "Age" is how old the newest observation was when we last heard from the source. Full fields (endpoints, limits, licenses, caveats) are in the registry files and in the app under data sources.
 
@@ -10,6 +10,7 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 
 | Source | What it adds | To activate |
 |---|---|---|
+| SMART buses | GTFS-realtime vehicle positions | Set SWIFTLY_API_KEY in .env |
 | TheRide realtime API | realtime API, format not seen | by request to TheRide |
 | Birds | JSON | EBIRD_API_KEY |
 | AIS Stream | AIS position and static messages over websocket | AISSTREAM_API_KEY (free at aisstream.io) |

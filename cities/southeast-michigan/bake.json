@@ -2,10 +2,12 @@
   "osm": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf",
   "gtfs": [
     "https://www.theride.org/sites/default/files/google/google_transit.zip",
-    "https://webapps.fo.umich.edu/transit_uploads/google_transit.zip"
+    "https://webapps.fo.umich.edu/transit_uploads/google_transit.zip",
+    "https://apps1.smartbus.org/gtfs/smart_gtfs.zip"
   ],
   "fresh": [
     "Huron River",
+    "Rouge River",
     "River",
     "Pond",
     "Lake",
@@ -70,6 +72,31 @@
     ],
     [
       "^Ypsilanti Water Tower$",
+      "stone",
+      0
+    ],
+    [
+      "^Henry Ford Museum of American Innovation$|^The Henry Ford$",
+      "modern",
+      0
+    ],
+    [
+      "^Ford World Headquarters$|^Henry Ford II World Center$",
+      "glass",
+      0
+    ],
+    [
+      "^Fair Lane$",
+      "stone",
+      0
+    ],
+    [
+      "^Northville Downs$",
+      "brick",
+      0
+    ],
+    [
+      "^Plymouth Rock Monument$",
       "stone",
       0
     ]

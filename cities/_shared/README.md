@@ -13,7 +13,7 @@ Each city still keeps its own source record for every feed (`cities/<id>/registr
 
 | Folder | What is in it | Reused by |
 |---|---|---|
-| `us/` | NWS alerts and storm reports, NOAA CO-OPS water levels (Great Lakes datum, no tide), CBP border waits, FAA airport status | every US city here (Detroit, Ann Arbor) |
+| `us/` | NWS alerts and storm reports, NOAA CO-OPS water levels (Great Lakes datum, no tide), CBP border waits, FAA airport status | every US city here (Detroit, Southeast Michigan) |
 | `ca/` | CBSA border waits, Ontario 511 (key) | Detroit, for the Windsor side of its box |
 | `gbfs.ts` | Any GBFS bike or scooter share, versions 1 to 3 | any city |
 | `metar.ts` | Observed weather at any airport from its METAR (NOAA Aviation Weather Center) | any city; Hyderabad first |
