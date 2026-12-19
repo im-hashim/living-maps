@@ -1,0 +1,23 @@
+# Render Blueprint: one free web service per city, each running that city's live server (the part that polls the
+# public feeds and streams them to the page). The map itself is served by Cloudflare Pages; its /api/ requests are
+# passed to the service named in deploy/pages/live.json. Steps: docs/RENDER.md.
+# Free services sleep after 15 minutes without visitors and take about a minute to wake. Their disk is not kept, so
+# the server's history (data/) is a cache that starts empty after each restart. No secrets belong in this file.
+services:
+  - type: web
+    name: living-madinah-live
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [Dockerfile, package.json, package-lock.json, server/**, shared/**, registry/**, cities/_shared/**, cities/madinah/**]
+    envVars:
+      - key: CITY
+        value: madinah
+      - key: TRUST_PROXY
+        value: cloudflare
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
