@@ -1,0 +1,60 @@
+{
+  "osm": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+  "names": [
+    "en",
+    "ar"
+  ],
+  "fresh": [],
+  "landmarks": [
+    [
+      "^Kaaba$|^Ka.bah$|^الكعبة",
+      "stone",
+      7
+    ],
+    [
+      "^Masjid al-Haram$|^Great Mosque of Mecca$|^Al-Masjid al-Haram$|^المسجد الحرام",
+      "stone",
+      9
+    ],
+    [
+      "^Abraj Al.Bait|^Makkah Royal Clock Tower|Clock Tower",
+      "modern",
+      0
+    ],
+    [
+      "^Jamarat Bridge$|^Jamarat",
+      "structure",
+      0
+    ],
+    [
+      "^Masjid Namirah|^Namirah Mosque",
+      "stone",
+      9
+    ],
+    [
+      "^Al Rahma Mosque$|^Al-Rahmah Mosque|^Floating Mosque",
+      "stone",
+      9
+    ],
+    [
+      "^Nasseef House$|^Beit Nassif",
+      "stone",
+      0
+    ],
+    [
+      "^Jeddah Tower$",
+      "glass",
+      0
+    ],
+    [
+      "^National Commercial Bank|^NCB Tower",
+      "glass",
+      0
+    ],
+    [
+      "^King Abdullah Sports City|^Al-Jawhara",
+      "structure",
+      0
+    ]
+  ]
+}

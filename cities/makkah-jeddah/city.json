@@ -1,0 +1,305 @@
+{
+  "v": 1,
+  "id": "makkah-jeddah",
+  "name": "Makkah and Jeddah",
+  "title": "Living Makkah and Jeddah",
+  "region": "Makkah, the holy sites and Jeddah on the Red Sea",
+  "description": "Makkah and Jeddah as one live miniature, from Masjid al-Haram, Mina and Arafat to Al-Balad and the Red Sea corniche, labelled in English and Arabic, with aircraft over King Abdulaziz International.",
+  "tz": "Asia/Riyadh",
+  "units": "metric",
+  "seasons": "evergreen",
+  "center": {
+    "lat": 21.5,
+    "lon": 39.525
+  },
+  "bounds": {
+    "south": 21.2,
+    "west": 39.05,
+    "north": 21.8,
+    "east": 40.0
+  },
+  "air": {
+    "lat": 21.55,
+    "lon": 39.45,
+    "nm": 60
+  },
+  "sea": [
+    21.2,
+    38.8,
+    21.8,
+    39.25
+  ],
+  "airport": {
+    "icao": "OEJN",
+    "iata": "JED",
+    "name": "King Abdulaziz International",
+    "lat": 21.68117,
+    "lon": 39.15617,
+    "groundM": 15,
+    "geoidM": 5,
+    "runways": [
+      [
+        "16L",
+        21.7005,
+        39.16717,
+        "34R",
+        21.6665,
+        39.1805
+      ],
+      [
+        "16C",
+        21.695,
+        39.1515,
+        "34C",
+        21.66117,
+        39.165
+      ],
+      [
+        "16R",
+        21.70283,
+        39.12683,
+        "34L",
+        21.6705,
+        39.13967
+      ]
+    ]
+  },
+  "quiet": [
+    [
+      21.4225,
+      39.8262,
+      2500
+    ],
+    [
+      21.4133,
+      39.8933,
+      2500
+    ],
+    [
+      21.383,
+      39.937,
+      1800
+    ],
+    [
+      21.3549,
+      39.9842,
+      3000
+    ]
+  ],
+  "view": {
+    "open": {
+      "x": 31210,
+      "z": 8580,
+      "dist": 3400,
+      "az": 0,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": 31210,
+      "z": 8580,
+      "dist": 4420,
+      "az": 0,
+      "tilt": 32
+    }
+  },
+  "places": [
+    [
+      "Masjid al-Haram · المسجد الحرام",
+      {
+        "x": 31210,
+        "z": 8580,
+        "dist": 1600,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "Whole region",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 140000,
+        "az": 0,
+        "tilt": 50
+      }
+    ],
+    [
+      "Makkah · مكة المكرمة",
+      {
+        "x": 31210,
+        "z": 8580,
+        "dist": 5200,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "Abraj Al Bait and the Clock Tower",
+      {
+        "x": 31120,
+        "z": 8980,
+        "dist": 1400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Jabal al-Nour · جبل النور",
+      {
+        "x": 34890,
+        "z": 4710,
+        "dist": 2200,
+        "az": 20,
+        "tilt": 34
+      }
+    ],
+    [
+      "Mina · منى",
+      {
+        "x": 38160,
+        "z": 9600,
+        "dist": 3600,
+        "az": 60,
+        "tilt": 34
+      }
+    ],
+    [
+      "Muzdalifah · مزدلفة",
+      {
+        "x": 42690,
+        "z": 12950,
+        "dist": 3200,
+        "az": 60,
+        "tilt": 34
+      }
+    ],
+    [
+      "Mount Arafat · جبل عرفات",
+      {
+        "x": 47580,
+        "z": 16070,
+        "dist": 2600,
+        "az": 60,
+        "tilt": 34
+      }
+    ],
+    [
+      "Jeddah · جدة",
+      {
+        "x": -34450,
+        "z": 1570,
+        "dist": 6000,
+        "az": 300,
+        "tilt": 34
+      }
+    ],
+    [
+      "Al-Balad · البلد",
+      {
+        "x": -35020,
+        "z": 1660,
+        "dist": 1400,
+        "az": 300,
+        "tilt": 34
+      }
+    ],
+    [
+      "Jeddah Corniche",
+      {
+        "x": -43000,
+        "z": -9970,
+        "dist": 3200,
+        "az": 300,
+        "tilt": 34
+      }
+    ],
+    [
+      "King Fahd's Fountain",
+      {
+        "x": -39270,
+        "z": -1660,
+        "dist": 1600,
+        "az": 270,
+        "tilt": 34
+      }
+    ],
+    [
+      "Jeddah Islamic Port",
+      {
+        "x": -37920,
+        "z": 4100,
+        "dist": 4200,
+        "az": 270,
+        "tilt": 34
+      }
+    ],
+    [
+      "King Abdulaziz International Airport",
+      {
+        "x": -38220,
+        "z": -20060,
+        "dist": 6000,
+        "az": 340,
+        "tilt": 34
+      }
+    ]
+  ],
+  "labels": {
+    "water": [
+      [
+        "Red Sea",
+        -44040,
+        0,
+        120
+      ],
+      [
+        "Sharm Obhur",
+        -44040,
+        -25470,
+        20
+      ]
+    ]
+  },
+  "text": {
+    "picture": "Masjid al-Haram and the Clock Tower in Makkah as a 3D miniature at dusk",
+    "searchHint": "Try “Masjid al-Haram”, “Mina”, “Arafat”, “Al-Balad” or “Jeddah Corniche”.",
+    "layers": {
+      "buoys": "Airport weather",
+      "air-sensors": "Air quality"
+    },
+    "credits": [
+      "Map: © ",
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      " and Overture Maps Foundation, labelled in English and Arabic. Airport weather: NOAA Aviation Weather Center. Also: ",
+      [
+        "adsb.fi",
+        "https://adsb.fi/"
+      ],
+      " and ",
+      [
+        "adsb.lol",
+        "https://adsb.lol/"
+      ],
+      " (ODbL), ",
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/"
+      ],
+      " (CC BY 4.0), ",
+      [
+        "iNaturalist",
+        "https://www.inaturalist.org/"
+      ],
+      ", CelesTrak, USGS and NASA JPL. Military sites are drawn but not named. Street traffic is simulated, except near the holy sites, where none is drawn. "
+    ],
+    "more": [
+      "The Haramain railway, Makkah Bus, Jeddah buses and the Al Mashaaer metro publish no open timetable or live positions, so no trains or buses run here yet. Their lines are drawn from OpenStreetMap.",
+      "No simulated street traffic is drawn around Masjid al-Haram, Mina, Muzdalifah or Arafat."
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/im-hashim/living-michigan"
+}
