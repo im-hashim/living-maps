@@ -421,7 +421,7 @@ def style(hood, h, area, cls, sub, rnd):
     if h < 12 and area < 450: return 'wood' if rnd < .88 else 'stone'
     return 'stone' if rnd < .5 else ('modern' if rnd < .8 else 'brick')
 
-# Named landmarks get their own materials (tints: 3 white steeple or tower, 9 white structure): bake.json "landmarks"
+# Named landmarks get their own materials (tints: 3 white steeple or tower, 7 black cloth with a gold band, 9 white structure): bake.json "landmarks"
 LANDMARKS = [(re.compile(p, re.I), sty, tint) for p, sty, tint in BAKE.get('landmarks', [])]
 def landmark(nm):
     for rx, sty, tint in LANDMARKS:
