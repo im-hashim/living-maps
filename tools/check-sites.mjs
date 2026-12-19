@@ -14,17 +14,27 @@ for (const [name, type] of [['chromium', chromium], ['webkit', webkit]]) {
     page.on('pageerror', (e) => out.push(`page error: ${String(e.stack || e).slice(0, 600)}`));
     page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') out.push(`console ${m.type()}: ${m.text().slice(0, 300)}`); });
     page.on('requestfailed', (r) => out.push(`request failed: ${r.url()} ${r.failure()?.errorText}`));
-    page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/api/')) out.push(`HTTP ${r.status()}: ${r.url()}`); });
+    let bytes = 0, reqs = 0, biggest = [0, ''];
+    page.on('response', async (r) => {
+      if (r.status() >= 400 && !r.url().includes('/api/')) out.push(`HTTP ${r.status()}: ${r.url()}`);
+      if (r.url().includes('/api/')) return;
+      reqs++; const n = +(await r.headerValue('content-length').catch(() => null) ?? 0) || (await r.body().catch(() => Buffer.alloc(0))).length;
+      bytes += n; if (n > biggest[0]) biggest = [n, r.url()];
+    });
     let loaded = true;
     try { await page.goto(url, { waitUntil: 'load', timeout: 60000 }); } catch (e) { loaded = false; out.push(`load: ${e.message.split('\n')[0]}`); }
+    await page.waitForTimeout(3000);
+    const anyway = page.getByRole('button', { name: /try it anyway/i });
+    if (await anyway.count().catch(() => 0)) { out.length = 0; out.push('(no graphics card on this machine: pressed Try it anyway)'); await anyway.first().click().catch(() => {}); }
     await page.waitForTimeout(WAIT);
     const state = loaded ? await page.evaluate(() => ({
       canvas: !!document.querySelector('canvas'), status: document.querySelector('.status')?.textContent ?? '',
+      heapMB: (performance).memory ? Math.round((performance).memory.usedJSHeapSize / 1048576) : null,
       text: document.body.innerText.slice(0, 200).replace(/\s+/g, ' '),
     })).catch((e) => ({ error: String(e) })) : {};
     const ok = loaded && state.canvas && !out.some((l) => l.startsWith('page error'));
     if (!ok) bad++;
-    console.log(`\n${ok ? 'OK  ' : 'FAIL'} ${name} ${url}\n  ${JSON.stringify(state)}`);
+    console.log(`\n${ok ? 'OK  ' : 'FAIL'} ${name} ${url}\n  ${JSON.stringify(state)}\n  ${reqs} files, ${(bytes / 1048576).toFixed(1)} MB; largest ${(biggest[0] / 1048576).toFixed(1)} MB ${biggest[1]}`);
     for (const l of [...new Set(out)].slice(0, 40)) console.log('  ' + l);
     await page.close();
   }
