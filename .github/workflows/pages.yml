@@ -97,6 +97,8 @@ jobs:
       - name: The front page of a site of regions
         if: ${{ needs.plan.outputs.site != '' }}
         run: node tools/site-landing.mjs "${{ needs.plan.outputs.site }}" site
+      - name: The site's manifest, and open access to the tiles for other sites
+        run: node tools/site-extras.mjs site
       - name: Within Pages' limits
         run: |
           n=$(find site -type f | wc -l); echo "$n files"; [ "$n" -le 20000 ] || { echo "::error::$n files, over Pages' 20,000"; exit 1; }

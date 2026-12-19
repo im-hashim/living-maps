@@ -81,7 +81,7 @@ for o in fp:
             if t.get('intermittent') != 'yes': L['water'].append((g, t.get('water', ''), t.get('name', ''), t.get('salt', ''), t.get('tidal', '')))
         elif mm in ('pier', 'breakwater', 'quay', 'groyne'): L['pier'].append((g, mm, t.get('floating', '')))
         elif cls: L['area'].append((g, cls, t.get('name', ''), t.get('sport', '')))
-        if 'building:part' in t: L['part'].append((g, dict((x.k, x.v) for x in t)))
+        if 'building:part' in t: L['part'].append((g, {k: v for k, v in dict(t).items() if not k.startswith('_')}))
         elif b:
             nm = t.get('name', '')
             ht = t.get('height', '')
