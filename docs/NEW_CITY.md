@@ -45,6 +45,9 @@ Then check what it guessed:
 - **`units`.** How numbers and times are written. Left out (`"us"`): °F, mph, feet, knots and a 12-hour clock with the month
   first. `"metric"`: °C, km/h, metres and a 24-hour clock with the day first ("Thursday 10 December, 10:31"). The words stay English.
 
+- **`drive`.** `"left"` for a place that drives on the left (India, the UK, Japan): the simulated ambient traffic keeps left.
+  Left out, it keeps right.
+
 Every field is described in [`shared/city.ts`](../shared/city.ts), and the server says plainly what is wrong with the file when it starts.
 
 ## 2. Bake the map
@@ -278,6 +281,6 @@ removes the files that moved.
 - **Country-wide feeds.** Weather alerts, tide predictions and river gauges are still inside Boston's folder, written for the United States.
 - **Seasons of other kinds.** `seasons` in `city.json` gives Boston's calendar, the same six months on, none, or a monsoon year.
   Leaves that turn at other dates have no calendar of their own yet, and the time panel offers the Snow and Autumn previews everywhere.
-- **English, and Boston's habits.** The interface is in English, temperatures in Fahrenheit, cars on the right.
+- **English, and Boston's habits.** The interface is in English, and temperatures are in Fahrenheit unless `units` says metric.
 - **Replayed transit.** Playback draws past vehicles on their lines using Boston's route names.
 - **Some of Boston's vocabulary.** The model still has Silver Line and Amtrak as kinds of vehicle, and cards know the Green Line's branches.

@@ -76,6 +76,15 @@ describe('files', () => {
     for (const s of [undefined, 'north', 'south', 'evergreen', 'monsoon']) expect(ok(s)).toBe(true);
     for (const s of ['tropical', 'South', true, '']) expect(ok(s)).toBe(false);
   });
+  it('takes left- or right-hand traffic and no other', () => {
+    const base = JSON.parse(readFileSync(join(ROOT, 'cities/seattle/city.json'), 'utf8')), ok = (drive: unknown) => { try { check({ ...base, drive }, 'seattle'); return true; } catch { return false; } };
+    for (const d of [undefined, 'right', 'left']) expect(ok(d)).toBe(true);
+    for (const d of ['Left', 'lhs', 1]) expect(ok(d)).toBe(false);
+  });
+  it('flips the lanes of ambient traffic for a left-hand city, and only there', () => {
+    const g = readFileSync(join(ROOT, 'web/src/engine/ground.ts'), 'utf8'), e = readFileSync(join(ROOT, 'web/src/engine/env.ts'), 'utf8');
+    expect(g).toMatch(/if\(uDriveLeft>\.5\) side=-side;/); expect(e).toMatch(/uDriveLeft: f\(CITY\.drive === 'left' \? 1 : 0\)/); expect(e).toMatch(/uniform float [^;]*uDriveLeft;/);
+  });
   it('credits the engine and the list of cities by https addresses', () => { for (const u of [ENGINE.repo, ENGINE.world[1]]) expect(new URL(u).protocol).toBe('https:'); });
 });
 
