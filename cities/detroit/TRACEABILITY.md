@@ -42,7 +42,7 @@ Run them: `CITY=detroit npm test` and `.geo/venv-world/bin/python -I cities/_sha
 
 | ID | Risk | Now |
 |---|---|---|
-| R1 | Ontario side bakes empty | Handled by `bake/osm_merge.py` |
+| R1 | Ontario side bakes empty | Handled by `cities/_shared/bake/osm_merge.py` |
 | R3 | DDOT realtime has no licence | Integrated as DDOT's own public tracker feed; ask DDOT before going public |
 | R4 | Camera reuse not allowed | Ontario 511 only; MDOT waits for written permission |
 | R5 | SMART key or MDOT account delayed | Shipped without both; they switch on when the keys are set |
