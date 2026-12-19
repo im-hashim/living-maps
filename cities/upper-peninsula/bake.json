@@ -1,0 +1,69 @@
+{
+  "osm": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf",
+  "osm_more": [
+    "https://download.geofabrik.de/north-america/us/wisconsin-latest.osm.pbf",
+    "https://download.geofabrik.de/north-america/canada/ontario-latest.osm.pbf"
+  ],
+  "heightCellsPerKm": 7,
+  "gtfs": [
+    "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13163/Sault_GTFS.zip",
+    "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13125/eupta_mi_gtfs.zip",
+    "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11734/gtfstransit.zip"
+  ],
+  "fresh": [
+    "Lake Superior",
+    "Lake Michigan",
+    "Lake Huron",
+    "Lake Gogebic",
+    "Lake of the Clouds",
+    "Portage Lake",
+    "Teal Lake",
+    "Lake",
+    "River",
+    "Creek",
+    "Pond",
+    "Flowage"
+  ],
+  "landmarks": [
+    [
+      "^Mackinac Bridge$",
+      "structure",
+      0
+    ],
+    [
+      "^Lower Harbor Ore Dock$|Ore Dock",
+      "industrial",
+      0
+    ],
+    [
+      "^Soo Locks|^Poe Lock|^MacArthur Lock",
+      "concrete",
+      0
+    ],
+    [
+      "^Portage Lake Lift Bridge$",
+      "structure",
+      0
+    ],
+    [
+      "^Whitefish Point Light",
+      "industrial",
+      9
+    ],
+    [
+      "^Marquette Harbor Light",
+      "brick",
+      0
+    ],
+    [
+      "^Quincy Mine",
+      "industrial",
+      0
+    ],
+    [
+      "^Superior Dome$",
+      "structure",
+      9
+    ]
+  ]
+}

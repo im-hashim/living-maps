@@ -1,0 +1,405 @@
+{
+  "v": 1,
+  "id": "upper-peninsula",
+  "name": "Upper Peninsula",
+  "title": "Living Upper Peninsula",
+  "region": "Michigan's Upper Peninsula, Ironwood to Sault Ste. Marie",
+  "description": "Michigan's Upper Peninsula as one live region, from Ironwood and the Porcupine Mountains to Houghton, Marquette, Pictured Rocks, Tahquamenon Falls, the Soo Locks and St. Ignace, with Lake Superior's ships.",
+  "tz": "America/Detroit",
+  "units": "us",
+  "center": {
+    "lat": 46.29,
+    "lon": -86.91
+  },
+  "bounds": {
+    "south": 45.08,
+    "west": -90.42,
+    "north": 47.5,
+    "east": -83.4
+  },
+  "air": {
+    "lat": 46.3,
+    "lon": -86.9,
+    "nm": 180
+  },
+  "sea": [
+    45.08,
+    -90.42,
+    47.5,
+    -83.4
+  ],
+  "airport": {
+    "icao": "KSAW",
+    "iata": "MQT",
+    "name": "Sawyer",
+    "lat": 46.34917,
+    "lon": -87.39633,
+    "groundM": 367,
+    "geoidM": -35,
+    "runways": [
+      [
+        "1",
+        46.33683,
+        -87.39917,
+        "19",
+        46.3615,
+        -87.3935
+      ]
+    ]
+  },
+  "transit": [
+    {
+      "id": "saultmi",
+      "name": "Sault Ste. Marie (Michigan) transit",
+      "gtfs": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13163/Sault_GTFS.zip",
+      "max": 10
+    },
+    {
+      "id": "eupta",
+      "name": "Eastern Upper Peninsula Transportation Authority",
+      "gtfs": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13125/eupta_mi_gtfs.zip",
+      "max": 15
+    },
+    {
+      "id": "houghton",
+      "name": "Houghton transit",
+      "gtfs": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11734/gtfstransit.zip",
+      "max": 10
+    }
+  ],
+  "view": {
+    "open": {
+      "x": -37400,
+      "z": -28190,
+      "dist": 4600,
+      "az": 340,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": -37400,
+      "z": -28190,
+      "dist": 6000,
+      "az": 340,
+      "tilt": 32
+    }
+  },
+  "places": [
+    [
+      "Marquette",
+      {
+        "x": -37400,
+        "z": -28190,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Whole region",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 600000,
+        "az": 0,
+        "tilt": 50
+      }
+    ],
+    [
+      "Ishpeming",
+      {
+        "x": -58380,
+        "z": -22080,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Houghton and Hancock",
+      {
+        "x": -128300,
+        "z": -92700,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Copper Harbor",
+      {
+        "x": -75420,
+        "z": -131040,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Porcupine Mountains",
+      {
+        "x": -220380,
+        "z": -56690,
+        "dist": 6000,
+        "az": 20,
+        "tilt": 34
+      }
+    ],
+    [
+      "Ironwood",
+      {
+        "x": -251280,
+        "z": -18310,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Iron Mountain",
+      {
+        "x": -89080,
+        "z": 52220,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Menominee",
+      {
+        "x": -54270,
+        "z": 131410,
+        "dist": 2600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Escanaba",
+      {
+        "x": -11910,
+        "z": 60550,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Manistique",
+      {
+        "x": 51150,
+        "z": 36930,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Munising",
+      {
+        "x": 20200,
+        "z": -13460,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Pictured Rocks",
+      {
+        "x": 45460,
+        "z": -30010,
+        "dist": 6000,
+        "az": 200,
+        "tilt": 34
+      }
+    ],
+    [
+      "Grand Marais",
+      {
+        "x": 71280,
+        "z": -42450,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Tahquamenon Falls",
+      {
+        "x": 127450,
+        "z": -31680,
+        "dist": 2000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Whitefish Point",
+      {
+        "x": 150480,
+        "z": -53420,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Newberry",
+      {
+        "x": 107920,
+        "z": -7230,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Sault Ste. Marie and the Soo Locks",
+      {
+        "x": 197420,
+        "z": -23340,
+        "dist": 3000,
+        "az": 0,
+        "tilt": 34
+      }
+    ],
+    [
+      "St. Ignace and the Mackinac Bridge",
+      {
+        "x": 167990,
+        "z": 50020,
+        "dist": 5200,
+        "az": 180,
+        "tilt": 34
+      }
+    ],
+    [
+      "Drummond Island",
+      {
+        "x": 247350,
+        "z": 31120,
+        "dist": 6000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Sawyer Airport",
+      {
+        "x": -37400,
+        "z": -7070,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ]
+  ],
+  "labels": {
+    "water": [
+      [
+        "Lake Superior",
+        8480,
+        -90040,
+        260
+      ],
+      [
+        "Lake Michigan",
+        100950,
+        65580,
+        160
+      ],
+      [
+        "Green Bay",
+        -37760,
+        98930,
+        80
+      ],
+      [
+        "Lake Huron",
+        239650,
+        60020,
+        120
+      ],
+      [
+        "Keweenaw Bay",
+        -110960,
+        -67810,
+        40
+      ],
+      [
+        "Whitefish Bay",
+        162590,
+        -36680,
+        50
+      ],
+      [
+        "Little Bay de Noc",
+        -10790,
+        54470,
+        24
+      ],
+      [
+        "Big Bay de Noc",
+        22350,
+        60020,
+        30
+      ],
+      [
+        "St. Marys River",
+        208830,
+        -1110,
+        16
+      ],
+      [
+        "Portage Canal",
+        -128690,
+        -91150,
+        8
+      ],
+      [
+        "Lake Gogebic",
+        -205740,
+        -20010,
+        24
+      ]
+    ]
+  },
+  "text": {
+    "picture": "Marquette's ore dock and Lake Superior as a 3D miniature in autumn",
+    "searchHint": "Try “Marquette”, “Pictured Rocks”, “Soo Locks”, “Tahquamenon” or “Lake Superior”.",
+    "layers": {
+      "buoys": "Water levels and river gauges"
+    },
+    "credits": [
+      "Map: © ",
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      " and Overture Maps Foundation. Sault Ste. Marie, EUPTA and Houghton buses placed by their timetables, not by GPS. Weather alerts and storm reports: National Weather Service, Iowa Environmental Mesonet. Water levels: NOAA. River gauges: USGS. Also: FAA, ",
+      [
+        "adsb.fi",
+        "https://adsb.fi/"
+      ],
+      " and ",
+      [
+        "adsb.lol",
+        "https://adsb.lol/"
+      ],
+      " (ODbL), ",
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/"
+      ],
+      " (CC BY 4.0), ",
+      [
+        "iNaturalist",
+        "https://www.inaturalist.org/"
+      ],
+      ", CelesTrak and NASA JPL. Isle Royale is outside the map. "
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/im-hashim/living-michigan"
+}
