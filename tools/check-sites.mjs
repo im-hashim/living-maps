@@ -4,6 +4,17 @@
 // whether the 3D view started, and what the status line says after a while. Exits non-zero if any page failed.
 import { chromium, webkit } from 'playwright';
 
+// each site's live server: what each source last did (SOURCES=1 to print only this)
+for (const url of process.argv.slice(2)) {
+  const base = url.endsWith('/') ? url : url + '/';
+  try {
+    const h = await (await fetch(base + 'api/health')).json(), src = await (await fetch(base + 'api/sources')).json();
+    console.log(`\nLIVE ${url}: ${JSON.stringify(h)}`);
+    for (const r of src) if (r.health && r.health.state !== 'dormant') console.log(`  ${r.health.state.padEnd(8)} ${r.id} entities=${r.health.entities} ${(r.health.error ?? '').toString().slice(0, 160)}`);
+  } catch (e) { console.log(`\nLIVE ${url}: ${e.message}`); }
+}
+if (process.env.SOURCES === '1') process.exit(0);
+
 const urls = process.argv.slice(2), WAIT = +(process.env.WAIT_MS || 25000);
 if (!urls.length) { console.error('usage: node tools/check-sites.mjs <url> [...]'); process.exit(2); }
 let bad = 0;

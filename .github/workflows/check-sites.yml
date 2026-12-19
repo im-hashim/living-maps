@@ -7,6 +7,10 @@ on:
       urls:
         description: Addresses to open, separated by spaces
         required: true
+      sources_only:
+        description: Only list each site's live sources (yes or no)
+        required: false
+        default: 'no'
 permissions:
   contents: read
 jobs:
@@ -23,9 +27,11 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
       - run: npx playwright install --with-deps chromium webkit
+        if: ${{ inputs.sources_only != 'yes' }}
       - name: Open each site
         env:
           URLS: ${{ inputs.urls }}
+          SOURCES: ${{ inputs.sources_only == 'yes' && '1' || '' }}
         run: |
           for u in $URLS; do case "$u" in https://*) ;; *) echo "::error::not an https address: $u"; exit 1;; esac; done
           node tools/check-sites.mjs $URLS
