@@ -48,6 +48,7 @@ DEFAULT = dict(lightrail='#2a9d5c', subway='#d1495b', commuter='#7a5ea8')
 
 def load_gtfs(zip_path):
     if not os.path.exists(zip_path): return
+    if not zipfile.is_zipfile(zip_path): print('not a GTFS zip, skipped (the feed may have sent a web page):', os.path.basename(zip_path), flush=True); return
     z = zipfile.ZipFile(zip_path)
     if 'shapes.txt' not in z.namelist(): print('no shapes.txt in', zip_path, flush=True); return
     rd = lambda f: csv.DictReader(io.TextIOWrapper(z.open(f), 'utf-8-sig'))
