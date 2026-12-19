@@ -3,13 +3,31 @@
   "id": "southeast-michigan",
   "name": "Southeast Michigan",
   "title": "Living Southeast Michigan",
-  "region": "Ann Arbor to Dearborn",
-  "description": "Ann Arbor, Ypsilanti, Canton, Plymouth, Northville, Farmington Hills and Dearborn as one live miniature, with campus and suburban buses, the Huron River and the region's main airport.",
+  "region": "Saginaw and Port Huron to Monroe",
+  "description": "Ann Arbor, Flint, Saginaw, Port Huron, Pontiac, Monroe and Windsor as one live region, with city, campus and suburban buses, the border crossings, the rivers and lakes between Lake Huron and Lake Erie, and the main airport.",
   "tz": "America/Detroit",
   "units": "us",
-  "center": { "lat": 42.365, "lon": -83.48 },
-  "bounds": { "south": 42.19, "west": -83.84, "north": 42.54, "east": -83.12 },
-  "air": { "lat": 42.3, "lon": -83.45, "nm": 40 },
+  "center": {
+    "lat": 42.6,
+    "lon": -83.35
+  },
+  "bounds": {
+    "south": 41.7,
+    "west": -84.3,
+    "north": 43.5,
+    "east": -82.4
+  },
+  "air": {
+    "lat": 42.6,
+    "lon": -83.35,
+    "nm": 80
+  },
+  "sea": [
+    41.7,
+    -83.6,
+    43.5,
+    -82.4
+  ],
   "airport": {
     "icao": "KDTW",
     "iata": "DTW",
@@ -19,12 +37,54 @@
     "groundM": 197,
     "geoidM": -35,
     "runways": [
-      ["3L", 42.207836, -83.351219, "21R", 42.228294, -83.336141],
-      ["3R", 42.195614, -83.351802, "21L", 42.219682, -83.33407],
-      ["4L", 42.202173, -83.384, "22R", 42.226245, -83.366281],
-      ["4R", 42.202324, -83.371269, "22L", 42.231212, -83.34999],
-      ["9L", 42.216967, -83.363168, "27R", 42.217506, -83.331032],
-      ["9R", 42.199015, -83.361729, "27L", 42.199538, -83.330369]
+      [
+        "3L",
+        42.207836,
+        -83.351219,
+        "21R",
+        42.228294,
+        -83.336141
+      ],
+      [
+        "3R",
+        42.195614,
+        -83.351802,
+        "21L",
+        42.219682,
+        -83.33407
+      ],
+      [
+        "4L",
+        42.202173,
+        -83.384,
+        "22R",
+        42.226245,
+        -83.366281
+      ],
+      [
+        "4R",
+        42.202324,
+        -83.371269,
+        "22L",
+        42.231212,
+        -83.34999
+      ],
+      [
+        "9L",
+        42.216967,
+        -83.363168,
+        "27R",
+        42.217506,
+        -83.331032
+      ],
+      [
+        "9R",
+        42.199015,
+        -83.361729,
+        "27L",
+        42.199538,
+        -83.330369
+      ]
     ]
   },
   "transit": [
@@ -47,91 +107,442 @@
       "gtfs": "https://apps1.smartbus.org/gtfs/smart_gtfs.zip",
       "key": "SWIFTLY_API_KEY",
       "keyIn": "Authorization"
+    },
+    {
+      "id": "ddot",
+      "name": "DDOT",
+      "vehicles": "https://www.myddotbus.com/gtfsrt/vehicles",
+      "gtfs": "https://www.detroitmi.gov/Portals/0/docs/deptoftransportation/pdfs/ddot_gtfs.zip"
+    },
+    {
+      "id": "qline",
+      "name": "QLine",
+      "vehicles": "https://s3.amazonaws.com/etatransit.gtfs/qline.etaspot.net/position_updates.pb",
+      "gtfs": "https://s3.amazonaws.com/etatransit.gtfs/qline.etaspot.net/gtfs.zip"
+    },
+    {
+      "id": "windsor",
+      "name": "Transit Windsor",
+      "vehicles": "https://windsor.mapstrat.com/current/gtfrealtime_VehiclePositions.bin",
+      "gtfs": "https://windsor.mapstrat.com/current/google_transit.zip"
+    },
+    {
+      "id": "mtaflint",
+      "name": "MTA Flint",
+      "vehicles": "https://flint.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+      "gtfs": "https://flint.connexionz.net/rtt/public/resource/gtfs.zip"
+    },
+    {
+      "id": "bwat",
+      "name": "Blue Water Area Transit",
+      "gtfs": "https://gtfs.remix.com/bwat_porthuron_mi_us.zip",
+      "max": 60
+    },
+    {
+      "id": "lakeerie",
+      "name": "Lake Erie Transit",
+      "gtfs": "https://www.lakeerietransit.com/gtfs/lake-erie-transit-gtfs.zip",
+      "max": 40
+    },
+    {
+      "id": "stars",
+      "name": "STARS",
+      "gtfs": "https://saginaw-stars.com/gtfs-export-fixed%2010-21.zip",
+      "max": 60
     }
   ],
   "view": {
-    "open": { "x": -21500, "z": 10200, "dist": 4200, "az": 340, "tilt": 30 },
-    "openPhone": { "x": -21500, "z": 10200, "dist": 5600, "az": 340, "tilt": 32 }
+    "open": {
+      "x": -32090,
+      "z": 36310,
+      "dist": 4200,
+      "az": 340,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": -32090,
+      "z": 36310,
+      "dist": 5600,
+      "az": 340,
+      "tilt": 32
+    }
   },
   "places": [
     [
       "Ann Arbor",
-      { "x": -22120, "z": 9440, "dist": 2400, "az": 340, "tilt": 36 }
+      {
+        "x": -32710,
+        "z": 35550,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 36
+      }
     ],
     [
       "Whole region",
-      { "x": 0, "z": 0, "dist": 62000, "az": 0, "tilt": 50 }
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 215000,
+        "az": 0,
+        "tilt": 50
+      }
     ],
     [
       "Central Campus and the Diag",
-      { "x": -21270, "z": 9800, "dist": 1400, "az": 350, "tilt": 36 }
+      {
+        "x": -31860,
+        "z": 35910,
+        "dist": 1400,
+        "az": 350,
+        "tilt": 36
+      }
     ],
     [
       "Michigan Stadium",
-      { "x": -22130, "z": 11020, "dist": 1200, "az": 20, "tilt": 34 }
+      {
+        "x": -32720,
+        "z": 37130,
+        "dist": 1200,
+        "az": 20,
+        "tilt": 34
+      }
     ],
     [
       "North Campus",
-      { "x": -19440, "z": 8000, "dist": 1800, "az": 340, "tilt": 34 }
+      {
+        "x": -30040,
+        "z": 34110,
+        "dist": 1800,
+        "az": 340,
+        "tilt": 34
+      }
     ],
     [
       "Ypsilanti",
-      { "x": -10960, "z": 13760, "dist": 3200, "az": 340, "tilt": 34 }
+      {
+        "x": -21590,
+        "z": 39870,
+        "dist": 3200,
+        "az": 340,
+        "tilt": 34
+      }
     ],
     [
       "Canton",
-      { "x": -170, "z": 6250, "dist": 3600, "az": 340, "tilt": 34 }
+      {
+        "x": -10840,
+        "z": 32360,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
     ],
     [
       "Plymouth",
-      { "x": 810, "z": -710, "dist": 2400, "az": 340, "tilt": 36 }
+      {
+        "x": -9860,
+        "z": 25390,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 36
+      }
     ],
     [
       "Northville",
-      { "x": -270, "z": -7340, "dist": 2400, "az": 340, "tilt": 36 }
+      {
+        "x": -10940,
+        "z": 18760,
+        "dist": 2400,
+        "az": 340,
+        "tilt": 36
+      }
     ],
     [
       "Farmington Hills",
-      { "x": 8480, "z": -13360, "dist": 4200, "az": 340, "tilt": 34 }
+      {
+        "x": -2220,
+        "z": 12740,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
     ],
     [
       "Dearborn",
-      { "x": 25020, "z": 4740, "dist": 4200, "az": 330, "tilt": 34 }
+      {
+        "x": 14260,
+        "z": 30850,
+        "dist": 4200,
+        "az": 330,
+        "tilt": 34
+      }
     ],
     [
       "The Henry Ford",
-      { "x": 20210, "z": 6820, "dist": 1600, "az": 330, "tilt": 34 }
+      {
+        "x": 9470,
+        "z": 32930,
+        "dist": 1600,
+        "az": 330,
+        "tilt": 34
+      }
     ],
     [
       "Detroit Metro Airport",
-      { "x": 10430, "z": 16950, "dist": 5200, "az": 0, "tilt": 36 }
+      {
+        "x": -280,
+        "z": 43060,
+        "dist": 5200,
+        "az": 0,
+        "tilt": 36
+      }
+    ],
+    [
+      "Downtown Detroit",
+      {
+        "x": 24970,
+        "z": 29840,
+        "dist": 3600,
+        "az": 320,
+        "tilt": 34
+      }
+    ],
+    [
+      "Windsor",
+      {
+        "x": 25740,
+        "z": 31670,
+        "dist": 4200,
+        "az": 160,
+        "tilt": 34
+      }
+    ],
+    [
+      "Royal Oak",
+      {
+        "x": 16860,
+        "z": 12270,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Troy",
+      {
+        "x": 16430,
+        "z": -710,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Pontiac",
+      {
+        "x": 4840,
+        "z": -4320,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Mount Clemens",
+      {
+        "x": 38740,
+        "z": 300,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Brighton",
+      {
+        "x": -35310,
+        "z": 7830,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Flint",
+      {
+        "x": -27700,
+        "z": -45820,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Lapeer",
+      {
+        "x": 2560,
+        "z": -50140,
+        "dist": 3000,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Saginaw",
+      {
+        "x": -49310,
+        "z": -91030,
+        "dist": 4200,
+        "az": 340,
+        "tilt": 34
+      }
+    ],
+    [
+      "Port Huron and the Blue Water Bridge",
+      {
+        "x": 75990,
+        "z": -44210,
+        "dist": 3000,
+        "az": 20,
+        "tilt": 34
+      }
+    ],
+    [
+      "Monroe",
+      {
+        "x": -3910,
+        "z": 75940,
+        "dist": 3600,
+        "az": 340,
+        "tilt": 34
+      }
     ]
   ],
   "labels": {
     "water": [
-      ["Huron River", -20590, 8390, 10],
-      ["Ford Lake", -8240, 16550, 16],
-      ["Belleville Lake", -820, 17550, 16],
-      ["Rouge River", 18950, 3890, 10]
+      [
+        "Huron River",
+        -31180,
+        34500,
+        10
+      ],
+      [
+        "Ford Lake",
+        -18880,
+        42660,
+        16
+      ],
+      [
+        "Belleville Lake",
+        -11490,
+        43660,
+        16
+      ],
+      [
+        "Rouge River",
+        8210,
+        30000,
+        10
+      ],
+      [
+        "Detroit River",
+        20520,
+        33330,
+        16
+      ],
+      [
+        "Lake St. Clair",
+        54990,
+        18880,
+        60
+      ],
+      [
+        "St. Clair River",
+        71400,
+        -22220,
+        16
+      ],
+      [
+        "Lake Erie",
+        8210,
+        85540,
+        80
+      ],
+      [
+        "Lake Huron",
+        73860,
+        -72210,
+        40
+      ],
+      [
+        "Flint River",
+        -28720,
+        -47770,
+        10
+      ],
+      [
+        "Clinton River",
+        35290,
+        0,
+        10
+      ],
+      [
+        "River Raisin",
+        -5740,
+        75540,
+        10
+      ],
+      [
+        "Saginaw River",
+        -49240,
+        -92200,
+        12
+      ]
     ]
   },
   "text": {
     "picture": "Ann Arbor's Central Campus and the Huron River valley as a 3D miniature in autumn",
-    "searchHint": "Try “Michigan Stadium”, “Northville”, “The Henry Ford”, “Route 4” or “Huron River”.",
+    "searchHint": "Try “Michigan Stadium”, “Flint”, “Blue Water Bridge”, “Route 4” or “Lake St. Clair”.",
     "layers": {
-      "buoys": "River gauges"
+      "buoys": "Water levels and river gauges"
     },
     "credits": [
       "Map: © ",
-      ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
-      " and Overture Maps Foundation. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide; TheRide buses are placed by their timetable, not by GPS. University of Michigan Magic Bus. SMART, with a Swiftly key. Weather alerts: National Weather Service. River gauges: USGS. Also: FAA, ",
-      ["adsb.fi", "https://adsb.fi/"],
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      " and Overture Maps Foundation. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide. University of Michigan Magic Bus. DDOT, QLine, SMART (with a Swiftly key), MTA Flint and Transit Windsor; contains information licensed under the ",
+      [
+        "Open Government Licence – The Corporation of the City of Windsor",
+        "https://opendata.citywindsor.ca/Documents/OpenDataTermsofUse.pdf"
+      ],
+      ". TheRide, Blue Water Area Transit, Lake Erie Transit and STARS buses are placed by their timetable, not by GPS. MoGo bike share. Border waits: U.S. CBP and the CBSA, ",
+      [
+        "Open Government Licence – Canada",
+        "https://open.canada.ca/en/open-government-licence-canada"
+      ],
+      ". Weather alerts and storm reports: National Weather Service, Iowa Environmental Mesonet. Water levels: NOAA. River gauges: USGS. Also: FAA, ",
+      [
+        "adsb.fi",
+        "https://adsb.fi/"
+      ],
       " and ",
-      ["adsb.lol", "https://adsb.lol/"],
+      [
+        "adsb.lol",
+        "https://adsb.lol/"
+      ],
       " (ODbL), ",
-      ["Open-Meteo", "https://open-meteo.com/"],
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/"
+      ],
       " (CC BY 4.0), ",
-      ["iNaturalist", "https://www.inaturalist.org/"],
+      [
+        "iNaturalist",
+        "https://www.inaturalist.org/"
+      ],
       ", CelesTrak and NASA JPL. Not affiliated with the University of Michigan. "
     ],
     "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."

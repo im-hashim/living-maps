@@ -7,7 +7,7 @@
   "docs": "https://api.waterdata.usgs.gov/docs/ogcapi/migration/",
   "endpoint": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items",
   "dataType": "GeoJSON (OGC API Features), latest continuous values",
-  "coverage": "Huron River at Ann Arbor (USGS 04174500), River Rouge at Detroit (04166500), Lower River Rouge at Dearborn (04168400)",
+  "coverage": "Huron, Rouge, Flint, Saginaw, Clinton and Raisin rivers",
   "auth": "none; optional USGS_API_KEY for more requests",
   "pricing": "free",
   "rateLimit": "a few requests an hour without a key; polled every 15 min",
@@ -19,5 +19,26 @@
   "tested": null,
   "limitations": "Uses the new USGS Water Data API, since the old WaterServices close in early 2027. Field names were read from USGS's migration guide (2026-12-19); run npm run probe to confirm the first live reading.",
   "adapter": "cities/_shared/us/usgs.ts"
+ },
+ {
+  "id": "water-levels",
+  "name": "Detroit River and Lake St. Clair levels",
+  "provider": "NOAA CO-OPS",
+  "category": "water",
+  "docs": "https://api.tidesandcurrents.noaa.gov/api/prod/",
+  "endpoint": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+  "dataType": "JSON, six-minute water levels",
+  "coverage": "St. Clair River at Fort Gratiot, Lake St. Clair, the Detroit River and western Lake Erie",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "polled every 6 min per gauge",
+  "updateFrequency": "6 minutes",
+  "observedLatency": null,
+  "license": "U.S. government work, public domain",
+  "class": "live",
+  "status": "integrated",
+  "tested": null,
+  "limitations": "Heights above Low Water Datum. Shown as gauges only: the lakes have no tide, and the engine's tide setting would label lake level as tide.",
+  "adapter": "cities/_shared/us/coops.ts"
  }
 ]
